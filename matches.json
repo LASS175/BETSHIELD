@@ -1,392 +1,546 @@
-[
-  {
-    "league": "Liga MX Femenil",
-    "home": "América W",
-    "away": "Monterrey W",
-    "time": "02:00",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Liga 1",
-    "home": "Persepam Madura Utd",
-    "away": "Persita",
-    "time": "08:30",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Emperor Cup",
-    "home": "Machida Zelvia",
-    "away": "Kashiwa Reysol",
-    "time": "09:30",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Emperor Cup",
-    "home": "Sanfrecce Hiroshima",
-    "away": "Gamba Osaka",
-    "time": "09:30",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Birinci Dasta",
-    "home": "Mingəçevir",
-    "away": "MOIK",
-    "time": "10:00",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Türkiye Kupası",
-    "home": "Bandırmaspor",
-    "away": "Gençlerbirliği S.K.",
-    "time": "10:00",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Emperor Cup",
-    "home": "Shimizu S-pulse",
-    "away": "Kashima",
-    "time": "10:00",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Emperor Cup",
-    "home": "Yokohama FC",
-    "away": "Yokohama F. Marinos",
-    "time": "10:00",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Premier League U22",
-    "home": "Southern District U22",
-    "away": "Hong Kong Rangers U22",
-    "time": "LIVE 90'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Azadegan League",
-    "home": "Mes Soongoun",
-    "away": "Novin Ahvaz",
-    "time": "LIVE 79'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Azadegan League",
-    "home": "Niroye Zamini",
-    "away": "Naft Bandar Abbas",
-    "time": "LIVE 83'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Premier League U22",
-    "home": "Shatin U22",
-    "away": "Tai Po U22",
-    "time": "LIVE 75'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Thai League 1",
-    "home": "Rasi Salai United",
-    "away": "Prachuap",
-    "time": "LIVE 58'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "U19 league",
-    "home": "Fenerbahce U19",
-    "away": "Goztepe U19",
-    "time": "LIVE 53'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Thai League 1",
-    "home": "Sukhothai FC",
-    "away": "BG Pathum United",
-    "time": "LIVE 43'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Persian Gulf Pro League",
-    "home": "Mes Shahr-e Babak",
-    "away": "Esteghlal Khuzestan",
-    "time": "LIVE 42'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Azadegan League",
-    "home": "Naft Gachsaran",
-    "away": "Mes Rafsanjan",
-    "time": "LIVE 43'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Azadegan League",
-    "home": "Naft Masjed Soleyman",
-    "away": "Havadar",
-    "time": "LIVE 43'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Persian Gulf Pro League",
-    "home": "Malavan",
-    "away": "Esteghlal FC",
-    "time": "LIVE 27'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Thai League 1",
-    "home": "Uthai Thani",
-    "away": "Buriram United",
-    "time": "LIVE 14'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Liga 1",
-    "home": "Persib Bandung",
-    "away": "Bhayangkara FC",
-    "time": "LIVE 13'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Azadegan League",
-    "home": "Shahin Bandar Ameri",
-    "away": "Be'sat Kermanshah",
-    "time": "LIVE 11'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Türkiye Kupası",
-    "home": "Sivasspor",
-    "away": "Samsunspor",
-    "time": "LIVE 14'",
-    "live": true,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Friendlies Clubs",
-    "home": "Retrô",
-    "away": "ABC",
-    "time": "12:00",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Super League",
-    "home": "Johor Darul Takzim FC",
-    "away": "Selangor",
-    "time": "12:15",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Premier League",
-    "home": "Reyady Abaseya",
-    "away": "Al Ansar",
-    "time": "12:15",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Division 1",
-    "home": "Al Najma",
-    "away": "Al Saqer",
-    "time": "12:20",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Division 1",
-    "home": "Al Jabalain",
-    "away": "Al-Adalah",
-    "time": "12:25",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Superliga",
-    "home": "Laci",
-    "away": "Skenderbeu Korce",
-    "time": "12:30",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  },
-  {
-    "league": "Superliga",
-    "home": "Partizani",
-    "away": "AF Elbasani",
-    "time": "12:30",
-    "live": false,
-    "o1": 1.85,
-    "ox": 3.4,
-    "o2": 3.9,
-    "safePick": "1X ou +1.5 Buts",
-    "safeOdd": 1.38,
-    "conf": 80
-  }
-]
+{
+  "updated_at": "2026-12-23 13:48 UTC",
+  "count": 30,
+  "matches": [
+    {
+      "id": 1651180,
+      "league": "Azadegan League",
+      "home": "Naft Masjed Soleyman",
+      "away": "Havadar",
+      "status": "LIVE 82'",
+      "odds": {
+        "1": "2.51",
+        "X": "3.69",
+        "2": "4.37"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.46)",
+      "confidence": 78,
+      "goals": {
+        "home": 3,
+        "away": 2
+      }
+    },
+    {
+      "id": 1598121,
+      "league": "Thai League 1",
+      "home": "Uthai Thani",
+      "away": "Buriram United",
+      "status": "LIVE 90'",
+      "odds": {
+        "1": "2.45",
+        "X": "2.96",
+        "2": "1.80"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.35)",
+      "confidence": 82,
+      "goals": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1622897,
+      "league": "Liga 1",
+      "home": "Persib Bandung",
+      "away": "Bhayangkara FC",
+      "status": "LIVE 90'",
+      "odds": {
+        "1": "2.64",
+        "X": "3.18",
+        "2": "2.38"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.31)",
+      "confidence": 77,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1651182,
+      "league": "Azadegan League",
+      "home": "Shahin Bandar Ameri",
+      "away": "Be'sat Kermanshah",
+      "status": "LIVE 81'",
+      "odds": {
+        "1": "2.08",
+        "X": "3.12",
+        "2": "2.22"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.31)",
+      "confidence": 77,
+      "goals": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1654409,
+      "league": "Türkiye Kupası",
+      "home": "Sivasspor",
+      "away": "Samsunspor",
+      "status": "LIVE 90'",
+      "odds": {
+        "1": "2.61",
+        "X": "3.48",
+        "2": "2.08"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.63)",
+      "confidence": 82,
+      "goals": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1601157,
+      "league": "Super League",
+      "home": "Johor Darul Takzim FC",
+      "away": "Selangor",
+      "status": "LIVE 75'",
+      "odds": {
+        "1": "2.56",
+        "X": "3.09",
+        "2": "4.50"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.51)",
+      "confidence": 83,
+      "goals": {
+        "home": 3,
+        "away": 0
+      }
+    },
+    {
+      "id": 1642038,
+      "league": "Premier League",
+      "home": "Reyady Abaseya",
+      "away": "Al Ansar",
+      "status": "LIVE 72'",
+      "odds": {
+        "1": "2.15",
+        "X": "3.19",
+        "2": "2.43"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.38)",
+      "confidence": 70,
+      "goals": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1604104,
+      "league": "Division 1",
+      "home": "Al Najma",
+      "away": "Al Saqer",
+      "status": "LIVE 69'",
+      "odds": {
+        "1": "2.14",
+        "X": "3.24",
+        "2": "4.44"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.37)",
+      "confidence": 83,
+      "goals": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": 1604106,
+      "league": "Division 1",
+      "home": "Al Jabalain",
+      "away": "Al-Adalah",
+      "status": "LIVE 62'",
+      "odds": {
+        "1": "2.45",
+        "X": "2.98",
+        "2": "1.94"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.49)",
+      "confidence": 78,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1590126,
+      "league": "Superliga",
+      "home": "Laci",
+      "away": "Skenderbeu Korce",
+      "status": "LIVE 62'",
+      "odds": {
+        "1": "1.60",
+        "X": "3.74",
+        "2": "3.03"
+      },
+      "tip": "Sûr : 1X ou Victoire Dom. (@1.22)",
+      "confidence": 82,
+      "goals": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1590127,
+      "league": "Superliga",
+      "home": "Partizani",
+      "away": "AF Elbasani",
+      "status": "LIVE 58'",
+      "odds": {
+        "1": "1.68",
+        "X": "3.45",
+        "2": "2.26"
+      },
+      "tip": "Sûr : 1X ou Victoire Dom. (@1.30)",
+      "confidence": 89,
+      "goals": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1628415,
+      "league": "1st Division",
+      "home": "Korabi Peshkopi",
+      "away": "FK Kukesi",
+      "status": "LIVE 60'",
+      "odds": {
+        "1": "2.23",
+        "X": "3.21",
+        "2": "3.72"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.46)",
+      "confidence": 78,
+      "goals": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": 1650669,
+      "league": "Premier League U22",
+      "home": "North District U22",
+      "away": "Lee Man Warriors U22",
+      "status": "LIVE 66'",
+      "odds": {
+        "1": "2.35",
+        "X": "3.88",
+        "2": "2.12"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.67)",
+      "confidence": 76,
+      "goals": {
+        "home": 5,
+        "away": 1
+      }
+    },
+    {
+      "id": 1650670,
+      "league": "Premier League U22",
+      "home": "Kitchee U22",
+      "away": "Kowloon City U22",
+      "status": "LIVE 48'",
+      "odds": {
+        "1": "2.64",
+        "X": "3.62",
+        "2": "3.44"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.31)",
+      "confidence": 77,
+      "goals": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1643083,
+      "league": "Pro League",
+      "home": "Hatta SC",
+      "away": "Dubai United",
+      "status": "MI-TEMPS",
+      "odds": {
+        "1": "2.23",
+        "X": "3.51",
+        "2": "1.97"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.52)",
+      "confidence": 80,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1643084,
+      "league": "Pro League",
+      "home": "Al-Ittihad Kalba",
+      "away": "Baniyas SC",
+      "status": "MI-TEMPS",
+      "odds": {
+        "1": "2.37",
+        "X": "3.43",
+        "2": "4.08"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.32)",
+      "confidence": 78,
+      "goals": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": 1601169,
+      "league": "Super League",
+      "home": "Terengganu",
+      "away": "Kuching FA",
+      "status": "MI-TEMPS",
+      "odds": {
+        "1": "2.57",
+        "X": "3.55",
+        "2": "3.31"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.24)",
+      "confidence": 70,
+      "goals": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1607491,
+      "league": "Ligue 1",
+      "home": "AS Marsa",
+      "away": "Club Africain",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "1.92",
+        "X": "3.10",
+        "2": "2.09"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.64)",
+      "confidence": 81,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1619560,
+      "league": "Ligue A",
+      "home": "Inter Star",
+      "away": "Le Messager Ngozi",
+      "status": "LIVE 16'",
+      "odds": {
+        "1": "2.69",
+        "X": "3.36",
+        "2": "3.07"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.36)",
+      "confidence": 82,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1630599,
+      "league": "Super League",
+      "home": "Red Arrows",
+      "away": "Kabwe Warriors",
+      "status": "LIVE 43'",
+      "odds": {
+        "1": "1.78",
+        "X": "3.80",
+        "2": "2.04"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.59)",
+      "confidence": 83,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1630698,
+      "league": "Super League",
+      "home": "Nkana",
+      "away": "Konkola Blades",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "2.63",
+        "X": "3.69",
+        "2": "3.41"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.30)",
+      "confidence": 76,
+      "goals": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": 1632561,
+      "league": "National Soccer League",
+      "home": "Al Hilal Omdurman",
+      "away": "Gicumbi",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "1.54",
+        "X": "3.66",
+        "2": "4.37"
+      },
+      "tip": "Sûr : 1X ou Victoire Dom. (@1.18)",
+      "confidence": 81,
+      "goals": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": 1635381,
+      "league": "Premier League",
+      "home": "Kigezi HomeBoyz",
+      "away": "Blacks Power",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "1.82",
+        "X": "3.47",
+        "2": "3.17"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.33)",
+      "confidence": 79,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1635382,
+      "league": "Premier League",
+      "home": "Lugazi",
+      "away": "Kataka",
+      "status": "MI-TEMPS",
+      "odds": {
+        "1": "2.13",
+        "X": "3.21",
+        "2": "2.03"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.58)",
+      "confidence": 78,
+      "goals": {
+        "home": 3,
+        "away": 0
+      }
+    },
+    {
+      "id": 1635383,
+      "league": "Premier League",
+      "home": "Ntugasaze",
+      "away": "UPDF",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "1.51",
+        "X": "3.07",
+        "2": "4.06"
+      },
+      "tip": "Sûr : 1X ou Victoire Dom. (@1.18)",
+      "confidence": 88,
+      "goals": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": 1641327,
+      "league": "Premier League",
+      "home": "Sidama Bunna",
+      "away": "Ethiopian Medhin",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "2.45",
+        "X": "3.78",
+        "2": "2.20"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.40)",
+      "confidence": 72,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1649643,
+      "league": "League",
+      "home": "Al Salt",
+      "away": "Doqarah",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "2.06",
+        "X": "3.56",
+        "2": "1.83"
+      },
+      "tip": "Sûr : X2 ou +1.5 Buts (@1.38)",
+      "confidence": 83,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": 1654180,
+      "league": "Cup",
+      "home": "Aris Thessalonikis",
+      "away": "Niki Volos",
+      "status": "LIVE 45'",
+      "odds": {
+        "1": "2.27",
+        "X": "3.51",
+        "2": "3.13"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.50)",
+      "confidence": 82,
+      "goals": {
+        "home": 2,
+        "away": 0
+      }
+    },
+    {
+      "id": 1654400,
+      "league": "Türkiye Kupası",
+      "home": "Erzurumspor FK",
+      "away": "Antalyaspor",
+      "status": "MI-TEMPS",
+      "odds": {
+        "1": "2.33",
+        "X": "3.71",
+        "2": "2.65"
+      },
+      "tip": "Sûr : +1.5 Buts (@1.28)",
+      "confidence": 74,
+      "goals": {
+        "home": 3,
+        "away": 0
+      }
+    },
+    {
+      "id": 1649621,
+      "league": "Persian Gulf Pro League",
+      "home": "Aluminium Arak",
+      "away": "Tractor Sazi",
+      "status": "LIVE 15'",
+      "odds": {
+        "1": "1.66",
+        "X": "3.56",
+        "2": "3.09"
+      },
+      "tip": "Sûr : 1X ou Victoire Dom. (@1.28)",
+      "confidence": 79,
+      "goals": {
+        "home": 0,
+        "away": 0
+      }
+    }
+  ]
+}
