@@ -1,0 +1,61 @@
+name: Mise à jour automatique des matchs
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-matches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Télécharger les matchs du jour depuis API-Football
+        env:
+          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          curl -s -H "x-apisports-key: $API_KEY" \
+            "https://v3.football.api-sports.io/fixtures?date=$TODAY" \
+            -o raw_fixtures.json
+
+          python3 - << 'EOF'
+          import json
+          with open("raw_fixtures.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          fixtures = data.get("response", [])[:30]
+          matches = []
+          for fx in fixtures:
+              status = fx.get("fixture", {}).get("status", {})
+              short = status.get("short", "")
+              is_live = short in ["1H", "2H", "HT"]
+              elapsed = status.get("elapsed")
+              date_str = fx.get("fixture", {}).get("date", "")
+              time_str = f"LIVE {elapsed}'" if is_live else date_str[11:16]
+              matches.append({
+                  "league": fx.get("league", {}).get("name", "Match"),
+                  "home": fx.get("teams", {}).get("home", {}).get("name", "Dom."),
+                  "away": fx.get("teams", {}).get("away", {}).get("name", "Ext."),
+                  "time": time_str,
+                  "live": is_live,
+                  "o1": 1.85, "ox": 3.40, "o2": 3.90,
+                  "safePick": "1X ou +1.5 Buts", "safeOdd": 1.38, "conf": 80
+              })
+          if matches:
+              with open("matches.json", "w", encoding="utf-8") as out:
+                  json.dump(matches, out, ensure_ascii=False, indent=2)
+          EOF
+          rm -f raw_fixtures.json
+
+      - name: Enregistrer matches.json sur GitHub
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add matches.json
+          git diff --staged --quiet || git commit -m "chore: mise à jour automatique des matchs"
+          git push
