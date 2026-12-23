@@ -85,16 +85,19 @@
     }
 
     .brand-logo {
-      width: 34px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.98rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
       background: linear-gradient(135deg, #111827, #1f2937);
-      gap: 1px;
+      font-size: 0.95rem;
+      line-height: 1;
+      letter-spacing: -1px;
+      padding: 0;
+      flex-shrink: 0;
     }
 
     .free-tag {
@@ -296,14 +299,7 @@
       margin-bottom: 4px;
     }
     .live-dot { color: #f87171; font-weight: 900; }
-    .match-teams {
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .match-teams { font-size: 0.86rem; font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 6px; }
     .match-score { color: var(--gold-light); font-weight: 900; white-space: nowrap; }
     .match-odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
     .odd-pill {
@@ -641,12 +637,12 @@
   let activeLeague = 'ALL';
 
   let matchesData = [
-    { league: 'Ligue des Champions', home: 'Real Madrid', away: 'Bayern Munich', time: '20:00', live: false, score: '', o1: 1.72, ox: 3.90, o2: 4.30, safePick: '1X + +1.5 Buts', safeOdd: 1.38, conf: 82 },
-    { league: 'Ligue des Champions', home: 'Man City', away: 'Inter Milan', time: '20:00', live: false, score: '', o1: 1.55, ox: 4.10, o2: 5.60, safePick: 'Man City ou Nul', safeOdd: 1.18, conf: 88 },
-    { league: 'Premier League', home: 'Arsenal', away: 'Chelsea', time: 'EN COURS 64\'', live: true, score: '', o1: 1.82, ox: 3.55, o2: 4.20, safePick: 'Plus de 1.5 Buts', safeOdd: 1.32, conf: 84 },
-    { league: 'La Liga', home: 'FC Barcelone', away: 'Séville', time: '19:45', live: false, score: '', o1: 1.42, ox: 4.50, o2: 6.80, safePick: 'Barcelone marque +1.5', safeOdd: 1.35, conf: 85 },
-    { league: 'Ligue 1', home: 'PSG', away: 'Lyon', time: '20:45', live: false, score: '', o1: 1.58, ox: 4.10, o2: 5.20, safePick: 'PSG ou Nul & +1.5', safeOdd: 1.36, conf: 83 },
-    { league: 'CAN / Afrique', home: 'Côte d’Ivoire', away: 'Sénégal', time: '18:00', live: false, score: '', o1: 2.35, ox: 3.10, o2: 3.20, safePick: 'Moins de 3.5 Buts', safeOdd: 1.24, conf: 86 }
+    { league: 'Ligue des Champions', home: 'Real Madrid', away: 'Bayern Munich', time: '20:00', live: false, o1: 1.72, ox: 3.90, o2: 4.30, safePick: '1X + +1.5 Buts', safeOdd: 1.38, conf: 82 },
+    { league: 'Ligue des Champions', home: 'Man City', away: 'Inter Milan', time: '20:00', live: false, o1: 1.55, ox: 4.10, o2: 5.60, safePick: 'Man City ou Nul', safeOdd: 1.18, conf: 88 },
+    { league: 'Premier League', home: 'Arsenal', away: 'Chelsea', time: 'EN COURS 64\'', live: true, o1: 1.82, ox: 3.55, o2: 4.20, safePick: 'Plus de 1.5 Buts', safeOdd: 1.32, conf: 84 },
+    { league: 'La Liga', home: 'FC Barcelone', away: 'Séville', time: '19:45', live: false, o1: 1.42, ox: 4.50, o2: 6.80, safePick: 'Barcelone marque +1.5', safeOdd: 1.35, conf: 85 },
+    { league: 'Ligue 1', home: 'PSG', away: 'Lyon', time: '20:45', live: false, o1: 1.58, ox: 4.10, o2: 5.20, safePick: 'PSG ou Nul & +1.5', safeOdd: 1.36, conf: 83 },
+    { league: 'CAN / Afrique', home: 'Côte d’Ivoire', away: 'Sénégal', time: '18:00', live: false, o1: 2.35, ox: 3.10, o2: 3.20, safePick: 'Moins de 3.5 Buts', safeOdd: 1.24, conf: 86 }
   ];
 
   const curSelect = document.getElementById('currency-select');
@@ -948,4 +944,124 @@
     let prob1 = 0, probX = 0, prob2 = 0, probOver25 = 0, bestScore = '1-0', bestP = 0;
 
     for (let h = 0; h <= 6; h++) {
-      for (let a = 0; a <= 6;
+      for (let a = 0; a <= 6; a++) {
+        const p = poissonProb(h, lambdaHome) * poissonProb(a, lambdaAway);
+        if (h > a) prob1 += p; else if (h === a) probX += p; else prob2 += p;
+        if (h + a >= 3) probOver25 += p;
+        if (p > bestP) { bestP = p; bestScore = `${h}-${a}`; }
+      }
+    }
+
+    const val1 = (prob1 * o1 - 1) * 100;
+    const valX = (probX * ox - 1) * 100;
+    const val2 = (prob2 * o2 - 1) * 100;
+    let valueAdvice = 'Privilégie Double Chance ou +1.5 Buts.';
+    if (val1 > 6) valueAdvice = `💎 VALUE BET sur ${homeName} (+${val1.toFixed(1)}% d'avantage) !`;
+    else if (val2 > 6) valueAdvice = `💎 VALUE BET sur ${awayName} (+${val2.toFixed(1)}% d'avantage) !`;
+    else if (valX > 6) valueAdvice = `💎 VALUE BET sur Nul (+${valX.toFixed(1)}% d'avantage) !`;
+
+    const box = document.getElementById('predict-result');
+    box.style.display = 'block';
+    box.className = 'result-box safe';
+    box.innerHTML = `
+      <div class="big-metric">Score probable : ${bestScore}</div>
+      <div class="prob-bar-wrap">
+        <div class="prob-row"><span>1 (${homeName})</span><strong>${(prob1 * 100).toFixed(1)}%</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, prob1 * 100)}%;background:#10b981;"></div></div>
+        <div class="prob-row"><span>X (Nul)</span><strong>${(probX * 100).toFixed(1)}%</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, probX * 100)}%;background:#f59e0b;"></div></div>
+        <div class="prob-row"><span>2 (${awayName})</span><strong>${(prob2 * 100).toFixed(1)}%</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, prob2 * 100)}%;background:#38bdf8;"></div></div>
+      </div>
+      <div style="font-size:0.77rem;color:#6ee7b7;font-weight:700;">${valueAdvice} • +2.5 Buts : ${(probOver25 * 100).toFixed(0)}%</div>
+    `;
+  }
+
+  function calculerCouverture() {
+    const stake = Math.max(0, parseFloat(document.getElementById('hedge-stake').value) || 0);
+    const potential = Math.max(0, parseFloat(document.getElementById('hedge-potential').value) || 0);
+    const oppOdds = Math.max(1.01, parseFloat(document.getElementById('hedge-opp-odds').value) || 1.01);
+    const cashout = Math.max(0, parseFloat(document.getElementById('hedge-cashout').value) || 0);
+    const book = document.getElementById('bookmaker-select').value;
+    const hedgeStake = potential / oppOdds;
+    const guaranteedNet = potential - stake - hedgeStake;
+    const cashoutNet = cashout - stake;
+    const diff = guaranteedNet - cashoutNet;
+    const box = document.getElementById('hedge-result');
+    box.style.display = 'block';
+    box.className = 'result-box ' + (diff > 0 ? 'safe' : 'warn');
+    box.innerHTML = `<strong>${diff > 0 ? '✅ COUVERTURE MANUELLE PLUS RENTABLE' : '💡 PRENDS LE CASHOUT ' + book.toUpperCase()}</strong><div style="font-size:0.78rem;margin-top:4px;">Mise inverse : <strong>${formatMoney(hedgeStake)}</strong><br/>Profit garanti : <strong>${formatMoney(guaranteedNet)}</strong> vs Cashout : <strong>${formatMoney(cashoutNet)}</strong></div>`;
+  }
+
+  function ajouterPari() {
+    const label = document.getElementById('j-label').value.trim() || 'Coupon';
+    const stake = Math.max(1, parseFloat(document.getElementById('j-stake').value) || 0);
+    const odds = Math.max(1.01, parseFloat(document.getElementById('j-odds').value) || 1.01);
+    const outcome = document.getElementById('j-outcome').value;
+    const book = document.getElementById('bookmaker-select').value;
+    const profit = outcome === 'WIN' ? stake * (odds - 1) : -stake;
+    bets.unshift({ id: Date.now(), date: new Date().toISOString().slice(0, 10), label, book, stake, odds, outcome, profit });
+    localStorage.setItem('bs_bets', JSON.stringify(bets));
+    document.getElementById('j-label').value = '';
+    renderJournal();
+  }
+
+  function exporterJournal() {
+    const blob = new Blob([JSON.stringify(bets, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `betshield-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+  }
+
+  function importerJournal(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          bets = imported;
+          localStorage.setItem('bs_bets', JSON.stringify(bets));
+          renderJournal();
+          alert(`✅ ${bets.length} tickets restaurés avec succès !`);
+        }
+      } catch { alert('❌ Fichier de sauvegarde invalide.'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function viderJournal() {
+    if (!confirm('Effacer l’historique ?')) return;
+    bets = [];
+    localStorage.setItem('bs_bets', '[]');
+    renderJournal();
+  }
+
+  function renderJournal() {
+    const list = document.getElementById('journal-list');
+    let totalStake = 0, totalProfit = 0, wins = 0;
+    const today = new Date().toISOString().slice(0, 10);
+    const todayLosses = bets.filter(b => b.date === today && b.outcome === 'LOSS').length;
+    document.getElementById('global-tilt-banner').style.display = todayLosses >= 2 ? 'block' : 'none';
+    if (!bets.length) {
+      list.innerHTML = 'Aucun ticket enregistré.';
+    } else {
+      list.innerHTML = bets.map(b => {
+        totalStake += Number(b.stake) || 0;
+        totalProfit += Number(b.profit) || 0;
+        if (b.outcome === 'WIN') wins++;
+        return `<div class="bet-item"><div><strong>${b.label}</strong><div class="bet-meta">${b.date} • ${b.book} • @${b.odds}</div></div><div class="${b.profit >= 0 ? 'profit-pos' : 'profit-neg'}">${b.profit >= 0 ? '+' : ''}${formatMoney(b.profit)}</div></div>`;
+      }).join('');
+    }
+    document.getElementById('j-profit').textContent = (totalProfit >= 0 ? '+' : '') + formatMoney(totalProfit);
+    document.getElementById('j-winrate').textContent = `${bets.length ? Math.round((wins / bets.length) * 100) : 0}%`;
+    document.getElementById('j-roi').textContent = `${totalStake ? ((totalProfit / totalStake) * 100).toFixed(1) : '0'}%`;
+  }
+</script>
+
+<!-- BARRE SOCIALE ADSTERRA -->
+<script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
+</body>
+</html>
