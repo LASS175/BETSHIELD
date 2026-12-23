@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BETSHIELD" />
-  <title>BETSHIELD v6.2 — 100% Gratuit | Matchs du Jour, Coupons Sûrs & Analyse</title>
+  <title>BETSHIELD v6.3 — 100% Gratuit | Matchs à Venir, Coupons Sûrs & Analyse</title>
 
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
@@ -17,7 +17,7 @@
         const iconUrl = new URL('logo.png', location.href).href;
         document.getElementById('apple-touch-icon').href = iconUrl;
         const manifest = {
-          name: 'BETSHIELD — Analyse & Coupons Gratuits',
+          name: 'BETSHIELD — Matchs à Venir & Coupons Gratuits',
           short_name: 'BETSHIELD',
           start_url: location.href.split('#')[0],
           display: 'standalone',
@@ -256,8 +256,8 @@
       color: #6ee7b7;
       border: 1px solid var(--emerald);
       border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.69rem;
+      padding: 6px 10px;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -317,32 +317,19 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
+      padding: 12px;
       margin-bottom: 8px;
     }
     .match-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.67rem;
+      font-size: 0.69rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .live-dot { color: #f87171; font-weight: 900; }
-    .match-teams { font-size: 0.86rem; font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 6px; }
-    .match-score { color: var(--gold-light); font-weight: 900; white-space: nowrap; }
-    .match-odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
-    .odd-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 4px;
-      text-align: center;
-      font-size: 0.71rem;
-      cursor: pointer;
-    }
-    .odd-pill strong { color: var(--gold-light); }
+    .match-teams { font-size: 0.92rem; font-weight: 800; margin-bottom: 9px; }
     .match-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .safe-tag { font-size: 0.67rem; color: #34d399; font-weight: 700; }
+    .safe-tag { font-size: 0.7rem; color: #34d399; font-weight: 700; }
 
     .result-box {
       border-radius: 12px;
@@ -490,13 +477,13 @@
 <div id="global-tilt-banner">🛑 ALERTE ANTI-TILT : 2 pertes enregistrées aujourd'hui ! Fais une pause jusqu'à demain pour protéger ton capital.</div>
 
 <main>
-  <!-- 1. MATCHS DU JOUR À VENIR -->
+  <!-- 1. MATCHS DU JOUR À VENIR UNIQUEMENT -->
   <section id="tab-matches" class="tab-panel active">
     <div class="card">
       <h2>⚽ Matchs du Jour à Venir</h2>
-      <p class="sub">Uniquement les <strong>matchs pas encore joués</strong> mis à jour automatiquement. <span style="color:var(--gold-light);font-weight:700;">Cotes indicatives</span> — vérifie toujours la cote exacte sur ton bookmaker.</p>
+      <p class="sub">Strictement les <strong>matchs pas encore joués</strong> (aucun match en direct). Prépare tes tickets tranquillement avant le coup d'envoi.</p>
 
-      <button class="btn-primary" style="margin-bottom:10px;" onclick="genererCouponSurAuto()">✨ Générer un Coupon Sûr Intelligent (3 matchs)</button>
+      <button class="btn-primary" style="margin-bottom:10px;" onclick="genererCouponSurAuto()">✨ Générer un Coupon Sûr (3 matchs à venir)</button>
 
       <div class="filter-row" id="league-filters">
         <button class="chip active" onclick="filterMatches('ALL', this)">Tous</button>
@@ -509,7 +496,7 @@
 
       <div id="matches-list"></div>
       <div class="sync-bar">
-        <div class="sync-badge" id="sync-status">Chargement automatique des matchs...</div>
+        <div class="sync-badge" id="sync-status">Chargement des matchs à venir...</div>
         <button class="btn-refresh" onclick="chargerMatchsAuto()">↻ Actualiser</button>
       </div>
     </div>
@@ -676,23 +663,15 @@
   } catch (e) { bets = []; }
 
   let activeLeague = 'ALL';
-
-  let matchesData = [
-    { league: 'Ligue des Champions', home: 'Real Madrid', away: 'Bayern Munich', time: '20:00', live: false, o1: 1.72, ox: 3.90, o2: 4.30, safePick: '1X + +1.5 Buts', safeOdd: 1.38, conf: 82 },
-    { league: 'Ligue des Champions', home: 'Man City', away: 'Inter Milan', time: '20:00', live: false, o1: 1.55, ox: 4.10, o2: 5.60, safePick: 'Man City ou Nul', safeOdd: 1.18, conf: 88 },
-    { league: 'La Liga', home: 'FC Barcelone', away: 'Séville', time: '19:45', live: false, o1: 1.42, ox: 4.50, o2: 6.80, safePick: 'Barcelone marque +1.5', safeOdd: 1.35, conf: 85 },
-    { league: 'Ligue 1', home: 'PSG', away: 'Lyon', time: '20:45', live: false, o1: 1.58, ox: 4.10, o2: 5.20, safePick: 'PSG ou Nul & +1.5', safeOdd: 1.36, conf: 83 },
-    { league: 'CAN / Afrique', home: 'Côte d’Ivoire', away: 'Sénégal', time: '18:00', live: false, o1: 2.35, ox: 3.10, o2: 3.20, safePick: 'Moins de 3.5 Buts', safeOdd: 1.24, conf: 86 }
-  ];
+  let matchesData = [];
 
   const curSelect = document.getElementById('currency-select');
   if (curSelect) curSelect.value = currentCurrency;
   updateCurrencyLabels();
-  renderMatches();
   renderJournal();
   chargerMatchsAuto();
 
-  // Actualisation silencieuse toutes les 5 minutes pour rester synchronisé
+  // Actualisation silencieuse toutes les 5 minutes
   setInterval(chargerMatchsAuto, 300000);
 
   function safeAttr(str) {
@@ -730,7 +709,10 @@
 
   function isUpcomingMatch(m) {
     const s = String(m.time || m.status || '').toUpperCase();
-    return !m.live && !['LIVE', 'MI-TEMPS', 'EN COURS', 'FT', 'PST', 'CANC', 'SUSP', 'ABD'].some(x => s.includes(x));
+    const blocked = ['LIVE', 'MI-TEMPS', 'EN COURS', 'HT', 'FT', 'AET', 'PEN', 'PST', 'CANC', 'SUSP', 'ABD', 'INT'];
+    if (m.live) return false;
+    if (m.score) return false;
+    return !blocked.some(x => s.includes(x));
   }
 
   function matchesLeagueFilter(leagueName, filter) {
@@ -750,11 +732,7 @@
 
   function normalizeMatch(m) {
     const statusStr = String(m.time || m.status || 'À venir');
-    const isLive = typeof m.live === 'boolean' ? m.live : (statusStr.includes('LIVE') || statusStr.includes('MI-TEMPS') || statusStr.includes('EN COURS'));
-
-    const o1 = Number(m.o1 ?? m.odds?.['1'] ?? 1.50);
-    const ox = Number(m.ox ?? m.odds?.['X'] ?? 3.20);
-    const o2 = Number(m.o2 ?? m.odds?.['2'] ?? 3.50);
+    const isLive = typeof m.live === 'boolean' ? m.live : (statusStr.toUpperCase().includes('LIVE') || statusStr.toUpperCase().includes('MI-TEMPS') || statusStr.toUpperCase().includes('EN COURS'));
 
     let safePick = m.safePick || '1X ou +1.5 Buts';
     let safeOdd = Number(m.safeOdd || 1.32);
@@ -772,9 +750,7 @@
 
     const gHome = m.goals?.home;
     const gAway = m.goals?.away;
-    const score = (gHome !== null && gHome !== undefined && gAway !== null && gAway !== undefined)
-      ? `${gHome} - ${gAway}`
-      : '';
+    const hasScore = (gHome !== null && gHome !== undefined && gAway !== null && gAway !== undefined);
 
     return {
       league: m.league || 'Football',
@@ -782,10 +758,7 @@
       away: m.away || 'Extérieur',
       time: statusStr,
       live: isLive,
-      score,
-      o1: Number.isFinite(o1) ? o1 : 1.50,
-      ox: Number.isFinite(ox) ? ox : 3.20,
-      o2: Number.isFinite(o2) ? o2 : 3.50,
+      score: hasScore ? `${gHome} - ${gAway}` : '',
       safePick,
       safeOdd: Number.isFinite(safeOdd) ? safeOdd : 1.32,
       conf: Number(m.conf ?? m.confidence ?? 75)
@@ -796,7 +769,7 @@
     const list = document.getElementById('matches-list');
     const filtered = matchesData.filter(m => matchesLeagueFilter(m.league, activeLeague));
     if (!filtered.length) {
-      list.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:12px;">Aucun match trouvé dans cette ligue.</div>';
+      list.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:12px;">Aucun match à venir trouvé dans cette ligue.</div>';
       return;
     }
     list.innerHTML = filtered.map(m => {
@@ -805,20 +778,14 @@
       <div class="match-card">
         <div class="match-head">
           <span>${m.league}</span>
-          <span class="${m.live ? 'live-dot' : ''}">${m.live ? '🔴 ' : '🕒 '}${m.time}</span>
+          <span>🕒 ${m.time}</span>
         </div>
         <div class="match-teams">
           <span>${title}</span>
-          ${m.score ? `<span class="match-score">${m.score}</span>` : ''}
-        </div>
-        <div class="match-odds-row">
-          <div class="odd-pill" onclick="ajouterAuCoupon('${safeAttr(title)} (1)', ${m.o1})">1<br/><strong>${m.o1.toFixed(2)}</strong></div>
-          <div class="odd-pill" onclick="ajouterAuCoupon('${safeAttr(title)} (X)', ${m.ox})">X<br/><strong>${m.ox.toFixed(2)}</strong></div>
-          <div class="odd-pill" onclick="ajouterAuCoupon('${safeAttr(title)} (2)', ${m.o2})">2<br/><strong>${m.o2.toFixed(2)}</strong></div>
         </div>
         <div class="match-actions">
-          <span class="safe-tag">🛡️ Sûr : ${m.safePick} (@${m.safeOdd.toFixed(2)})</span>
-          <button class="btn-mini" onclick="ajouterAuCoupon('${safeAttr(title)} (${safeAttr(m.safePick)})', ${m.safeOdd})">+ Coupon Sûr</button>
+          <span class="safe-tag">🛡️ À venir</span>
+          <button class="btn-mini" onclick="ajouterAuCoupon('${safeAttr(title)} (${safeAttr(m.safePick)})', ${m.safeOdd})">+ Ajouter au Coupon</button>
         </div>
       </div>`;
     }).join('');
@@ -826,40 +793,46 @@
 
   async function chargerMatchsAuto() {
     const badge = document.getElementById('sync-status');
+    const list = document.getElementById('matches-list');
     try {
       const res = await fetch('matches.json?v=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('offline');
       const data = await res.json();
       const rawList = Array.isArray(data) ? data : (Array.isArray(data.matches) ? data.matches : []);
-      if (rawList.length > 0) {
-        const normalized = rawList.map(normalizeMatch);
-        const upcoming = normalized.filter(isUpcomingMatch);
-        matchesData = upcoming.length >= 3 ? upcoming : normalized;
+      const normalized = rawList.map(normalizeMatch);
+      const upcoming = normalized.filter(isUpcomingMatch);
+
+      if (upcoming.length > 0) {
+        matchesData = upcoming;
         renderMatches();
         const updatedInfo = data.updated_at ? ` (màj : ${data.updated_at})` : '';
-        if (badge) badge.textContent = `✅ ${matchesData.length} matchs synchronisés${updatedInfo}.`;
-        return;
+        if (badge) badge.textContent = `✅ ${upcoming.length} matchs à venir synchronisés${updatedInfo}.`;
+      } else {
+        matchesData = [];
+        list.innerHTML = '<div style="font-size:0.8rem;color:var(--gold-light);text-align:center;padding:18px 10px;">⏳ Aucun match à venir disponible dans <code>matches.json</code> pour le moment.<br/><span style="color:var(--muted);font-size:0.72rem;">Lance <b>Actions → Run workflow</b> sur GitHub pour récupérer les prochains matchs (NS).</span></div>';
+        if (badge) badge.textContent = 'En attente des prochains matchs à venir (NS).';
       }
-      if (badge) badge.textContent = 'Catalogue intégré actif.';
     } catch (e) {
-      if (badge) badge.textContent = 'Mode hors-ligne : catalogue intégré actif.';
+      if (badge) badge.textContent = 'Impossible de joindre matches.json.';
     }
   }
 
   function ajouterAuCoupon(label, odd) {
     const area = document.getElementById('scan-input');
-    const line = `${label} @ ${(Number(odd) || 1.5).toFixed(2)}`;
+    const line = `${label} @ ${(Number(odd) || 1.32).toFixed(2)}`;
     area.value = area.value.trim() ? `${area.value.trim()}\n${line}` : line;
     switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
     scannerCoupon();
   }
 
   function genererCouponSurAuto() {
-    let pool = matchesData.filter(isUpcomingMatch);
-    if (pool.length < 3) pool = [...matchesData];
+    if (matchesData.length < 3) {
+      alert('Aucun lot de 3 matchs à venir disponible pour le moment. Actualise dès que GitHub Actions a mis à jour matches.json.');
+      return;
+    }
 
-    let smartPool = pool.filter(m => m.safeOdd >= 1.15 && m.safeOdd <= 1.65);
-    if (smartPool.length < 3) smartPool = pool;
+    let smartPool = matchesData.filter(m => m.safeOdd >= 1.15 && m.safeOdd <= 1.65);
+    if (smartPool.length < 3) smartPool = [...matchesData];
 
     const sorted = [...smartPool]
       .sort((a, b) => (b.conf || 0) - (a.conf || 0) || (a.safeOdd - b.safeOdd))
