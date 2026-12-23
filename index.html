@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BETSHIELD" />
-  <title>BETSHIELD v5.0 — Bouclier Intégral, Montantes & Analyse Pro</title>
+  <title>BETSHIELD v6.0 — 100% Gratuit | Matchs, Coupons Sûrs & Analyse</title>
 
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
@@ -16,7 +16,7 @@
       const iconUrl = new URL('logo.png', location.href).href;
       document.getElementById('apple-touch-icon').href = iconUrl;
       const manifest = {
-        name: 'BETSHIELD — Bouclier Intégral du Parieur',
+        name: 'BETSHIELD — Analyse & Coupons Gratuits',
         short_name: 'BETSHIELD',
         start_url: location.href.split('#')[0],
         display: 'standalone',
@@ -29,7 +29,8 @@
   </script>
 
   <!-- ===================================================================== -->
-  <!-- ZONE PUB MONETAG / ADSTERRA : COLLE TON SCRIPT PUBLICITAIRE ICI       -->
+  <!-- 1. SCRIPT GLOBAL MONETAG / ADSTERRA (Popunder / Social Bar / In-Page) -->
+  <!-- COLLE TON <script>...</script> JUSTE EN DESSOUS                       -->
   <!-- ===================================================================== -->
 
   <style>
@@ -44,7 +45,6 @@
       --danger: #ef4444;
       --warning: #f97316;
       --sky: #38bdf8;
-      --wave: #1dc8f3;
       --wa: #25d366;
       --text: #f9fafb;
       --muted: #9ca3af;
@@ -56,7 +56,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding-bottom: 84px;
+      padding-bottom: 138px;
       line-height: 1.45;
     }
 
@@ -95,14 +95,13 @@
       border: 1px solid var(--gold);
     }
 
-    .vip-tag {
-      font-size: 0.62rem;
+    .free-tag {
+      font-size: 0.6rem;
       background: var(--emerald);
       color: #022c22;
       padding: 2px 6px;
       border-radius: 999px;
-      font-weight: 800;
-      display: none;
+      font-weight: 900;
     }
 
     .header-controls { display: flex; gap: 5px; align-items: center; }
@@ -117,31 +116,9 @@
       font-weight: 700;
     }
 
-    .btn-icon {
-      background: rgba(29, 200, 243, 0.16);
-      color: #7dd3fc;
-      border: 1px solid var(--wave);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.71rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-key {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
     .global-bar { display: flex; gap: 8px; align-items: center; }
     .global-bar select { flex: 1; }
 
-    /* BANDEAU ANTI-TILT GLOBAL */
     #global-tilt-banner {
       display: none;
       background: rgba(239, 68, 68, 0.92);
@@ -153,7 +130,40 @@
       border-bottom: 1px solid #fca5a5;
     }
 
-    main { max-width: 560px; margin: 0 auto; padding: 14px; }
+    /* EMPLACEMENTS PUBLICITAIRES */
+    .ad-slot {
+      width: 100%;
+      min-height: 54px;
+      margin: 8px 0 12px;
+      border: 1px dashed #374151;
+      border-radius: 10px;
+      background: rgba(17, 24, 39, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.66rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    .ad-sticky-bottom {
+      position: fixed;
+      bottom: 58px;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      min-height: 50px;
+      background: rgba(11, 15, 25, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #6b7280;
+    }
+
+    main { max-width: 560px; margin: 0 auto; padding: 12px 14px; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
@@ -382,12 +392,13 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       z-index: 30;
-      background: rgba(11, 15, 25, 0.97);
+      height: 58px;
+      background: rgba(11, 15, 25, 0.98);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 2px;
+      padding: 4px 2px;
     }
 
     .nav-btn {
@@ -400,48 +411,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
       cursor: pointer;
     }
     .nav-btn span.ico { font-size: 1.1rem; }
     .nav-btn.active { color: var(--gold-light); }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      max-width: 440px;
-      width: 100%;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .btn-wave {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      background: var(--wave);
-      color: #082f49;
-      text-decoration: none;
-      border-radius: 11px;
-      padding: 10px;
-      font-size: 0.84rem;
-      font-weight: 900;
-      margin-top: 8px;
-    }
   </style>
 </head>
 <body>
@@ -449,7 +424,7 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <img src="logo.png" alt="BETSHIELD" class="brand-logo" /> BETSHIELD <span class="vip-tag" id="vip-badge">VIP</span>
+      <img src="logo.png" alt="BETSHIELD" class="brand-logo" /> BETSHIELD <span class="free-tag">100% GRATUIT</span>
     </div>
     <div class="header-controls">
       <select class="mini-select" id="currency-select" onchange="changeCurrency()">
@@ -457,8 +432,6 @@
         <option value="€">EUR (€)</option>
         <option value="$">USD ($)</option>
       </select>
-      <button class="btn-key" onclick="genererCodeAdmin()" title="Admin">🔑</button>
-      <button class="btn-icon" onclick="openVIP()">💎 VIP</button>
     </div>
   </div>
   <div class="global-bar">
@@ -479,6 +452,12 @@
 <div id="global-tilt-banner">🛑 ALERTE ANTI-TILT : 2 pertes enregistrées aujourd'hui ! Fais une pause jusqu'à demain pour protéger ton capital.</div>
 
 <main>
+  <!-- 2. EMPLACEMENT PUB HAUT (BANNIÈRE 320x50 / 320x100) -->
+  <div class="ad-slot" id="ad-top">
+    <!-- COLLE TON CODE BANNIÈRE HAUT ADSTERRA / MONETAG ICI -->
+    <span>Espace Publicitaire — Bannière Haute</span>
+  </div>
+
   <!-- 1. MATCHS DU JOUR & LIVE -->
   <section id="tab-matches" class="tab-panel active">
     <div class="card">
@@ -497,6 +476,12 @@
       </div>
 
       <div id="matches-list"></div>
+    </div>
+
+    <!-- 3. EMPLACEMENT PUB NATIVE (ENTRE LES BLOCS) -->
+    <div class="ad-slot" id="ad-native">
+      <!-- COLLE TON CODE NATIVE BANNER ADSTERRA / MONETAG ICI -->
+      <span>Espace Publicitaire — Bannière Native</span>
     </div>
 
     <div class="card">
@@ -543,7 +528,6 @@
       <a id="scan-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" style="display:none;">💬 Partager ce Coupon Pro sur WhatsApp</a>
     </div>
 
-    <!-- NOUVEAU : SIMULATEUR DE MONTANTE SÉCURISÉE -->
     <div class="card">
       <h2>📈 Simulateur de Montante Sécurisée</h2>
       <p class="sub">La mise de départ est <strong>automatiquement sécurisée dès le Palier 2</strong> pour jouer sans risque avec les bénéfices.</p>
@@ -634,6 +618,12 @@
   </section>
 </main>
 
+<!-- 4. EMPLACEMENT PUB FIXE BAS (320x50) -->
+<div class="ad-sticky-bottom" id="ad-bottom">
+  <!-- COLLE TON CODE BANNIÈRE 320x50 ADSTERRA / MONETAG ICI -->
+  <span>Espace Publicitaire — 320×50</span>
+</div>
+
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="switchTab('matches', this)"><span class="ico">⚽</span><span>Matchs</span></button>
   <button class="nav-btn" onclick="switchTab('coupons', this)"><span class="ico">🎫</span><span>Coupons</span></button>
@@ -642,20 +632,7 @@
   <button class="nav-btn" onclick="switchTab('journal', this)"><span class="ico">📓</span><span>Journal</span></button>
 </nav>
 
-<div id="vip-modal" class="overlay">
-  <div class="modal">
-    <h2 style="color:var(--gold-light);margin-bottom:6px;">💎 BETSHIELD VIP UNIVERSEL</h2>
-    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Accès à vie hors-ligne sans publicité + badge VIP. Tarif unique : <strong>1 500 FCFA</strong> via Wave.</p>
-    <a href="https://pay.wave.com/m/M_ci_Y7jFRzw9IYHv/c/ci/" target="_blank" rel="noopener noreferrer" class="btn-wave">🐧 Payer 1 500 FCFA via Wave</a>
-    <a href="https://wa.me/2250152830183?text=Bonjour%2C%20j%27ai%20pay%C3%A9%20BETSHIELD%20VIP%20(1500%20FCFA)%2C%20voici%20mon%20re%C3%A7u%20%3A" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 Recevoir mon code sur WhatsApp</a>
-    <input type="text" id="vip-code-input" placeholder="Code VIP (ex: BS-VIP-1234-56)" style="width:100%;margin-top:10px;background:var(--card-2);border:1px solid var(--border);color:#fff;padding:10px;border-radius:10px;" />
-    <button class="btn-primary" style="margin-top:8px;" onclick="activateVIP()">✅ Activer le Code VIP</button>
-    <button class="btn-secondary" onclick="closeVIP()">Fermer</button>
-  </div>
-</div>
-
 <script>
-  const ADMIN_PIN_HASH = '11284e84c8e7a8c5794d42b621a8e43c92488e8d98689614a3533489098a3552';
   let currentCurrency = localStorage.getItem('bs_currency') || 'FCFA';
   let bets = JSON.parse(localStorage.getItem('bs_bets') || '[]');
   let activeLeague = 'ALL';
@@ -674,7 +651,6 @@
   updateCurrencyLabels();
   renderMatches();
   renderJournal();
-  checkVIP();
 
   function formatMoney(amount) { return `${Math.round(amount).toLocaleString('fr-FR')} ${currentCurrency}`; }
   function changeCurrency() {
@@ -824,7 +800,6 @@
     const estWin = stake * totalOdd;
     const stars = realProb >= 45 ? '⭐⭐⭐⭐' : (realProb >= 25 ? '⭐⭐⭐' : (realProb >= 12 ? '⭐⭐' : '⭐'));
 
-    // CALCUL AUTOMATIQUE DE MISE DE SÉCURITÉ
     const safePct = totalOdd >= 8 ? 0.015 : (totalOdd >= 4 ? 0.025 : (totalOdd >= 2.2 ? 0.04 : 0.05));
     const maxSafeStake = bankroll * safePct;
     const isOverStake = stake > maxSafeStake;
@@ -859,14 +834,13 @@
     `;
 
     const waBtn = document.getElementById('scan-wa-btn');
-    const waText = `🎫 *COUPON PRO — ${author.toUpperCase()}* (${book})\nConfiance : ${stars}\n\n` +
+    const waText = `🎫 *COUPON PRO GRATUIT — ${author.toUpperCase()}* (${book})\nConfiance : ${stars}\n\n` +
       items.map((it, i) => `${i + 1}. ${it.name} @ *${it.odd.toFixed(2)}*${i === weakIdx && items.length > 1 ? ' ⚠️' : ' ✅'}`).join('\n') +
-      `\n\n📊 Cote Totale : *${totalOdd.toFixed(2)}*\n💰 Mise : *${formatMoney(stake)}*\n🏆 Gain potentiel : *${formatMoney(estWin)}*\n\nAudité avec BETSHIELD 👇\n${location.href}`;
+      `\n\n📊 Cote Totale : *${totalOdd.toFixed(2)}*\n💰 Mise : *${formatMoney(stake)}*\n🏆 Gain potentiel : *${formatMoney(estWin)}*\n\nAudité gratuitement avec BETSHIELD 👇\n${location.href}`;
     waBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
     waBtn.style.display = 'inline-flex';
   }
 
-  // SIMULATEUR DE MONTANTE SÉCURISÉE
   function calculerMontante() {
     const startStake = parseFloat(document.getElementById('m-start').value) || 2000;
     const odd = parseFloat(document.getElementById('m-odd').value) || 1.45;
@@ -1032,37 +1006,6 @@
     document.getElementById('j-profit').textContent = (totalProfit >= 0 ? '+' : '') + formatMoney(totalProfit);
     document.getElementById('j-winrate').textContent = `${bets.length ? Math.round((wins / bets.length) * 100) : 0}%`;
     document.getElementById('j-roi').textContent = `${totalStake ? ((totalProfit / totalStake) * 100).toFixed(1) : '0'}%`;
-  }
-
-  async function sha256Hex(msg) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-  function sigBS(num4) { return String(((parseInt(num4, 10) * 17 + 193) % 89) + 10); }
-  async function genererCodeAdmin() {
-    const pin = prompt('Code secret Admin :');
-    if (!pin) return;
-    if (await sha256Hex('AS_ADMIN_SALT_' + pin.trim()) !== ADMIN_PIN_HASH) return alert('Accès refusé.');
-    const num4 = Math.floor(1000 + Math.random() * 9000);
-    const code = `BS-VIP-${num4}-${sigBS(num4)}`;
-    navigator.clipboard.writeText(code).catch(() => {});
-    alert(`Code VIP BETSHIELD généré et copié :\n\n${code}`);
-  }
-  function checkVIP() {
-    const code = localStorage.getItem('bs_vip_code') || '';
-    const m = /^BS-VIP-(\d{4})-(\d{2})$/.exec(code);
-    if (m && sigBS(m[1]) === m[2]) document.getElementById('vip-badge').style.display = 'inline-block';
-  }
-  function openVIP() { document.getElementById('vip-modal').style.display = 'flex'; }
-  function closeVIP() { document.getElementById('vip-modal').style.display = 'none'; }
-  function activateVIP() {
-    const raw = document.getElementById('vip-code-input').value.trim().toUpperCase();
-    const m = /^BS-VIP-(\d{4})-(\d{2})$/.exec(raw);
-    if (m && sigBS(m[1]) === m[2]) {
-      localStorage.setItem('bs_vip_code', raw);
-      checkVIP(); closeVIP();
-      alert('🎉 BETSHIELD VIP activé !');
-    } else alert('Code invalide.');
   }
 </script>
 </body>
