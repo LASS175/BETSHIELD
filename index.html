@@ -7,7 +7,7 @@
 <title>BETSHIELD v7.0 — Analyse transparente</title>
 <style>
 :root{--bg:#0b0f19;--card:#111827;--soft:#1f2937;--line:#374151;--gold:#f59e0b;--pale:#fde68a;--green:#10b981;--red:#ef4444;--blue:#38bdf8;--txt:#f9fafb;--muted:#9ca3af}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:76px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:126px}
 header{position:sticky;top:0;z-index:5;background:#0b0f19f5;border-bottom:1px solid var(--line);padding:12px;backdrop-filter:blur(8px)}
 .top{max-width:650px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:900;color:var(--pale);font-size:1.15rem}.tag{font-size:.65rem;background:var(--green);color:#022c22;padding:3px 7px;border-radius:20px}
 main{max-width:650px;margin:auto;padding:14px}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:13px}
@@ -20,6 +20,8 @@ select,input,textarea{width:100%;padding:9px;background:var(--soft);border:1px s
 .result{margin-top:12px;padding:12px;background:#1f2937;border:1px solid var(--line);border-radius:11px;font-size:.8rem;overflow-wrap:anywhere}.metric{font-size:1.2rem;color:var(--pale);font-weight:900}.leg{padding:8px;margin:6px 0;background:#111827;border-left:3px solid var(--green);border-radius:7px}.bar{height:7px;background:#374151;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;background:var(--green)}
 table{width:100%;border-collapse:collapse;font-size:.72rem;margin-top:8px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--pale)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--soft);border-radius:10px;padding:8px;text-align:center}.stat span{display:block;color:var(--muted);font-size:.65rem}.stat strong{font-size:.9rem;color:var(--pale)}
+.ad-slot{width:100%;margin:10px 0 12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ad-sticky-bottom{position:fixed;bottom:64px;left:0;right:0;z-index:5;min-height:50px;background:rgba(11,15,25,0.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
 nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#0b0f19f7;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:6}
 nav button{border:0;background:none;color:var(--muted);font-size:.66rem;font-weight:800}nav button.active{color:var(--pale)}nav span{display:block;font-size:1.15rem}
 @media(max-width:380px){.grid3{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.brand{font-size:1rem}}
@@ -39,6 +41,12 @@ nav button{border:0;background:none;color:var(--muted);font-size:.66rem;font-wei
   <div id="matches-list" class="muted">Chargement des données…</div>
   <div class="matchbottom"><small id="sync-status" class="muted">En attente…</small><button class="mini" onclick="loadMatches()">↻ Actualiser</button></div>
   <div class="notice">Source attendue : <b>matches.json</b> à côté de ce fichier. BETSHIELD ne fabrique aucun calendrier et n’invente pas les cotes manquantes.</div>
+ </div>
+
+ <!-- 1. EMPLACEMENT PUB NATIVE ADSTERRA -->
+ <div class="ad-slot" id="ad-native">
+  <script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b3af32ab987d483544ae36f45ba5cf3c"></script>
+  <div id="container-b3af32ab987d483544ae36f45ba5cf3c"></div>
  </div>
 </section>
 
@@ -71,6 +79,21 @@ nav button{border:0;background:none;color:var(--muted);font-size:.66rem;font-wei
  <div class="card"><h2>Historique</h2><div id="journal-list" class="muted">Aucun pari enregistré.</div></div>
 </section>
 </main>
+
+<!-- 2. EMPLACEMENT PUB FIXE BAS (BANNIÈRE 320x50 ADSTERRA) -->
+<div class="ad-sticky-bottom" id="ad-bottom">
+ <script>
+  atOptions = {
+   'key' : 'c9fda958272de0b39e8fd209e5dcd7a3',
+   'format' : 'iframe',
+   'height' : 50,
+   'width' : 320,
+   'params' : {}
+  };
+ </script>
+ <script data-cfasync="false" src="https://czernik.org/22/c9fda958272de0b39e8fd209e5dcd7a3"></script>
+</div>
+
 <nav><button class="active" data-tab="matches"> <span>⚽</span>Matchs</button><button data-tab="coupons"><span>🎫</span>Coupons</button><button data-tab="predict"><span>🧠</span>Prédictif</button><button data-tab="hedge"><span>⚖️</span>Cashout</button><button data-tab="journal"><span>📓</span>Journal</button></nav>
 <script>
 'use strict';
@@ -195,5 +218,8 @@ function importJournal(e){const f=e.target.files?.[0];if(!f)return;const reader=
 function clearJournal(){if(confirm('Effacer définitivement le journal local ?')){bets=[];saveBets();renderJournal()}}
 renderJournal();loadMatches();setInterval(loadMatches,300000);
 </script>
+
+<!-- 3. BARRE SOCIALE ADSTERRA -->
+<script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
 </body>
 </html>
