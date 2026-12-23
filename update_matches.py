@@ -28,7 +28,12 @@ for d in dates:
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
-        raw_fixtures.extend(payload.get("response", []))
+        errors = payload.get("errors")
+        if errors:
+            print(f"ERREUR API ({d}) : {errors}")
+        items = payload.get("response", [])
+        print(f"Date {d} : {len(items)} match(s) brut(s) reçu(s)")
+        raw_fixtures.extend(items)
 
 seen_ids = set()
 matches = []
