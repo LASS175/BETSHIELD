@@ -82,6 +82,7 @@
       font-weight: 900;
       font-size: 1.02rem;
       color: var(--gold-light);
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -169,6 +170,21 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-2);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
     }
 
     .card {
@@ -429,7 +445,7 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">
+    <div class="brand" onclick="goHome()" title="Retour aux Matchs">
       <span class="brand-logo" aria-label="Logo BETSHIELD">⚽💵</span> BETSHIELD <span class="free-tag">100% GRATUIT</span>
     </div>
     <div class="header-controls">
@@ -488,6 +504,7 @@
 
   <!-- 2. COUPONS PRO, SCANNER & MONTANTE SÉCURISÉE -->
   <section id="tab-coupons" class="tab-panel">
+    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
     <div class="card">
       <h2>🎫 Scanner de Coupon & Mise Sécurisée</h2>
       <p class="sub">L'IA détecte le <strong>maillon faible</strong> et calcule la <strong>mise maximale conseillée</strong> selon ta bankroll.</p>
@@ -531,6 +548,7 @@
 
   <!-- 3. PRÉDICTIF IA (POISSON + VALUE BET) -->
   <section id="tab-predict" class="tab-panel">
+    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
     <div class="card">
       <h2>🧠 Moteur Prédictif & Value Bet</h2>
       <p class="sub">Analyse mathématique par la loi de Poisson pour trouver les cotes rentables sur ton bookmaker.</p>
@@ -560,6 +578,7 @@
 
   <!-- 4. CASHOUT & COUVERTURE -->
   <section id="tab-hedge" class="tab-panel">
+    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
     <div class="card">
       <h2>⚖️ Comparateur Cashout vs Couverture</h2>
       <p class="sub">Il te reste 1 match ? Compare le Cashout de ton bookmaker avec une couverture manuelle.</p>
@@ -578,6 +597,7 @@
 
   <!-- 5. JOURNAL, ANTI-TILT & SAUVEGARDE -->
   <section id="tab-journal" class="tab-panel">
+    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
     <div class="stats-grid">
       <div class="stat-tile"><span>Bilan Net</span><strong id="j-profit">0</strong></div>
       <div class="stat-tile"><span>Réussite</span><strong id="j-winrate">0%</strong></div>
@@ -680,6 +700,11 @@
     const target = document.getElementById('tab-' + id);
     if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goHome() {
+    switchTab('matches', document.querySelectorAll('.nav-btn')[0]);
   }
 
   function matchesLeagueFilter(leagueName, filter) {
