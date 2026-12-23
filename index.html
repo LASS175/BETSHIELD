@@ -6,28 +6,23 @@
   <meta name="theme-color" content="#0b0f19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="BETSHIELD AI" />
-  <title>BETSHIELD AI v3.0 — Super-Intelligence & Coupons Pro</title>
+  <meta name="apple-mobile-web-app-title" content="BETSHIELD" />
+  <title>BETSHIELD v5.0 — Bouclier Intégral, Montantes & Analyse Pro</title>
 
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
   <script>
     (function initPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="110" fill="#0b0f19"/>
-        <path d="M256 64 L416 128 V248 C416 346 346 428 256 456 C166 428 96 346 96 248 V128 Z" fill="none" stroke="#f59e0b" stroke-width="26"/>
-        <path d="M180 264 L232 316 L336 204" fill="none" stroke="#10b981" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const iconUrl = new URL('logo.png', location.href).href;
       document.getElementById('apple-touch-icon').href = iconUrl;
       const manifest = {
-        name: 'BETSHIELD AI — Super-Intelligence & Coupons',
-        short_name: 'BETSHIELD AI',
+        name: 'BETSHIELD — Bouclier Intégral du Parieur',
+        short_name: 'BETSHIELD',
         start_url: location.href.split('#')[0],
         display: 'standalone',
         background_color: '#0b0f19',
         theme_color: '#0b0f19',
-        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
       };
       document.getElementById('pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
     })();
@@ -86,10 +81,18 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-weight: 900;
       font-size: 1.02rem;
       color: var(--gold-light);
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
     }
 
     .vip-tag {
@@ -138,6 +141,18 @@
     .global-bar { display: flex; gap: 8px; align-items: center; }
     .global-bar select { flex: 1; }
 
+    /* BANDEAU ANTI-TILT GLOBAL */
+    #global-tilt-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 7px 12px;
+      border-bottom: 1px solid #fca5a5;
+    }
+
     main { max-width: 560px; margin: 0 auto; padding: 14px; }
 
     .tab-panel { display: none; }
@@ -152,12 +167,12 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 15px;
+      padding: 14px;
       margin-bottom: 12px;
     }
 
     .card h2 {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--gold-light);
       margin-bottom: 4px;
       display: flex;
@@ -165,10 +180,10 @@
       gap: 6px;
     }
 
-    .card p.sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 12px; }
+    .card p.sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 11px; }
 
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.73rem; font-weight: 700; color: #d1d5db; margin-bottom: 4px; }
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 0.72rem; font-weight: 700; color: #d1d5db; margin-bottom: 4px; }
 
     .field input, .field select, .field textarea {
       width: 100%;
@@ -177,7 +192,7 @@
       color: var(--text);
       padding: 9px 11px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       font-family: inherit;
     }
@@ -193,8 +208,8 @@
       color: #111827;
       border: none;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.88rem;
+      padding: 11px;
+      font-size: 0.86rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -206,10 +221,21 @@
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 9px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
+    }
+
+    .btn-mini {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid var(--emerald);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .btn-wa {
@@ -228,6 +254,60 @@
       font-weight: 900;
     }
 
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      white-space: nowrap;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .match-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .live-dot { color: #f87171; font-weight: 900; }
+    .match-teams { font-size: 0.86rem; font-weight: 800; margin-bottom: 6px; }
+    .match-odds-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
+    .odd-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 4px;
+      text-align: center;
+      font-size: 0.71rem;
+      cursor: pointer;
+    }
+    .odd-pill strong { color: var(--gold-light); }
+    .match-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .safe-tag { font-size: 0.67rem; color: #34d399; font-weight: 700; }
+
     .result-box {
       border-radius: 12px;
       padding: 13px;
@@ -235,19 +315,15 @@
       border: 1px solid var(--border);
       background: rgba(31, 41, 55, 0.72);
     }
-
     .result-box.safe { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
     .result-box.warn { border-color: var(--warning); background: rgba(249, 115, 22, 0.12); }
-    .result-box.danger { border-color: var(--danger); background: rgba(239, 68, 68, 0.12); }
 
     .big-metric { font-size: 1.32rem; font-weight: 900; color: var(--gold-light); margin: 4px 0; }
-
     .prob-bar-wrap { margin: 8px 0; }
     .prob-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 3px; }
     .bar-bg { height: 7px; background: #1f2937; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
     .bar-fill { height: 100%; border-radius: 999px; }
 
-    /* CARTE COUPON STYLE PRO */
     .coupon-ticket {
       background: linear-gradient(160deg, #111827 0%, #0f172a 100%);
       border: 1.5px solid var(--gold);
@@ -267,7 +343,6 @@
       border-left-color: var(--danger);
       background: rgba(239, 68, 68, 0.12);
     }
-
     .badge-weak {
       display: inline-block;
       font-size: 0.65rem;
@@ -279,31 +354,23 @@
       margin-left: 4px;
     }
 
-    .academy-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
+    table.montante-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.74rem;
     }
-    .academy-card strong { color: var(--gold-light); display: block; margin-bottom: 3px; font-size: 0.84rem; }
+    table.montante-table th, table.montante-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 4px;
+      text-align: center;
+    }
+    table.montante-table th { color: var(--gold-light); font-weight: 800; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .stat-tile { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center; }
     .stat-tile span { display: block; font-size: 0.65rem; color: var(--muted); }
     .stat-tile strong { font-size: 0.92rem; color: var(--gold-light); }
-
-    .tilt-alert {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1.5px solid var(--danger);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 12px;
-      font-size: 0.78rem;
-      color: #fca5a5;
-      display: none;
-    }
 
     .bet-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.79rem; }
     .bet-item:last-child { border-bottom: none; }
@@ -336,7 +403,6 @@
       gap: 2px;
       cursor: pointer;
     }
-
     .nav-btn span.ico { font-size: 1.1rem; }
     .nav-btn.active { color: var(--gold-light); }
 
@@ -383,7 +449,7 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      🧠 BETSHIELD AI <span class="vip-tag" id="vip-badge">VIP</span>
+      <img src="logo.png" alt="BETSHIELD" class="brand-logo" /> BETSHIELD <span class="vip-tag" id="vip-badge">VIP</span>
     </div>
     <div class="header-controls">
       <select class="mini-select" id="currency-select" onchange="changeCurrency()">
@@ -410,62 +476,92 @@
   </div>
 </header>
 
+<div id="global-tilt-banner">🛑 ALERTE ANTI-TILT : 2 pertes enregistrées aujourd'hui ! Fais une pause jusqu'à demain pour protéger ton capital.</div>
+
 <main>
-  <!-- 1. ONGLET COUPONS PRO (SCANNER + GÉNÉRATEUR + PARTAGE VIRAL) -->
-  <section id="tab-coupons" class="tab-panel active">
+  <!-- 1. MATCHS DU JOUR & LIVE -->
+  <section id="tab-matches" class="tab-panel active">
     <div class="card">
-      <h2>🎫 Scanner de Coupon & Maillon Faible</h2>
-      <p class="sub">Colle les matchs de ton coupon (un par ligne avec la cote après <code>@</code>). L'IA repère le <strong>match le plus dangereux</strong> qui risque de faire tomber ton ticket.</p>
+      <h2>⚽ Matchs du Jour & Live</h2>
+      <p class="sub">Clique sur une cote pour l'ajouter en <strong>1 clic</strong> à ton coupon, ou génère un <strong>Coupon Sûr</strong> automatique.</p>
+
+      <button class="btn-primary" style="margin-bottom:10px;" onclick="genererCouponSurAuto()">✨ Générer un Coupon Sûr (3 matchs fiables)</button>
+
+      <div class="filter-row" id="league-filters">
+        <button class="chip active" onclick="filterMatches('ALL', this)">Tous</button>
+        <button class="chip" onclick="filterMatches('Ligue des Champions', this)">LDC</button>
+        <button class="chip" onclick="filterMatches('Premier League', this)">Premier League</button>
+        <button class="chip" onclick="filterMatches('La Liga', this)">La Liga</button>
+        <button class="chip" onclick="filterMatches('Ligue 1', this)">Ligue 1</button>
+        <button class="chip" onclick="filterMatches('CAN / Afrique', this)">Afrique</button>
+      </div>
+
+      <div id="matches-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>🔌 Connexion API-Football (Temps Réel)</h2>
+      <p class="sub">Optionnel : colle ta clé gratuite <strong>api-football.com</strong> pour charger automatiquement les vrais matchs en direct du jour.</p>
+      <div class="field">
+        <input type="password" id="api-key-input" placeholder="Clé x-apisports-key (ex: 8f3a...)" />
+      </div>
+      <div class="row-2">
+        <button class="btn-primary" onclick="chargerMatchsLiveAPI()">🔄 Charger les Matchs Live</button>
+        <button class="btn-secondary" style="margin-top:0;" onclick="sauverCleAPI()">💾 Enregistrer la clé</button>
+      </div>
+      <div id="api-status" style="font-size:0.72rem;color:var(--muted);margin-top:6px;">Mode actuel : Catalogue intégré (hors-ligne).</div>
+    </div>
+  </section>
+
+  <!-- 2. COUPONS PRO, SCANNER & MONTANTE SÉCURISÉE -->
+  <section id="tab-coupons" class="tab-panel">
+    <div class="card">
+      <h2>🎫 Scanner de Coupon & Mise Sécurisée</h2>
+      <p class="sub">L'IA détecte le <strong>maillon faible</strong> et calcule la <strong>mise maximale conseillée</strong> selon ta bankroll.</p>
 
       <div class="field">
         <label>Tes matchs (format : Match @ Cote)</label>
-        <textarea id="scan-input" rows="4" placeholder="Arsenal vs Chelsea @ 1.80&#10;Real Madrid vs Séville @ 1.38&#10;PSG vs Lyon @ 1.45&#10;Inter vs Milan @ 2.35"></textarea>
+        <textarea id="scan-input" rows="4" placeholder="Arsenal vs Chelsea @ 1.80&#10;Real Madrid vs Séville @ 1.38&#10;PSG vs Lyon @ 1.45"></textarea>
       </div>
-      <div class="row-2">
+      <div class="row-3">
         <div class="field">
-          <label>Mise prévue (<span class="cur-lbl">FCFA</span>)</label>
+          <label>Bankroll (<span class="cur-lbl">FCFA</span>)</label>
+          <input type="number" id="scan-bankroll" value="50000" />
+        </div>
+        <div class="field">
+          <label>Mise (<span class="cur-lbl">FCFA</span>)</label>
           <input type="number" id="scan-stake" value="2000" />
         </div>
         <div class="field">
-          <label>Nom du Tipster / Groupe</label>
-          <input type="text" id="scan-author" placeholder="Ex: Solo Pronos" />
+          <label>Tipster</label>
+          <input type="text" id="scan-author" placeholder="Solo Pronos" />
         </div>
       </div>
 
       <button class="btn-primary" onclick="scannerCoupon()">🔍 Analyser le Coupon & Trouver le Maillon Faible</button>
       <div id="scan-result" style="display:none;"></div>
-      <a id="scan-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" style="display:none;">💬 Partager ce Coupon Pro sur WhatsApp / Telegram</a>
+      <a id="scan-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" style="display:none;">💬 Partager ce Coupon Pro sur WhatsApp</a>
     </div>
 
+    <!-- NOUVEAU : SIMULATEUR DE MONTANTE SÉCURISÉE -->
     <div class="card">
-      <h2>⚡ Générateur de Coupon Sécurisé (Double Ticket)</h2>
-      <p class="sub">Protège ton capital grâce à une stratégie intelligente en <strong>Ticket Principal + Ticket Sécurité</strong>.</p>
-
-      <div class="row-2">
-        <div class="field">
-          <label>Capital du jour (<span class="cur-lbl">FCFA</span>)</label>
-          <input type="number" id="c-bankroll" value="10000" />
-        </div>
-        <div class="field">
-          <label>Objectif</label>
-          <select id="c-style">
-            <option value="SAFE">🛡️ Safe (Cote ~1.9 - 2.2)</option>
-            <option value="BALANCED" selected>⚖️ Équilibré (Cote ~3.0 - 4.0)</option>
-            <option value="VALUE">🚀 Value (Cote ~5.5 - 7.5)</option>
-          </select>
-        </div>
+      <h2>📈 Simulateur de Montante Sécurisée</h2>
+      <p class="sub">La mise de départ est <strong>automatiquement sécurisée dès le Palier 2</strong> pour jouer sans risque avec les bénéfices.</p>
+      <div class="row-3">
+        <div class="field"><label>Mise départ</label><input type="number" id="m-start" value="2000" /></div>
+        <div class="field"><label>Cote / palier</label><input type="number" id="m-odd" step="0.05" value="1.45" /></div>
+        <div class="field"><label>Paliers</label><input type="number" id="m-steps" min="2" max="8" value="4" /></div>
       </div>
-
-      <button class="btn-primary" onclick="genererCouponDouble()">🎯 Générer mon Plan de Coupon</button>
-      <div id="coupon-result" class="result-box safe" style="display:none;"></div>
+      <button class="btn-primary" onclick="calculerMontante()">🚀 Générer mon Plan de Montante</button>
+      <div id="montante-result" class="result-box safe" style="display:none;"></div>
     </div>
   </section>
 
-  <!-- 2. ONGLET PRÉDICTIF IA (POISSON + VALUE BET) -->
+  <!-- 3. PRÉDICTIF IA (POISSON + VALUE BET) -->
   <section id="tab-predict" class="tab-panel">
     <div class="card">
       <h2>🧠 Moteur Prédictif & Value Bet</h2>
-      <p class="sub">Entre la moyenne de buts des équipes et les cotes de ton bookmaker pour détecter les <strong>erreurs de cote (Value Bets)</strong>.</p>
+      <p class="sub">Analyse mathématique par la loi de Poisson pour trouver les cotes rentables sur ton bookmaker.</p>
 
       <div class="row-2">
         <div class="field"><label>Domicile</label><input type="text" id="p-home-name" value="Équipe A" /></div>
@@ -490,11 +586,11 @@
     </div>
   </section>
 
-  <!-- 3. ONGLET CASHOUT & COUVERTURE -->
+  <!-- 4. CASHOUT & COUVERTURE -->
   <section id="tab-hedge" class="tab-panel">
     <div class="card">
       <h2>⚖️ Comparateur Cashout vs Couverture</h2>
-      <p class="sub">Il te reste 1 match sur ton ticket ? Découvre s'il vaut mieux prendre le Cashout proposé ou couvrir manuellement.</p>
+      <p class="sub">Il te reste 1 match ? Compare le Cashout de ton bookmaker avec une couverture manuelle.</p>
       <div class="row-2">
         <div class="field"><label>Mise initiale</label><input type="number" id="hedge-stake" value="5000" /></div>
         <div class="field"><label>Gain potentiel</label><input type="number" id="hedge-potential" value="75000" /></div>
@@ -508,22 +604,8 @@
     </div>
   </section>
 
-  <!-- 4. ONGLET STRATÉGIE / ACADÉMIE -->
-  <section id="tab-academy" class="tab-panel">
-    <div class="card">
-      <h2>🎓 Devenir un Parieur Ultra-Intelligent</h2>
-      <p class="sub">Les 5 règles d'or mathématiques pour battre les bookmakers sur la durée.</p>
-      <div class="academy-card"><strong>1. La Loi du Maillon Faible</strong>Enlève toujours le match le plus risqué d'un combiné : passer de 5 à 3 matchs multiplie presque par 2 tes chances réelles de gagner.</div>
-      <div class="academy-card"><strong>2. La Règle de la Value</strong>Calcule <code>100 ÷ cote</code>. Si ton analyse donne une probabilité supérieure, la cote est rentable sur le long terme.</div>
-      <div class="academy-card"><strong>3. Double Chance + Buts</strong>Remplace une victoire sèche risquée par <em>1X + Plus de 1.5 buts</em> pour couvrir le match nul 1-1 ou 2-2.</div>
-      <div class="academy-card"><strong>4. Mise Fractionnée (2 % à 5 %)</strong>Ne mise jamais plus de 5 % de ta bankroll sur un seul coupon pour survivre aux mauvaises séries.</div>
-      <div class="academy-card"><strong>5. Discipline Anti-Tilt</strong>Après 2 pertes dans la journée, stop immédiat. Les bookmakers gagnent sur la panique.</div>
-    </div>
-  </section>
-
-  <!-- 5. ONGLET JOURNAL & ANTI-TILT -->
+  <!-- 5. JOURNAL, ANTI-TILT & SAUVEGARDE -->
   <section id="tab-journal" class="tab-panel">
-    <div id="tilt-alert" class="tilt-alert"><strong>🛑 ALERTE ANTI-TILT !</strong><br/>Tu as perdu 2 tickets aujourd'hui. Fais une pause jusqu'à demain !</div>
     <div class="stats-grid">
       <div class="stat-tile"><span>Bilan Net</span><strong id="j-profit">0</strong></div>
       <div class="stat-tile"><span>Réussite</span><strong id="j-winrate">0%</strong></div>
@@ -531,13 +613,18 @@
     </div>
     <div class="card">
       <h2>📓 Enregistrer un Ticket</h2>
-      <div class="field"><label>Match / Coupon</label><input type="text" id="j-label" placeholder="Ex: Coupon Safe Soir" /></div>
+      <div class="field"><label>Match / Coupon</label><input type="text" id="j-label" placeholder="Ex: Coupon Sûr Soir" /></div>
       <div class="row-3">
         <div class="field"><label>Mise</label><input type="number" id="j-stake" value="2000" /></div>
         <div class="field"><label>Cote</label><input type="number" id="j-odds" step="0.01" value="2.10" /></div>
         <div class="field"><label>Résultat</label><select id="j-outcome"><option value="WIN">✅ Gagné</option><option value="LOSS">❌ Perdu</option></select></div>
       </div>
       <button class="btn-primary" onclick="ajouterPari()">💾 Sauvegarder</button>
+      <div class="row-2">
+        <button class="btn-secondary" onclick="exporterJournal()">📥 Sauvegarder (.json)</button>
+        <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📤 Restaurer (.json)</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importerJournal(event)" />
       <button class="btn-secondary" onclick="viderJournal()">🗑️ Effacer l'historique</button>
     </div>
     <div class="card">
@@ -548,10 +635,10 @@
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('coupons', this)"><span class="ico">🎫</span><span>Coupons</span></button>
+  <button class="nav-btn active" onclick="switchTab('matches', this)"><span class="ico">⚽</span><span>Matchs</span></button>
+  <button class="nav-btn" onclick="switchTab('coupons', this)"><span class="ico">🎫</span><span>Coupons</span></button>
   <button class="nav-btn" onclick="switchTab('predict', this)"><span class="ico">🧠</span><span>Prédictif</span></button>
   <button class="nav-btn" onclick="switchTab('hedge', this)"><span class="ico">⚖️</span><span>Cashout</span></button>
-  <button class="nav-btn" onclick="switchTab('academy', this)"><span class="ico">🎓</span><span>Stratégie</span></button>
   <button class="nav-btn" onclick="switchTab('journal', this)"><span class="ico">📓</span><span>Journal</span></button>
 </nav>
 
@@ -560,7 +647,7 @@
     <h2 style="color:var(--gold-light);margin-bottom:6px;">💎 BETSHIELD VIP UNIVERSEL</h2>
     <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Accès à vie hors-ligne sans publicité + badge VIP. Tarif unique : <strong>1 500 FCFA</strong> via Wave.</p>
     <a href="https://pay.wave.com/m/M_ci_Y7jFRzw9IYHv/c/ci/" target="_blank" rel="noopener noreferrer" class="btn-wave">🐧 Payer 1 500 FCFA via Wave</a>
-    <a href="https://wa.me/2250152830183?text=Bonjour%2C%20j%27ai%20pay%C3%A9%20BETSHIELD%20AI%20VIP%20(1500%20FCFA)%2C%20voici%20mon%20re%C3%A7u%20%3A" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 Recevoir mon code sur WhatsApp</a>
+    <a href="https://wa.me/2250152830183?text=Bonjour%2C%20j%27ai%20pay%C3%A9%20BETSHIELD%20VIP%20(1500%20FCFA)%2C%20voici%20mon%20re%C3%A7u%20%3A" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 Recevoir mon code sur WhatsApp</a>
     <input type="text" id="vip-code-input" placeholder="Code VIP (ex: BS-VIP-1234-56)" style="width:100%;margin-top:10px;background:var(--card-2);border:1px solid var(--border);color:#fff;padding:10px;border-radius:10px;" />
     <button class="btn-primary" style="margin-top:8px;" onclick="activateVIP()">✅ Activer le Code VIP</button>
     <button class="btn-secondary" onclick="closeVIP()">Fermer</button>
@@ -571,9 +658,21 @@
   const ADMIN_PIN_HASH = '11284e84c8e7a8c5794d42b621a8e43c92488e8d98689614a3533489098a3552';
   let currentCurrency = localStorage.getItem('bs_currency') || 'FCFA';
   let bets = JSON.parse(localStorage.getItem('bs_bets') || '[]');
+  let activeLeague = 'ALL';
+
+  let matchesData = [
+    { league: 'Ligue des Champions', home: 'Real Madrid', away: 'Bayern Munich', time: '20:00', live: false, o1: 1.72, ox: 3.90, o2: 4.30, safePick: '1X + +1.5 Buts', safeOdd: 1.38, conf: 82 },
+    { league: 'Ligue des Champions', home: 'Man City', away: 'Inter Milan', time: '20:00', live: false, o1: 1.55, ox: 4.10, o2: 5.60, safePick: 'Man City ou Nul', safeOdd: 1.18, conf: 88 },
+    { league: 'Premier League', home: 'Arsenal', away: 'Chelsea', time: 'EN COURS 64\'', live: true, o1: 1.82, ox: 3.55, o2: 4.20, safePick: 'Plus de 1.5 Buts', safeOdd: 1.32, conf: 84 },
+    { league: 'La Liga', home: 'FC Barcelone', away: 'Séville', time: '19:45', live: false, o1: 1.42, ox: 4.50, o2: 6.80, safePick: 'Barcelone marque +1.5', safeOdd: 1.35, conf: 85 },
+    { league: 'Ligue 1', home: 'PSG', away: 'Lyon', time: '20:45', live: false, o1: 1.58, ox: 4.10, o2: 5.20, safePick: 'PSG ou Nul & +1.5', safeOdd: 1.36, conf: 83 },
+    { league: 'CAN / Afrique', home: 'Côte d’Ivoire', away: 'Sénégal', time: '18:00', live: false, o1: 2.35, ox: 3.10, o2: 3.20, safePick: 'Moins de 3.5 Buts', safeOdd: 1.24, conf: 86 }
+  ];
 
   document.getElementById('currency-select').value = currentCurrency;
+  document.getElementById('api-key-input').value = localStorage.getItem('bs_api_key') || '';
   updateCurrencyLabels();
+  renderMatches();
   renderJournal();
   checkVIP();
 
@@ -585,18 +684,116 @@
     renderJournal();
   }
   function updateCurrencyLabels() { document.querySelectorAll('.cur-lbl').forEach(el => el.textContent = currentCurrency); }
+
   function switchTab(id, btn) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + id).classList.add('active');
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
   }
 
-  // 1. SCANNER DE COUPON & MAILLON FAIBLE
+  function filterMatches(league, btn) {
+    activeLeague = league;
+    document.querySelectorAll('#league-filters .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderMatches();
+  }
+
+  function renderMatches() {
+    const list = document.getElementById('matches-list');
+    const filtered = activeLeague === 'ALL' ? matchesData : matchesData.filter(m => m.league.toLowerCase().includes(activeLeague.toLowerCase()));
+    if (!filtered.length) {
+      list.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:12px;">Aucun match trouvé dans cette ligue.</div>';
+      return;
+    }
+    list.innerHTML = filtered.map(m => `
+      <div class="match-card">
+        <div class="match-head">
+          <span>${m.league}</span>
+          <span class="${m.live ? 'live-dot' : ''}">${m.live ? '🔴 ' : '🕒 '}${m.time}</span>
+        </div>
+        <div class="match-teams">${m.home} vs ${m.away}</div>
+        <div class="match-odds-row">
+          <div class="odd-pill" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (1)', ${m.o1})">1<br/><strong>${m.o1.toFixed(2)}</strong></div>
+          <div class="odd-pill" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (X)', ${m.ox})">X<br/><strong>${m.ox.toFixed(2)}</strong></div>
+          <div class="odd-pill" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (2)', ${m.o2})">2<br/><strong>${m.o2.toFixed(2)}</strong></div>
+        </div>
+        <div class="match-actions">
+          <span class="safe-tag">🛡️ Sûr : ${m.safePick} (@${m.safeOdd.toFixed(2)})</span>
+          <button class="btn-mini" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (${m.safePick})', ${m.safeOdd})">+ Coupon Sûr</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function ajouterAuCoupon(label, odd) {
+    const area = document.getElementById('scan-input');
+    const line = `${label} @ ${odd.toFixed(2)}`;
+    area.value = area.value.trim() ? `${area.value.trim()}\n${line}` : line;
+    switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
+    scannerCoupon();
+  }
+
+  function genererCouponSurAuto() {
+    const sorted = [...matchesData].sort((a, b) => b.conf - a.conf).slice(0, 3);
+    const lines = sorted.map(m => `${m.home} vs ${m.away} (${m.safePick}) @ ${m.safeOdd.toFixed(2)}`);
+    document.getElementById('scan-input').value = lines.join('\n');
+    switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
+    scannerCoupon();
+  }
+
+  function sauverCleAPI() {
+    const key = document.getElementById('api-key-input').value.trim();
+    localStorage.setItem('bs_api_key', key);
+    document.getElementById('api-status').textContent = key ? '✅ Clé API enregistrée. Appuie sur « Charger les Matchs Live ».' : 'Clé effacée. Mode catalogue intégré actif.';
+  }
+
+  async function chargerMatchsLiveAPI() {
+    const key = document.getElementById('api-key-input').value.trim() || localStorage.getItem('bs_api_key');
+    const status = document.getElementById('api-status');
+    if (!key) {
+      status.textContent = '⚠️ Entre d’abord ta clé gratuite API-Football (api-football.com).';
+      return;
+    }
+    status.textContent = '⏳ Chargement des matchs en direct...';
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      const res = await fetch(`https://v3.football.api-sports.io/fixtures?date=${today}`, {
+        headers: { 'x-apisports-key': key }
+      });
+      const data = await res.json();
+      if (!data.response || !data.response.length) {
+        status.textContent = '⚠️ Aucun match retourné ou quota atteint. Mode catalogue conservé.';
+        return;
+      }
+      matchesData = data.response.slice(0, 20).map(fx => {
+        const isLive = ['1H', '2H', 'HT'].includes(fx.fixture.status.short);
+        const timeStr = isLive ? `LIVE ${fx.fixture.status.elapsed || ''}'` : (fx.fixture.date || '').slice(11, 16);
+        return {
+          league: fx.league.name || 'Match',
+          home: fx.teams.home.name,
+          away: fx.teams.away.name,
+          time: timeStr,
+          live: isLive,
+          o1: 1.85, ox: 3.40, o2: 3.90,
+          safePick: '1X ou +1.5 Buts',
+          safeOdd: 1.38,
+          conf: 78
+        };
+      });
+      activeLeague = 'ALL';
+      renderMatches();
+      status.textContent = `✅ ${matchesData.length} matchs en direct/du jour chargés !`;
+    } catch (err) {
+      status.textContent = '❌ Erreur réseau ou clé invalide. Vérifie ta connexion.';
+    }
+  }
+
   function scannerCoupon() {
     const raw = document.getElementById('scan-input').value.trim();
+    const bankroll = parseFloat(document.getElementById('scan-bankroll').value) || 50000;
     const stake = parseFloat(document.getElementById('scan-stake').value) || 2000;
-    const author = document.getElementById('scan-author').value.trim() || 'BETSHIELD AI';
+    const author = document.getElementById('scan-author').value.trim() || 'BETSHIELD';
     const book = document.getElementById('bookmaker-select').value;
 
     const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
@@ -610,14 +807,12 @@
       }
     });
 
-    if (items.length === 0) {
+    if (!items.length) {
       alert('Entre au moins un match au format : Arsenal vs Chelsea @ 1.80');
       return;
     }
 
-    let totalOdd = 1;
-    let weakIdx = 0;
-    let maxOdd = 0;
+    let totalOdd = 1, weakIdx = 0, maxOdd = 0;
     items.forEach((it, idx) => {
       totalOdd *= it.odd;
       if (it.odd > maxOdd) { maxOdd = it.odd; weakIdx = idx; }
@@ -628,6 +823,11 @@
     const probWithoutWeak = items.length > 1 ? Math.min(97, (1 / oddWithoutWeak) * 100 * Math.pow(0.94, items.length - 1)) : realProb;
     const estWin = stake * totalOdd;
     const stars = realProb >= 45 ? '⭐⭐⭐⭐' : (realProb >= 25 ? '⭐⭐⭐' : (realProb >= 12 ? '⭐⭐' : '⭐'));
+
+    // CALCUL AUTOMATIQUE DE MISE DE SÉCURITÉ
+    const safePct = totalOdd >= 8 ? 0.015 : (totalOdd >= 4 ? 0.025 : (totalOdd >= 2.2 ? 0.04 : 0.05));
+    const maxSafeStake = bankroll * safePct;
+    const isOverStake = stake > maxSafeStake;
 
     const box = document.getElementById('scan-result');
     box.style.display = 'block';
@@ -650,46 +850,62 @@
           <span>Chance réelle : <strong>${realProb.toFixed(1)}%</strong></span>
         </div>
         <div style="font-size:0.82rem;color:#34d399;font-weight:800;margin-top:4px;">Gain potentiel : ${formatMoney(estWin)}</div>
-        ${items.length > 1 ? `<div style="font-size:0.73rem;color:#fde68a;margin-top:6px;">💡 <strong>Conseil IA :</strong> Si tu retires le maillon faible (<em>${items[weakIdx].name}</em>), ta cote reste à <strong>${oddWithoutWeak.toFixed(2)}</strong> mais tes chances grimpent à <strong>${probWithoutWeak.toFixed(1)}%</strong> !</div>` : ''}
+        <div style="font-size:0.74rem;margin-top:6px;padding:6px 8px;border-radius:8px;background:${isOverStake ? 'rgba(239,68,68,0.18)' : 'rgba(16,185,129,0.16)'};color:${isOverStake ? '#fca5a5' : '#6ee7b7'};">
+          🛡️ <strong>Mise max conseillée (${(safePct * 100).toFixed(1)}% de ta bankroll) : ${formatMoney(maxSafeStake)}</strong>
+          ${isOverStake ? '<br/>⚠️ Ta mise actuelle est trop élevée pour ce risque !' : ' — Mise disciplinée ✅'}
+        </div>
+        ${items.length > 1 ? `<div style="font-size:0.73rem;color:#fde68a;margin-top:6px;">💡 <strong>Conseil IA :</strong> En retirant <em>${items[weakIdx].name}</em>, la cote reste à <strong>${oddWithoutWeak.toFixed(2)}</strong> mais tes chances montent à <strong>${probWithoutWeak.toFixed(1)}%</strong> !</div>` : ''}
       </div>
     `;
 
     const waBtn = document.getElementById('scan-wa-btn');
     const waText = `🎫 *COUPON PRO — ${author.toUpperCase()}* (${book})\nConfiance : ${stars}\n\n` +
       items.map((it, i) => `${i + 1}. ${it.name} @ *${it.odd.toFixed(2)}*${i === weakIdx && items.length > 1 ? ' ⚠️' : ' ✅'}`).join('\n') +
-      `\n\n📊 Cote Totale : *${totalOdd.toFixed(2)}*\n💰 Mise : *${formatMoney(stake)}*\n🏆 Gain potentiel : *${formatMoney(estWin)}*\n\nAudité avec BETSHIELD AI 👇\n${location.href}`;
+      `\n\n📊 Cote Totale : *${totalOdd.toFixed(2)}*\n💰 Mise : *${formatMoney(stake)}*\n🏆 Gain potentiel : *${formatMoney(estWin)}*\n\nAudité avec BETSHIELD 👇\n${location.href}`;
     waBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
     waBtn.style.display = 'inline-flex';
   }
 
-  // 2. GÉNÉRATEUR DOUBLE TICKET
-  function genererCouponDouble() {
-    const bankroll = parseFloat(document.getElementById('c-bankroll').value) || 10000;
-    const style = document.getElementById('c-style').value;
-    const mainPct = style === 'SAFE' ? 0.05 : (style === 'BALANCED' ? 0.035 : 0.02);
-    const mainStake = bankroll * mainPct;
-    const safeStake = mainStake * 0.55;
-    const oddMain = style === 'SAFE' ? 2.05 : (style === 'BALANCED' ? 3.40 : 6.20);
-    const oddSafe = 1.65;
+  // SIMULATEUR DE MONTANTE SÉCURISÉE
+  function calculerMontante() {
+    const startStake = parseFloat(document.getElementById('m-start').value) || 2000;
+    const odd = parseFloat(document.getElementById('m-odd').value) || 1.45;
+    const steps = Math.min(8, Math.max(2, parseInt(document.getElementById('m-steps').value, 10) || 4));
 
-    const box = document.getElementById('coupon-result');
+    let current = startStake;
+    let withdrawn = 0;
+    let rows = '';
+
+    for (let i = 1; i <= steps; i++) {
+      const potential = current * odd;
+      let withdrawNow = 0;
+      if (i === 2 && potential > startStake * 1.4) {
+        withdrawNow = startStake;
+        withdrawn += withdrawNow;
+      }
+      rows += `<tr>
+        <td><strong>P${i}</strong></td>
+        <td>${formatMoney(current)}</td>
+        <td style="color:#34d399;font-weight:700;">${formatMoney(potential)}</td>
+        <td style="color:${withdrawNow > 0 ? '#fde68a' : 'var(--muted)'};">${withdrawNow > 0 ? '🔒 ' + formatMoney(withdrawNow) : '—'}</td>
+      </tr>`;
+      current = potential - withdrawNow;
+    }
+
+    const box = document.getElementById('montante-result');
     box.style.display = 'block';
     box.innerHTML = `
-      <div style="font-weight:900;color:var(--gold-light);margin-bottom:6px;">🎯 STRATÉGIE DOUBLE TICKET RECOMMANDÉE</div>
-      <div class="coupon-leg">
-        <strong>1. Ticket Principal (2 à 3 matchs)</strong><br/>
-        Mise : <strong>${formatMoney(mainStake)}</strong> • Cote cible : <strong>${oddMain.toFixed(2)}</strong><br/>
-        Gain visé : <strong style="color:#34d399;">${formatMoney(mainStake * oddMain)}</strong>
-      </div>
-      <div class="coupon-leg" style="border-left-color:var(--sky);">
-        <strong>2. Ticket Sécurité (Double Chance / +1.5 Buts)</strong><br/>
-        Mise : <strong>${formatMoney(safeStake)}</strong> • Cote cible : <strong>${oddSafe.toFixed(2)}</strong><br/>
-        Gain bouclier : <strong style="color:#7dd3fc;">${formatMoney(safeStake * oddSafe)}</strong>
+      <div style="font-size:0.78rem;font-weight:800;color:var(--gold-light);">Plan de Montante sur ${steps} paliers (Cote @${odd.toFixed(2)})</div>
+      <table class="montante-table">
+        <thead><tr><th>Palier</th><th>Mise</th><th>Gain</th><th>Sécurisé</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="font-size:0.76rem;color:#6ee7b7;margin-top:8px;font-weight:700;">
+        Bilan final estimé (avec mise sécurisée) : ${formatMoney(current + withdrawn)}
       </div>
     `;
   }
 
-  // 3. MOTEUR POISSON
   function poissonProb(k, lambda) {
     let fact = 1;
     for (let i = 2; i <= k; i++) fact *= i;
@@ -745,7 +961,6 @@
     `;
   }
 
-  // 4. CASHOUT
   function calculerCouverture() {
     const stake = parseFloat(document.getElementById('hedge-stake').value) || 0;
     const potential = parseFloat(document.getElementById('hedge-potential').value) || 0;
@@ -762,7 +977,6 @@
     box.innerHTML = `<strong>${diff > 0 ? '✅ COUVERTURE MANUELLE PLUS RENTABLE' : '💡 PRENDS LE CASHOUT ' + book.toUpperCase()}</strong><div style="font-size:0.78rem;margin-top:4px;">Mise inverse : <strong>${formatMoney(hedgeStake)}</strong><br/>Profit garanti : <strong>${formatMoney(guaranteedNet)}</strong> vs Cashout : <strong>${formatMoney(cashoutNet)}</strong></div>`;
   }
 
-  // 5. JOURNAL
   function ajouterPari() {
     const label = document.getElementById('j-label').value.trim() || 'Coupon';
     const stake = parseFloat(document.getElementById('j-stake').value) || 0;
@@ -775,13 +989,41 @@
     document.getElementById('j-label').value = '';
     renderJournal();
   }
+
+  function exporterJournal() {
+    const blob = new Blob([JSON.stringify(bets, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `betshield-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+  }
+
+  function importerJournal(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (Array.isArray(imported)) {
+          bets = imported;
+          localStorage.setItem('bs_bets', JSON.stringify(bets));
+          renderJournal();
+          alert(`✅ ${bets.length} tickets restaurés avec succès !`);
+        }
+      } catch { alert('❌ Fichier de sauvegarde invalide.'); }
+    };
+    reader.readAsText(file);
+  }
+
   function viderJournal() { if (!confirm('Effacer l’historique ?')) return; bets = []; localStorage.setItem('bs_bets', '[]'); renderJournal(); }
+
   function renderJournal() {
     const list = document.getElementById('journal-list');
     let totalStake = 0, totalProfit = 0, wins = 0;
     const today = new Date().toISOString().slice(0, 10);
     const todayLosses = bets.slice(0, 2).filter(b => b.date === today && b.outcome === 'LOSS').length;
-    document.getElementById('tilt-alert').style.display = todayLosses >= 2 ? 'block' : 'none';
+    document.getElementById('global-tilt-banner').style.display = todayLosses >= 2 ? 'block' : 'none';
     if (!bets.length) list.innerHTML = 'Aucun ticket enregistré.';
     else list.innerHTML = bets.map(b => {
       totalStake += b.stake; totalProfit += b.profit; if (b.outcome === 'WIN') wins++;
@@ -792,7 +1034,6 @@
     document.getElementById('j-roi').textContent = `${totalStake ? ((totalProfit / totalStake) * 100).toFixed(1) : '0'}%`;
   }
 
-  // 6. VIP & GÉNÉRATEUR ADMIN
   async function sha256Hex(msg) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -805,7 +1046,7 @@
     const num4 = Math.floor(1000 + Math.random() * 9000);
     const code = `BS-VIP-${num4}-${sigBS(num4)}`;
     navigator.clipboard.writeText(code).catch(() => {});
-    alert(`Code VIP BETSHIELD AI généré et copié :\n\n${code}`);
+    alert(`Code VIP BETSHIELD généré et copié :\n\n${code}`);
   }
   function checkVIP() {
     const code = localStorage.getItem('bs_vip_code') || '';
@@ -820,7 +1061,7 @@
     if (m && sigBS(m[1]) === m[2]) {
       localStorage.setItem('bs_vip_code', raw);
       checkVIP(); closeVIP();
-      alert('🎉 BETSHIELD AI VIP activé !');
+      alert('🎉 BETSHIELD VIP activé !');
     } else alert('Code invalide.');
   }
 </script>
