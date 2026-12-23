@@ -1,1104 +1,199 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="BETSHIELD" />
-  <title>BETSHIELD v6.3 — 100% Gratuit | Matchs à Venir, Coupons Sûrs & Analyse</title>
-
-  <link id="apple-touch-icon" rel="apple-touch-icon" />
-  <link id="pwa-manifest" rel="manifest" />
-  <script>
-    (function initPWA() {
-      try {
-        const iconUrl = new URL('logo.png', location.href).href;
-        document.getElementById('apple-touch-icon').href = iconUrl;
-        const manifest = {
-          name: 'BETSHIELD — Matchs à Venir & Coupons Gratuits',
-          short_name: 'BETSHIELD',
-          start_url: location.href.split('#')[0],
-          display: 'standalone',
-          background_color: '#0b0f19',
-          theme_color: '#0b0f19',
-          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
-        };
-        document.getElementById('pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
-      } catch (e) {}
-    })();
-  </script>
-
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --card: #111827;
-      --card-2: #1f2937;
-      --border: #374151;
-      --gold: #f59e0b;
-      --gold-light: #fde68a;
-      --emerald: #10b981;
-      --danger: #ef4444;
-      --warning: #f97316;
-      --sky: #38bdf8;
-      --wa: #25d366;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding-bottom: 126px;
-      line-height: 1.45;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 25, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 900;
-      font-size: 1.02rem;
-      color: var(--gold-light);
-      cursor: pointer;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      width: 48px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #111827, #1f2937);
-      font-size: 1rem;
-      line-height: 1;
-      gap: 2px;
-      padding: 0 4px;
-      flex-shrink: 0;
-    }
-
-    .free-tag {
-      font-size: 0.6rem;
-      background: var(--emerald);
-      color: #022c22;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-weight: 900;
-    }
-
-    .header-controls { display: flex; gap: 5px; align-items: center; }
-
-    select.mini-select {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .global-bar { display: flex; gap: 8px; align-items: center; }
-    .global-bar select { flex: 1; }
-
-    #global-tilt-banner {
-      display: none;
-      background: rgba(239, 68, 68, 0.92);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-align: center;
-      padding: 7px 12px;
-      border-bottom: 1px solid #fca5a5;
-    }
-
-    .ad-slot {
-      width: 100%;
-      margin: 10px 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .ad-sticky-bottom {
-      position: fixed;
-      bottom: 58px;
-      left: 0;
-      right: 0;
-      z-index: 25;
-      min-height: 50px;
-      background: rgba(11, 15, 25, 0.96);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    main { max-width: 560px; margin: 0 auto; padding: 12px 14px; }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--card-2);
-      color: var(--gold-light);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 10px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .card h2 {
-      font-size: 0.96rem;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card p.sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 11px; }
-
-    .field { margin-bottom: 9px; }
-    .field label { display: block; font-size: 0.72rem; font-weight: 700; color: #d1d5db; margin-bottom: 4px; }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 11px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      font-family: inherit;
-    }
-
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #111827;
-      border: none;
-      border-radius: 12px;
-      padding: 11px;
-      font-size: 0.86rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .btn-mini {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid var(--emerald);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-refresh {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--sky);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      margin-top: 9px;
-      background: var(--wa);
-      color: #052e16;
-      text-decoration: none;
-      border-radius: 11px;
-      padding: 10px;
-      font-size: 0.82rem;
-      font-weight: 900;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-    .chip {
-      white-space: nowrap;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: rgba(245, 158, 11, 0.15);
-    }
-
-    .match-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 8px;
-    }
-    .match-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.69rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .match-teams { font-size: 0.92rem; font-weight: 800; margin-bottom: 9px; }
-    .match-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .safe-tag { font-size: 0.7rem; color: #34d399; font-weight: 700; }
-
-    .result-box {
-      border-radius: 12px;
-      padding: 13px;
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      background: rgba(31, 41, 55, 0.72);
-    }
-    .result-box.safe { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
-    .result-box.warn { border-color: var(--warning); background: rgba(249, 115, 22, 0.12); }
-
-    .big-metric { font-size: 1.32rem; font-weight: 900; color: var(--gold-light); margin: 4px 0; }
-    .prob-bar-wrap { margin: 8px 0; }
-    .prob-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 3px; }
-    .bar-bg { height: 7px; background: #1f2937; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    .coupon-ticket {
-      background: linear-gradient(160deg, #111827 0%, #0f172a 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .coupon-leg {
-      background: var(--card-2);
-      border-left: 3px solid var(--emerald);
-      border-radius: 9px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
-      font-size: 0.77rem;
-    }
-    .coupon-leg.weak-link {
-      border-left-color: var(--danger);
-      background: rgba(239, 68, 68, 0.12);
-    }
-    .badge-weak {
-      display: inline-block;
-      font-size: 0.65rem;
-      background: var(--danger);
-      color: #fff;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-weight: 800;
-      margin-left: 4px;
-    }
-
-    table.montante-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 0.74rem;
-    }
-    table.montante-table th, table.montante-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 6px 4px;
-      text-align: center;
-    }
-    table.montante-table th { color: var(--gold-light); font-weight: 800; }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
-    .stat-tile { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center; }
-    .stat-tile span { display: block; font-size: 0.65rem; color: var(--muted); }
-    .stat-tile strong { font-size: 0.92rem; color: var(--gold-light); }
-
-    .bet-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.79rem; }
-    .bet-item:last-child { border-bottom: none; }
-    .bet-meta { font-size: 0.67rem; color: var(--muted); }
-    .profit-pos { color: #34d399; font-weight: 800; }
-    .profit-neg { color: #f87171; font-weight: 800; }
-
-    .sync-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .sync-badge {
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 30;
-      height: 58px;
-      background: rgba(11, 15, 25, 0.98);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 4px 2px;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.63rem;
-      font-weight: 700;
-      padding: 5px 1px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-    .nav-btn span.ico { font-size: 1.1rem; }
-    .nav-btn.active { color: var(--gold-light); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0b0f19">
+<title>BETSHIELD v7.0 — Analyse transparente</title>
+<style>
+:root{--bg:#0b0f19;--card:#111827;--soft:#1f2937;--line:#374151;--gold:#f59e0b;--pale:#fde68a;--green:#10b981;--red:#ef4444;--blue:#38bdf8;--txt:#f9fafb;--muted:#9ca3af}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:76px}
+header{position:sticky;top:0;z-index:5;background:#0b0f19f5;border-bottom:1px solid var(--line);padding:12px;backdrop-filter:blur(8px)}
+.top{max-width:650px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:900;color:var(--pale);font-size:1.15rem}.tag{font-size:.65rem;background:var(--green);color:#022c22;padding:3px 7px;border-radius:20px}
+main{max-width:650px;margin:auto;padding:14px}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:13px}
+h2{font-size:1rem;color:var(--pale);margin:0 0 5px}.sub,.muted{color:var(--muted);font-size:.78rem}.sub{margin:0 0 12px}
+button,select,input,textarea{font:inherit}button{cursor:pointer}.primary,.secondary,.mini,.chip{border-radius:10px;font-weight:800}
+.primary{width:100%;padding:11px;background:linear-gradient(135deg,#f59e0b,#d97706);border:0;color:#111827}.secondary{padding:9px;background:var(--soft);border:1px solid var(--line);color:var(--txt);width:100%;margin-top:8px}.mini{padding:6px 9px;background:#064e3b;color:#a7f3d0;border:1px solid var(--green);font-size:.72rem}
+select,input,textarea{width:100%;padding:9px;background:var(--soft);border:1px solid var(--line);border-radius:9px;color:var(--txt)}label{display:block;font-size:.72rem;color:#d1d5db;font-weight:700;margin:0 0 4px}.field{margin-bottom:9px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.filters{display:flex;gap:6px;overflow:auto;margin:10px 0}.chip{white-space:nowrap;padding:6px 10px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:.72rem}.chip.active{border-color:var(--gold);color:var(--pale)}
+.match{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0}.matchtop{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.7rem}.teams{font-weight:850;margin:7px 0}.matchbottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:.68rem;color:#a7f3d0}.notice{border:1px solid #92400e;background:#451a03aa;border-radius:10px;padding:10px;font-size:.76rem;color:#fed7aa;margin:9px 0}.good{border-color:#047857;background:#064e3b55;color:#a7f3d0}.bad{border-color:#991b1b;background:#450a0a66;color:#fecaca}
+.result{margin-top:12px;padding:12px;background:#1f2937;border:1px solid var(--line);border-radius:11px;font-size:.8rem;overflow-wrap:anywhere}.metric{font-size:1.2rem;color:var(--pale);font-weight:900}.leg{padding:8px;margin:6px 0;background:#111827;border-left:3px solid var(--green);border-radius:7px}.bar{height:7px;background:#374151;border-radius:10px;overflow:hidden;margin:4px 0 9px}.fill{height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.72rem;margin-top:8px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--pale)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--soft);border-radius:10px;padding:8px;text-align:center}.stat span{display:block;color:var(--muted);font-size:.65rem}.stat strong{font-size:.9rem;color:var(--pale)}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#0b0f19f7;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:6}
+nav button{border:0;background:none;color:var(--muted);font-size:.66rem;font-weight:800}nav button.active{color:var(--pale)}nav span{display:block;font-size:1.15rem}
+@media(max-width:380px){.grid3{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.brand{font-size:1rem}}
+</style>
 </head>
 <body>
-
-<header>
-  <div class="header-top">
-    <div class="brand" onclick="goHome()" title="Retour aux Matchs">
-      <span class="brand-logo" aria-label="Logo BETSHIELD">⚽💵</span> BETSHIELD <span class="free-tag">100% GRATUIT</span>
-    </div>
-    <div class="header-controls">
-      <select class="mini-select" id="currency-select" onchange="changeCurrency()">
-        <option value="FCFA">FCFA</option>
-        <option value="€">EUR (€)</option>
-        <option value="$">USD ($)</option>
-      </select>
-    </div>
-  </div>
-  <div class="global-bar">
-    <select class="mini-select" id="bookmaker-select">
-      <option value="Betclic">Betclic</option>
-      <option value="1xBet">1xBet</option>
-      <option value="SportCash">SportCash</option>
-      <option value="Premier Bet">Premier Bet</option>
-      <option value="Betwinner">Betwinner</option>
-      <option value="Melbet">Melbet</option>
-      <option value="Winamax">Winamax</option>
-      <option value="Bet365">Bet365</option>
-      <option value="Autre">Autre bookmaker</option>
-    </select>
-  </div>
-</header>
-
-<div id="global-tilt-banner">🛑 ALERTE ANTI-TILT : 2 pertes enregistrées aujourd'hui ! Fais une pause jusqu'à demain pour protéger ton capital.</div>
-
+<header><div class="top"><div class="brand">⚽ BETSHIELD <span class="tag">v7.0 • GRATUIT</span></div><select id="currency" style="width:auto"><option>FCFA</option><option>EUR</option><option>USD</option></select></div></header>
 <main>
-  <!-- 1. MATCHS DU JOUR À VENIR UNIQUEMENT -->
-  <section id="tab-matches" class="tab-panel active">
-    <div class="card">
-      <h2>⚽ Matchs du Jour à Venir</h2>
-      <p class="sub">Strictement les <strong>matchs pas encore joués</strong> (aucun match en direct). Prépare tes tickets tranquillement avant le coup d'envoi.</p>
+<section id="matches" class="panel active">
+ <div class="card">
+  <h2>⚽ Matchs à venir vérifiés</h2>
+  <p class="sub">Les matchs ne sont affichés que si leur date/heure de coup d’envoi est exploitable et future. La présence d’un match ne garantit pas la fiabilité d’un pronostic.</p>
+  <button class="primary" onclick="generateCoupon()">✨ Composer un coupon indicatif (3 matchs)</button>
+  <div class="filters" id="filters">
+   <button class="chip active" data-league="ALL">Tous</button><button class="chip" data-league="LDC">LDC</button><button class="chip" data-league="Premier League">Premier League</button><button class="chip" data-league="La Liga">La Liga</button><button class="chip" data-league="Ligue 1">Ligue 1</button><button class="chip" data-league="Afrique">Afrique</button>
+  </div>
+  <div id="matches-list" class="muted">Chargement des données…</div>
+  <div class="matchbottom"><small id="sync-status" class="muted">En attente…</small><button class="mini" onclick="loadMatches()">↻ Actualiser</button></div>
+  <div class="notice">Source attendue : <b>matches.json</b> à côté de ce fichier. BETSHIELD ne fabrique aucun calendrier et n’invente pas les cotes manquantes.</div>
+ </div>
+</section>
 
-      <button class="btn-primary" style="margin-bottom:10px;" onclick="genererCouponSurAuto()">✨ Générer un Coupon Sûr (3 matchs à venir)</button>
+<section id="coupons" class="panel">
+ <div class="card"><h2>🎫 Scanner de coupon</h2><p class="sub">Calcule les cotes cumulées et les probabilités implicites des cotes. Ce n’est pas une prédiction de résultat.</p>
+  <div class="field"><label>Matchs au format : Match @ cote</label><textarea id="scan-input" rows="5" placeholder="Équipe A vs Équipe B @ 1.80"></textarea></div>
+  <div class="grid2"><div class="field"><label>Bankroll</label><input id="bankroll" type="number" min="1" value="50000"></div><div class="field"><label>Mise</label><input id="stake" type="number" min="1" value="1000"></div></div>
+  <button class="primary" onclick="scanCoupon()">Analyser le coupon</button><div id="scan-result"></div>
+ </div>
+ <div class="card"><h2>📈 Simulateur de progression</h2><p class="sub">Simulation arithmétique uniquement : chaque palier suppose que le pari précédent est gagné. Les pertes restent possibles.</p>
+  <div class="grid3"><div class="field"><label>Mise initiale</label><input id="m-start" type="number" min="1" value="1000"></div><div class="field"><label>Cote</label><input id="m-odd" type="number" min="1.01" step=".01" value="1.50"></div><div class="field"><label>Paliers</label><input id="m-steps" type="number" min="1" max="8" value="4"></div></div>
+  <button class="primary" onclick="montante()">Calculer la simulation</button><div id="montante-result"></div>
+ </div>
+</section>
 
-      <div class="filter-row" id="league-filters">
-        <button class="chip active" onclick="filterMatches('ALL', this)">Tous</button>
-        <button class="chip" onclick="filterMatches('LDC', this)">LDC</button>
-        <button class="chip" onclick="filterMatches('Premier League', this)">Premier League</button>
-        <button class="chip" onclick="filterMatches('La Liga', this)">La Liga</button>
-        <button class="chip" onclick="filterMatches('Ligue 1', this)">Ligue 1</button>
-        <button class="chip" onclick="filterMatches('Afrique', this)">Afrique</button>
-      </div>
+<section id="predict" class="panel"><div class="card"><h2>🧠 Modèle de Poisson pédagogique</h2><p class="sub">Estimation indicative basée uniquement sur les moyennes que tu saisis. Ce modèle n’utilise pas automatiquement les données des équipes et n’est pas une IA entraînée.</p>
+ <div class="grid2"><div class="field"><label>Équipe domicile</label><input id="home-name" value="Domicile"></div><div class="field"><label>Équipe extérieure</label><input id="away-name" value="Extérieur"></div></div>
+ <div class="grid2"><div class="field"><label>Buts marqués/m domicile</label><input id="hgf" type="number" min="0" step=".1" value="1.5"></div><div class="field"><label>Buts encaissés/m domicile</label><input id="hga" type="number" min="0" step=".1" value="1.1"></div><div class="field"><label>Buts marqués/m extérieur</label><input id="agf" type="number" min="0" step=".1" value="1.2"></div><div class="field"><label>Buts encaissés/m extérieur</label><input id="aga" type="number" min="0" step=".1" value="1.3"></div></div>
+ <div class="grid3"><div class="field"><label>Cote 1</label><input id="o1" type="number" min="1.01" step=".01" value="2"></div><div class="field"><label>Cote X</label><input id="ox" type="number" min="1.01" step=".01" value="3.2"></div><div class="field"><label>Cote 2</label><input id="o2" type="number" min="1.01" step=".01" value="3.5"></div></div>
+ <button class="primary" onclick="poisson()">Calculer les estimations</button><div id="predict-result"></div>
+ </div></section>
 
-      <div id="matches-list"></div>
-      <div class="sync-bar">
-        <div class="sync-badge" id="sync-status">Chargement des matchs à venir...</div>
-        <button class="btn-refresh" onclick="chargerMatchsAuto()">↻ Actualiser</button>
-      </div>
-    </div>
+<section id="hedge" class="panel"><div class="card"><h2>⚖️ Couverture ou cashout</h2><p class="sub">Compare les deux scénarios en supposant que la cote inverse couvre exactement l’issue opposée. Vérifie les règles et limites du bookmaker.</p>
+ <div class="grid2"><div class="field"><label>Mise initiale</label><input id="hedge-stake" type="number" min="0" value="5000"></div><div class="field"><label>Retour total si ticket gagne</label><input id="hedge-return" type="number" min="0" value="75000"></div><div class="field"><label>Cote issue opposée</label><input id="hedge-odds" type="number" min="1.01" step=".01" value="2.1"></div><div class="field"><label>Cashout proposé (retour total)</label><input id="cashout" type="number" min="0" value="28000"></div></div>
+ <button class="primary" onclick="hedge()">Comparer</button><div id="hedge-result"></div></div></section>
 
-    <!-- EMPLACEMENT PUB NATIVE ADSTERRA -->
-    <div class="ad-slot" id="ad-native">
-      <script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b3af32ab987d483544ae36f45ba5cf3c"></script>
-      <div id="container-b3af32ab987d483544ae36f45ba5cf3c"></div>
-    </div>
-  </section>
-
-  <!-- 2. COUPONS PRO, SCANNER & MONTANTE SÉCURISÉE -->
-  <section id="tab-coupons" class="tab-panel">
-    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
-    <div class="card">
-      <h2>🎫 Scanner de Coupon & Mise Sécurisée</h2>
-      <p class="sub">L'IA détecte le <strong>maillon faible</strong> et calcule la <strong>mise maximale conseillée</strong> selon ta bankroll.</p>
-
-      <div class="field">
-        <label>Tes matchs (format : Match @ Cote)</label>
-        <textarea id="scan-input" rows="4" placeholder="Arsenal vs Chelsea @ 1.80&#10;Real Madrid vs Séville @ 1.38&#10;PSG vs Lyon @ 1.45"></textarea>
-      </div>
-      <div class="row-3">
-        <div class="field">
-          <label>Bankroll (<span class="cur-lbl">FCFA</span>)</label>
-          <input type="number" id="scan-bankroll" value="50000" min="1" />
-        </div>
-        <div class="field">
-          <label>Mise (<span class="cur-lbl">FCFA</span>)</label>
-          <input type="number" id="scan-stake" value="2000" min="1" />
-        </div>
-        <div class="field">
-          <label>Tipster</label>
-          <input type="text" id="scan-author" placeholder="Solo Pronos" />
-        </div>
-      </div>
-
-      <button class="btn-primary" onclick="scannerCoupon()">🔍 Analyser le Coupon & Trouver le Maillon Faible</button>
-      <div id="scan-result" style="display:none;"></div>
-      <a id="scan-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" style="display:none;">💬 Partager ce Coupon Pro sur WhatsApp</a>
-    </div>
-
-    <div class="card">
-      <h2>📈 Simulateur de Montante Sécurisée</h2>
-      <p class="sub">La mise de départ est <strong>automatiquement sécurisée dès le Palier 2</strong> pour jouer sans risque avec les bénéfices.</p>
-      <div class="row-3">
-        <div class="field"><label>Mise départ</label><input type="number" id="m-start" value="2000" min="1" /></div>
-        <div class="field"><label>Cote / palier</label><input type="number" id="m-odd" step="0.05" value="1.45" min="1.05" /></div>
-        <div class="field"><label>Paliers</label><input type="number" id="m-steps" min="2" max="8" value="4" /></div>
-      </div>
-      <button class="btn-primary" onclick="calculerMontante()">🚀 Générer mon Plan de Montante</button>
-      <div id="montante-result" class="result-box safe" style="display:none;"></div>
-    </div>
-  </section>
-
-  <!-- 3. PRÉDICTIF IA (POISSON + VALUE BET) -->
-  <section id="tab-predict" class="tab-panel">
-    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
-    <div class="card">
-      <h2>🧠 Moteur Prédictif & Value Bet</h2>
-      <p class="sub">Analyse mathématique par la loi de Poisson pour trouver les cotes rentables sur ton bookmaker.</p>
-
-      <div class="row-2">
-        <div class="field"><label>Domicile</label><input type="text" id="p-home-name" value="Équipe A" /></div>
-        <div class="field"><label>Extérieur</label><input type="text" id="p-away-name" value="Équipe B" /></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>Buts marqués/m (Dom.)</label><input type="number" id="p-home-gf" step="0.1" min="0" value="1.9" /></div>
-        <div class="field"><label>Buts encaissés/m (Dom.)</label><input type="number" id="p-home-ga" step="0.1" min="0" value="0.8" /></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>Buts marqués/m (Ext.)</label><input type="number" id="p-away-gf" step="0.1" min="0" value="1.2" /></div>
-        <div class="field"><label>Buts encaissés/m (Ext.)</label><input type="number" id="p-away-ga" step="0.1" min="0" value="1.4" /></div>
-      </div>
-      <div class="row-3">
-        <div class="field"><label>Cote 1</label><input type="number" id="p-odds-1" step="0.01" min="1.01" value="1.75" /></div>
-        <div class="field"><label>Cote X</label><input type="number" id="p-odds-x" step="0.01" min="1.01" value="3.60" /></div>
-        <div class="field"><label>Cote 2</label><input type="number" id="p-odds-2" step="0.01" min="1.01" value="4.50" /></div>
-      </div>
-
-      <button class="btn-primary" onclick="analyserMatchPoisson()">⚡ Calculer les Probabilités & Value Bets</button>
-      <div id="predict-result" class="result-box" style="display:none;"></div>
-    </div>
-  </section>
-
-  <!-- 4. CASHOUT & COUVERTURE -->
-  <section id="tab-hedge" class="tab-panel">
-    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
-    <div class="card">
-      <h2>⚖️ Comparateur Cashout vs Couverture</h2>
-      <p class="sub">Il te reste 1 match ? Compare le Cashout de ton bookmaker avec une couverture manuelle.</p>
-      <div class="row-2">
-        <div class="field"><label>Mise initiale</label><input type="number" id="hedge-stake" value="5000" min="0" /></div>
-        <div class="field"><label>Gain potentiel</label><input type="number" id="hedge-potential" value="75000" min="0" /></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>Cote inverse</label><input type="number" id="hedge-opp-odds" step="0.01" min="1.01" value="2.10" /></div>
-        <div class="field"><label>Cashout proposé</label><input type="number" id="hedge-cashout" value="28000" min="0" /></div>
-      </div>
-      <button class="btn-primary" onclick="calculerCouverture()">🧮 Comparer Cashout vs Couverture</button>
-      <div id="hedge-result" class="result-box" style="display:none;"></div>
-    </div>
-  </section>
-
-  <!-- 5. JOURNAL, ANTI-TILT & SAUVEGARDE -->
-  <section id="tab-journal" class="tab-panel">
-    <button class="btn-back" onclick="goHome()">← Retour aux Matchs</button>
-    <div class="stats-grid">
-      <div class="stat-tile"><span>Bilan Net</span><strong id="j-profit">0</strong></div>
-      <div class="stat-tile"><span>Réussite</span><strong id="j-winrate">0%</strong></div>
-      <div class="stat-tile"><span>ROI</span><strong id="j-roi">0%</strong></div>
-    </div>
-    <div class="card">
-      <h2>📓 Enregistrer un Ticket</h2>
-      <div class="field"><label>Match / Coupon</label><input type="text" id="j-label" placeholder="Ex: Coupon Sûr Soir" /></div>
-      <div class="row-3">
-        <div class="field"><label>Mise</label><input type="number" id="j-stake" value="2000" min="1" /></div>
-        <div class="field"><label>Cote</label><input type="number" id="j-odds" step="0.01" min="1.01" value="2.10" /></div>
-        <div class="field"><label>Résultat</label><select id="j-outcome"><option value="WIN">✅ Gagné</option><option value="LOSS">❌ Perdu</option></select></div>
-      </div>
-      <button class="btn-primary" onclick="ajouterPari()">💾 Sauvegarder</button>
-      <div class="row-2">
-        <button class="btn-secondary" onclick="exporterJournal()">📥 Sauvegarder (.json)</button>
-        <button class="btn-secondary" onclick="document.getElementById('import-file').click()">📤 Restaurer (.json)</button>
-      </div>
-      <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importerJournal(event)" />
-      <button class="btn-secondary" onclick="viderJournal()">🗑️ Effacer l'historique</button>
-    </div>
-    <div class="card">
-      <h2>📜 Historique</h2>
-      <div id="journal-list" style="color:var(--muted);font-size:0.78rem;">Aucun ticket enregistré.</div>
-    </div>
-  </section>
+<section id="journal" class="panel"><div class="stats"><div class="stat"><span>Bilan net</span><strong id="j-profit">0</strong></div><div class="stat"><span>Réussite</span><strong id="j-rate">0%</strong></div><div class="stat"><span>ROI</span><strong id="j-roi">0%</strong></div></div>
+ <div class="card" style="margin-top:12px"><h2>📓 Journal des paris</h2><div class="field"><label>Nom du ticket</label><input id="j-label" placeholder="Coupon du jour"></div><div class="grid3"><div class="field"><label>Mise</label><input id="j-stake" type="number" min="1" value="1000"></div><div class="field"><label>Cote</label><input id="j-odds" type="number" min="1.01" step=".01" value="2"></div><div class="field"><label>Résultat</label><select id="j-outcome"><option value="WIN">Gagné</option><option value="LOSS">Perdu</option><option value="VOID">Remboursé</option></select></div></div>
+ <button class="primary" onclick="addBet()">Enregistrer le résultat</button><div class="grid2"><button class="secondary" onclick="exportJournal()">Exporter JSON</button><button class="secondary" onclick="document.getElementById('import-file').click()">Importer JSON</button></div><input id="import-file" type="file" accept=".json,application/json" hidden onchange="importJournal(event)"><button class="secondary" onclick="clearJournal()">Effacer l’historique</button></div>
+ <div class="card"><h2>Historique</h2><div id="journal-list" class="muted">Aucun pari enregistré.</div></div>
+</section>
 </main>
-
-<!-- EMPLACEMENT PUB FIXE BAS (BANNIÈRE 320x50 ADSTERRA) -->
-<div class="ad-sticky-bottom" id="ad-bottom">
-  <script>
-    atOptions = {
-      'key' : 'c9fda958272de0b39e8fd209e5dcd7a3',
-      'format' : 'iframe',
-      'height' : 50,
-      'width' : 320,
-      'params' : {}
-    };
-  </script>
-  <script data-cfasync="false" src="https://czernik.org/22/c9fda958272de0b39e8fd209e5dcd7a3"></script>
-</div>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('matches', this)"><span class="ico">⚽</span><span>Matchs</span></button>
-  <button class="nav-btn" onclick="switchTab('coupons', this)"><span class="ico">🎫</span><span>Coupons</span></button>
-  <button class="nav-btn" onclick="switchTab('predict', this)"><span class="ico">🧠</span><span>Prédictif</span></button>
-  <button class="nav-btn" onclick="switchTab('hedge', this)"><span class="ico">⚖️</span><span>Cashout</span></button>
-  <button class="nav-btn" onclick="switchTab('journal', this)"><span class="ico">📓</span><span>Journal</span></button>
-</nav>
-
+<nav><button class="active" data-tab="matches"> <span>⚽</span>Matchs</button><button data-tab="coupons"><span>🎫</span>Coupons</button><button data-tab="predict"><span>🧠</span>Prédictif</button><button data-tab="hedge"><span>⚖️</span>Cashout</button><button data-tab="journal"><span>📓</span>Journal</button></nav>
 <script>
-  let currentCurrency = localStorage.getItem('bs_currency') || 'FCFA';
-  let bets = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem('bs_bets') || '[]');
-    if (Array.isArray(saved)) bets = saved;
-  } catch (e) { bets = []; }
-
-  let activeLeague = 'ALL';
-  let matchesData = [];
-
-  const curSelect = document.getElementById('currency-select');
-  if (curSelect) curSelect.value = currentCurrency;
-  updateCurrencyLabels();
-  renderJournal();
-  chargerMatchsAuto();
-
-  // Actualisation silencieuse toutes les 5 minutes
-  setInterval(chargerMatchsAuto, 300000);
-
-  function safeAttr(str) {
-    return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  }
-
-  function formatMoney(amount) {
-    const num = Number.isFinite(amount) ? Math.round(amount) : 0;
-    return `${num.toLocaleString('fr-FR')} ${currentCurrency}`;
-  }
-
-  function changeCurrency() {
-    currentCurrency = document.getElementById('currency-select').value;
-    localStorage.setItem('bs_currency', currentCurrency);
-    updateCurrencyLabels();
-    renderJournal();
-  }
-
-  function updateCurrencyLabels() {
-    document.querySelectorAll('.cur-lbl').forEach(el => el.textContent = currentCurrency);
-  }
-
-  function switchTab(id, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const target = document.getElementById('tab-' + id);
-    if (target) target.classList.add('active');
-    if (btn) btn.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function goHome() {
-    switchTab('matches', document.querySelectorAll('.nav-btn')[0]);
-  }
-
-  function isUpcomingMatch(m) {
-    const s = String(m.time || m.status || '').toUpperCase();
-    const blocked = ['LIVE', 'MI-TEMPS', 'EN COURS', 'HT', 'FT', 'AET', 'PEN', 'PST', 'CANC', 'SUSP', 'ABD', 'INT'];
-    if (m.live) return false;
-    if (m.score) return false;
-    return !blocked.some(x => s.includes(x));
-  }
-
-  function matchesLeagueFilter(leagueName, filter) {
-    if (filter === 'ALL') return true;
-    const l = String(leagueName || '').toLowerCase();
-    if (filter === 'LDC') return l.includes('champions') || l.includes('ldc');
-    if (filter === 'Afrique') return l.includes('afrique') || l.includes('africa') || l.includes('can') || l.includes('caf');
-    return l.includes(filter.toLowerCase());
-  }
-
-  function filterMatches(league, btn) {
-    activeLeague = league;
-    document.querySelectorAll('#league-filters .chip').forEach(c => c.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderMatches();
-  }
-
-  function normalizeMatch(m) {
-    const statusStr = String(m.time || m.status || 'À venir');
-    const isLive = typeof m.live === 'boolean' ? m.live : (statusStr.toUpperCase().includes('LIVE') || statusStr.toUpperCase().includes('MI-TEMPS') || statusStr.toUpperCase().includes('EN COURS'));
-
-    let safePick = m.safePick || '1X ou +1.5 Buts';
-    let safeOdd = Number(m.safeOdd || 1.32);
-
-    if (!m.safePick && m.tip) {
-      const tipClean = String(m.tip).replace(/^Sûr\s*:\s*/i, '').trim();
-      const oddMatch = tipClean.match(/\(@([0-9]+(?:[.,][0-9]+)?)\)/);
-      if (oddMatch) {
-        safeOdd = parseFloat(oddMatch[1].replace(',', '.')) || 1.32;
-        safePick = tipClean.replace(oddMatch[0], '').trim();
-      } else {
-        safePick = tipClean;
-      }
-    }
-
-    const gHome = m.goals?.home;
-    const gAway = m.goals?.away;
-    const hasScore = (gHome !== null && gHome !== undefined && gAway !== null && gAway !== undefined);
-
-    return {
-      league: m.league || 'Football',
-      home: m.home || 'Domicile',
-      away: m.away || 'Extérieur',
-      time: statusStr,
-      live: isLive,
-      score: hasScore ? `${gHome} - ${gAway}` : '',
-      safePick,
-      safeOdd: Number.isFinite(safeOdd) ? safeOdd : 1.32,
-      conf: Number(m.conf ?? m.confidence ?? 75)
-    };
-  }
-
-  function renderMatches() {
-    const list = document.getElementById('matches-list');
-    const filtered = matchesData.filter(m => matchesLeagueFilter(m.league, activeLeague));
-    if (!filtered.length) {
-      list.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:12px;">Aucun match à venir trouvé dans cette ligue.</div>';
-      return;
-    }
-    list.innerHTML = filtered.map(m => {
-      const title = `${m.home} vs ${m.away}`;
-      return `
-      <div class="match-card">
-        <div class="match-head">
-          <span>${m.league}</span>
-          <span>🕒 ${m.time}</span>
-        </div>
-        <div class="match-teams">
-          <span>${title}</span>
-        </div>
-        <div class="match-actions">
-          <span class="safe-tag">🛡️ À venir</span>
-          <button class="btn-mini" onclick="ajouterAuCoupon('${safeAttr(title)} (${safeAttr(m.safePick)})', ${m.safeOdd})">+ Ajouter au Coupon</button>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  async function chargerMatchsAuto() {
-    const badge = document.getElementById('sync-status');
-    const list = document.getElementById('matches-list');
-    try {
-      const res = await fetch('matches.json?v=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('offline');
-      const data = await res.json();
-      const rawList = Array.isArray(data) ? data : (Array.isArray(data.matches) ? data.matches : []);
-      const normalized = rawList.map(normalizeMatch);
-      const upcoming = normalized.filter(isUpcomingMatch);
-
-      if (upcoming.length > 0) {
-        matchesData = upcoming;
-        renderMatches();
-        const updatedInfo = data.updated_at ? ` (màj : ${data.updated_at})` : '';
-        if (badge) badge.textContent = `✅ ${upcoming.length} matchs à venir synchronisés${updatedInfo}.`;
-      } else {
-        matchesData = [];
-        list.innerHTML = '<div style="font-size:0.8rem;color:var(--gold-light);text-align:center;padding:18px 10px;">⏳ Aucun match à venir disponible dans <code>matches.json</code> pour le moment.<br/><span style="color:var(--muted);font-size:0.72rem;">Lance <b>Actions → Run workflow</b> sur GitHub pour récupérer les prochains matchs (NS).</span></div>';
-        if (badge) badge.textContent = 'En attente des prochains matchs à venir (NS).';
-      }
-    } catch (e) {
-      if (badge) badge.textContent = 'Impossible de joindre matches.json.';
-    }
-  }
-
-  function ajouterAuCoupon(label, odd) {
-    const area = document.getElementById('scan-input');
-    const line = `${label} @ ${(Number(odd) || 1.32).toFixed(2)}`;
-    area.value = area.value.trim() ? `${area.value.trim()}\n${line}` : line;
-    switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
-    scannerCoupon();
-  }
-
-  function genererCouponSurAuto() {
-    if (matchesData.length < 3) {
-      alert('Aucun lot de 3 matchs à venir disponible pour le moment. Actualise dès que GitHub Actions a mis à jour matches.json.');
-      return;
-    }
-
-    let smartPool = matchesData.filter(m => m.safeOdd >= 1.15 && m.safeOdd <= 1.65);
-    if (smartPool.length < 3) smartPool = [...matchesData];
-
-    const sorted = [...smartPool]
-      .sort((a, b) => (b.conf || 0) - (a.conf || 0) || (a.safeOdd - b.safeOdd))
-      .slice(0, 3);
-
-    const lines = sorted.map(m => `${m.home} vs ${m.away} (${m.safePick}) @ ${(Number(m.safeOdd) || 1.3).toFixed(2)}`);
-    document.getElementById('scan-input').value = lines.join('\n');
-    switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
-    scannerCoupon();
-  }
-
-  function scannerCoupon() {
-    const raw = document.getElementById('scan-input').value.trim();
-    const bankroll = Math.max(1, parseFloat(document.getElementById('scan-bankroll').value) || 50000);
-    const stake = Math.max(1, parseFloat(document.getElementById('scan-stake').value) || 2000);
-    const author = document.getElementById('scan-author').value.trim() || 'BETSHIELD';
-    const book = document.getElementById('bookmaker-select').value;
-
-    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-    const items = [];
-    lines.forEach(line => {
-      const m = line.match(/^(.*?)@\s*([0-9]+(?:[.,][0-9]+)?)$/);
-      if (m) {
-        const name = m[1].trim() || 'Match';
-        const odd = parseFloat(m[2].replace(',', '.'));
-        if (Number.isFinite(odd) && odd > 1.01) items.push({ name, odd });
-      }
-    });
-
-    if (!items.length) {
-      alert('Entre au moins un match au format : Arsenal vs Chelsea @ 1.80');
-      return;
-    }
-
-    let totalOdd = 1, weakIdx = 0, maxOdd = 0;
-    items.forEach((it, idx) => {
-      totalOdd *= it.odd;
-      if (it.odd > maxOdd) { maxOdd = it.odd; weakIdx = idx; }
-    });
-
-    const realProb = Math.max(0.5, Math.min(97, (1 / totalOdd) * 100 * Math.pow(0.94, Math.min(items.length, 10))));
-    const oddWithoutWeak = items.length > 1 ? totalOdd / maxOdd : totalOdd;
-    const probWithoutWeak = items.length > 1 ? Math.min(97, (1 / oddWithoutWeak) * 100 * Math.pow(0.94, items.length - 1)) : realProb;
-    const estWin = stake * totalOdd;
-    const stars = realProb >= 45 ? '⭐⭐⭐⭐' : (realProb >= 25 ? '⭐⭐⭐' : (realProb >= 12 ? '⭐⭐' : '⭐'));
-
-    const safePct = totalOdd >= 8 ? 0.015 : (totalOdd >= 4 ? 0.025 : (totalOdd >= 2.2 ? 0.04 : 0.05));
-    const maxSafeStake = bankroll * safePct;
-    const isOverStake = stake > maxSafeStake;
-
-    const box = document.getElementById('scan-result');
-    box.style.display = 'block';
-    box.innerHTML = `
-      <div class="coupon-ticket">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="color:var(--gold-light);font-size:0.86rem;">🎫 ${author.toUpperCase()} (${book})</strong>
-          <span style="font-size:0.74rem;">${stars}</span>
-        </div>
-        ${items.map((it, idx) => `
-          <div class="coupon-leg ${idx === weakIdx && items.length > 1 ? 'weak-link' : ''}">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span><strong>${idx + 1}. ${it.name}</strong>${idx === weakIdx && items.length > 1 ? '<span class="badge-weak">MAILLON FAIBLE</span>' : ''}</span>
-              <span style="font-weight:800;color:${idx === weakIdx && items.length > 1 ? '#fca5a5' : '#34d399'};">@ ${it.odd.toFixed(2)}</span>
-            </div>
-          </div>
-        `).join('')}
-        <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-          <span>Cote totale : <strong style="color:var(--gold-light);">${totalOdd.toFixed(2)}</strong></span>
-          <span>Chance réelle : <strong>${realProb.toFixed(1)}%</strong></span>
-        </div>
-        <div style="font-size:0.82rem;color:#34d399;font-weight:800;margin-top:4px;">Gain potentiel : ${formatMoney(estWin)}</div>
-        <div style="font-size:0.74rem;margin-top:6px;padding:6px 8px;border-radius:8px;background:${isOverStake ? 'rgba(239,68,68,0.18)' : 'rgba(16,185,129,0.16)'};color:${isOverStake ? '#fca5a5' : '#6ee7b7'};">
-          🛡️ <strong>Mise max conseillée (${(safePct * 100).toFixed(1)}% de ta bankroll) : ${formatMoney(maxSafeStake)}</strong>
-          ${isOverStake ? '<br/>⚠️ Ta mise actuelle est trop élevée pour ce risque !' : ' — Mise disciplinée ✅'}
-        </div>
-        ${items.length > 1 ? `<div style="font-size:0.73rem;color:#fde68a;margin-top:6px;">💡 <strong>Conseil IA :</strong> En retirant <em>${items[weakIdx].name}</em>, la cote reste à <strong>${oddWithoutWeak.toFixed(2)}</strong> mais tes chances montent à <strong>${probWithoutWeak.toFixed(1)}%</strong> !</div>` : ''}
-      </div>
-    `;
-
-    const waBtn = document.getElementById('scan-wa-btn');
-    const waText = `🎫 *COUPON PRO GRATUIT — ${author.toUpperCase()}* (${book})\nConfiance : ${stars}\n\n` +
-      items.map((it, i) => `${i + 1}. ${it.name} @ *${it.odd.toFixed(2)}*${i === weakIdx && items.length > 1 ? ' ⚠️' : ' ✅'}`).join('\n') +
-      `\n\n📊 Cote Totale : *${totalOdd.toFixed(2)}*\n💰 Mise : *${formatMoney(stake)}*\n🏆 Gain potentiel : *${formatMoney(estWin)}*\n\nAudité gratuitement avec BETSHIELD 👇\n${location.href}`;
-    waBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-    waBtn.style.display = 'inline-flex';
-  }
-
-  function calculerMontante() {
-    const startStake = Math.max(1, parseFloat(document.getElementById('m-start').value) || 2000);
-    const odd = Math.max(1.05, parseFloat(document.getElementById('m-odd').value) || 1.45);
-    const steps = Math.min(8, Math.max(2, parseInt(document.getElementById('m-steps').value, 10) || 4));
-
-    let current = startStake;
-    let withdrawn = 0;
-    let rows = '';
-
-    for (let i = 1; i <= steps; i++) {
-      const potential = current * odd;
-      let withdrawNow = 0;
-      if (i === 2 && potential > startStake * 1.4) {
-        withdrawNow = startStake;
-        withdrawn += withdrawNow;
-      }
-      rows += `<tr>
-        <td><strong>P${i}</strong></td>
-        <td>${formatMoney(current)}</td>
-        <td style="color:#34d399;font-weight:700;">${formatMoney(potential)}</td>
-        <td style="color:${withdrawNow > 0 ? '#fde68a' : 'var(--muted)'};">${withdrawNow > 0 ? '🔒 ' + formatMoney(withdrawNow) : '—'}</td>
-      </tr>`;
-      current = potential - withdrawNow;
-    }
-
-    const box = document.getElementById('montante-result');
-    box.style.display = 'block';
-    box.innerHTML = `
-      <div style="font-size:0.78rem;font-weight:800;color:var(--gold-light);">Plan de Montante sur ${steps} paliers (Cote @${odd.toFixed(2)})</div>
-      <table class="montante-table">
-        <thead><tr><th>Palier</th><th>Mise</th><th>Gain</th><th>Sécurisé</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div style="font-size:0.76rem;color:#6ee7b7;margin-top:8px;font-weight:700;">
-        Bilan final estimé (avec mise sécurisée) : ${formatMoney(current + withdrawn)}
-      </div>
-    `;
-  }
-
-  function poissonProb(k, lambda) {
-    let fact = 1;
-    for (let i = 2; i <= k; i++) fact *= i;
-    return (Math.pow(lambda, k) * Math.exp(-lambda)) / fact;
-  }
-
-  function analyserMatchPoisson() {
-    const homeName = document.getElementById('p-home-name').value.trim() || 'Domicile';
-    const awayName = document.getElementById('p-away-name').value.trim() || 'Extérieur';
-    const hGF = Math.max(0, parseFloat(document.getElementById('p-home-gf').value) || 0);
-    const hGA = Math.max(0, parseFloat(document.getElementById('p-home-ga').value) || 0);
-    const aGF = Math.max(0, parseFloat(document.getElementById('p-away-gf').value) || 0);
-    const aGA = Math.max(0, parseFloat(document.getElementById('p-away-ga').value) || 0);
-    const o1 = Math.max(1.01, parseFloat(document.getElementById('p-odds-1').value) || 2.0);
-    const ox = Math.max(1.01, parseFloat(document.getElementById('p-odds-x').value) || 3.2);
-    const o2 = Math.max(1.01, parseFloat(document.getElementById('p-odds-2').value) || 3.5);
-
-    const lambdaHome = Math.max(0.05, ((hGF + aGA) / 2) * 1.12);
-    const lambdaAway = Math.max(0.05, ((aGF + hGA) / 2) * 0.94);
-    let prob1 = 0, probX = 0, prob2 = 0, probOver25 = 0, bestScore = '1-0', bestP = 0;
-
-    for (let h = 0; h <= 6; h++) {
-      for (let a = 0; a <= 6; a++) {
-        const p = poissonProb(h, lambdaHome) * poissonProb(a, lambdaAway);
-        if (h > a) prob1 += p; else if (h === a) probX += p; else prob2 += p;
-        if (h + a >= 3) probOver25 += p;
-        if (p > bestP) { bestP = p; bestScore = `${h}-${a}`; }
-      }
-    }
-
-    const val1 = (prob1 * o1 - 1) * 100;
-    const valX = (probX * ox - 1) * 100;
-    const val2 = (prob2 * o2 - 1) * 100;
-    let valueAdvice = 'Privilégie Double Chance ou +1.5 Buts.';
-    if (val1 > 6) valueAdvice = `💎 VALUE BET sur ${homeName} (+${val1.toFixed(1)}% d'avantage) !`;
-    else if (val2 > 6) valueAdvice = `💎 VALUE BET sur ${awayName} (+${val2.toFixed(1)}% d'avantage) !`;
-    else if (valX > 6) valueAdvice = `💎 VALUE BET sur Nul (+${valX.toFixed(1)}% d'avantage) !`;
-
-    const box = document.getElementById('predict-result');
-    box.style.display = 'block';
-    box.className = 'result-box safe';
-    box.innerHTML = `
-      <div class="big-metric">Score probable : ${bestScore}</div>
-      <div class="prob-bar-wrap">
-        <div class="prob-row"><span>1 (${homeName})</span><strong>${(prob1 * 100).toFixed(1)}%</strong></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, prob1 * 100)}%;background:#10b981;"></div></div>
-        <div class="prob-row"><span>X (Nul)</span><strong>${(probX * 100).toFixed(1)}%</strong></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, probX * 100)}%;background:#f59e0b;"></div></div>
-        <div class="prob-row"><span>2 (${awayName})</span><strong>${(prob2 * 100).toFixed(1)}%</strong></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, prob2 * 100)}%;background:#38bdf8;"></div></div>
-      </div>
-      <div style="font-size:0.77rem;color:#6ee7b7;font-weight:700;">${valueAdvice} • +2.5 Buts : ${(probOver25 * 100).toFixed(0)}%</div>
-    `;
-  }
-
-  function calculerCouverture() {
-    const stake = Math.max(0, parseFloat(document.getElementById('hedge-stake').value) || 0);
-    const potential = Math.max(0, parseFloat(document.getElementById('hedge-potential').value) || 0);
-    const oppOdds = Math.max(1.01, parseFloat(document.getElementById('hedge-opp-odds').value) || 1.01);
-    const cashout = Math.max(0, parseFloat(document.getElementById('hedge-cashout').value) || 0);
-    const book = document.getElementById('bookmaker-select').value;
-    const hedgeStake = potential / oppOdds;
-    const guaranteedNet = potential - stake - hedgeStake;
-    const cashoutNet = cashout - stake;
-    const diff = guaranteedNet - cashoutNet;
-    const box = document.getElementById('hedge-result');
-    box.style.display = 'block';
-    box.className = 'result-box ' + (diff > 0 ? 'safe' : 'warn');
-    box.innerHTML = `<strong>${diff > 0 ? '✅ COUVERTURE MANUELLE PLUS RENTABLE' : '💡 PRENDS LE CASHOUT ' + book.toUpperCase()}</strong><div style="font-size:0.78rem;margin-top:4px;">Mise inverse : <strong>${formatMoney(hedgeStake)}</strong><br/>Profit garanti : <strong>${formatMoney(guaranteedNet)}</strong> vs Cashout : <strong>${formatMoney(cashoutNet)}</strong></div>`;
-  }
-
-  function ajouterPari() {
-    const label = document.getElementById('j-label').value.trim() || 'Coupon';
-    const stake = Math.max(1, parseFloat(document.getElementById('j-stake').value) || 0);
-    const odds = Math.max(1.01, parseFloat(document.getElementById('j-odds').value) || 1.01);
-    const outcome = document.getElementById('j-outcome').value;
-    const book = document.getElementById('bookmaker-select').value;
-    const profit = outcome === 'WIN' ? stake * (odds - 1) : -stake;
-    bets.unshift({ id: Date.now(), date: new Date().toISOString().slice(0, 10), label, book, stake, odds, outcome, profit });
-    localStorage.setItem('bs_bets', JSON.stringify(bets));
-    document.getElementById('j-label').value = '';
-    renderJournal();
-  }
-
-  function exporterJournal() {
-    const blob = new Blob([JSON.stringify(bets, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `betshield-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-  }
-
-  function importerJournal(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      try {
-        const imported = JSON.parse(e.target.result);
-        if (Array.isArray(imported)) {
-          bets = imported;
-          localStorage.setItem('bs_bets', JSON.stringify(bets));
-          renderJournal();
-          alert(`✅ ${bets.length} tickets restaurés avec succès !`);
-        }
-      } catch { alert('❌ Fichier de sauvegarde invalide.'); }
-    };
-    reader.readAsText(file);
-  }
-
-  function viderJournal() {
-    if (!confirm('Effacer l’historique ?')) return;
-    bets = [];
-    localStorage.setItem('bs_bets', '[]');
-    renderJournal();
-  }
-
-  function renderJournal() {
-    const list = document.getElementById('journal-list');
-    let totalStake = 0, totalProfit = 0, wins = 0;
-    const today = new Date().toISOString().slice(0, 10);
-    const todayLosses = bets.filter(b => b.date === today && b.outcome === 'LOSS').length;
-    document.getElementById('global-tilt-banner').style.display = todayLosses >= 2 ? 'block' : 'none';
-    if (!bets.length) {
-      list.innerHTML = 'Aucun ticket enregistré.';
-    } else {
-      list.innerHTML = bets.map(b => {
-        totalStake += Number(b.stake) || 0;
-        totalProfit += Number(b.profit) || 0;
-        if (b.outcome === 'WIN') wins++;
-        return `<div class="bet-item"><div><strong>${b.label}</strong><div class="bet-meta">${b.date} • ${b.book} • @${b.odds}</div></div><div class="${b.profit >= 0 ? 'profit-pos' : 'profit-neg'}">${b.profit >= 0 ? '+' : ''}${formatMoney(b.profit)}</div></div>`;
-      }).join('');
-    }
-    document.getElementById('j-profit').textContent = (totalProfit >= 0 ? '+' : '') + formatMoney(totalProfit);
-    document.getElementById('j-winrate').textContent = `${bets.length ? Math.round((wins / bets.length) * 100) : 0}%`;
-    document.getElementById('j-roi').textContent = `${totalStake ? ((totalProfit / totalStake) * 100).toFixed(1) : '0'}%`;
-  }
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currency=localStorage.getItem('bs7_currency')||'FCFA';
+$('currency').value=currency;
+$('currency').addEventListener('change',()=>{currency=$('currency').value;localStorage.setItem('bs7_currency',currency);renderJournal();});
+const money=n=>`${Math.round(Number(n)||0).toLocaleString('fr-FR')} ${currency}`;
+let allMatches=[],activeLeague='ALL',bets=[];
+try{const x=JSON.parse(localStorage.getItem('bs7_bets')||'[]');if(Array.isArray(x))bets=x.filter(validBet)}catch{}
+function validBet(b){return b&&Number.isFinite(+b.stake)&&Number.isFinite(+b.profit)&&['WIN','LOSS','VOID'].includes(b.outcome)}
+function parseKickoff(m){
+ const raw=m.kickoff||m.utcDate||m.commence_time||m.date||m.datetime;
+ if(!raw)return null;
+ const d=new Date(raw);
+ return Number.isNaN(d.getTime())?null:d;
+}
+function isLive(m){
+ const s=String(m.status||m.time||'').toUpperCase();
+ return m.live===true||['LIVE','IN PLAY','MI-TEMPS','EN COURS','HT','1H','2H','FT','AET','PEN','FINISHED','CANC','CANCELLED','POSTPONED','SUSP'].some(x=>s.includes(x));
+}
+function normalize(m){
+ if(!m||typeof m!=='object')return null;
+ const kickoff=parseKickoff(m);
+ if(!kickoff||kickoff.getTime()<=Date.now()||isLive(m))return null;
+ const home=m.home||m.homeTeam?.name||m.teams?.home?.name;
+ const away=m.away||m.awayTeam?.name||m.teams?.away?.name;
+ if(!home||!away)return null;
+ const odd=Number(m.safeOdd??m.odds?.safe??m.odds?.home);
+ const pick=typeof m.safePick==='string'?m.safePick:(typeof m.tip==='string'?m.tip:null);
+ return {home:String(home),away:String(away),league:String(m.league||m.competition?.name||'Football'),kickoff,safeOdd:Number.isFinite(odd)&&odd>1.01?odd:null,safePick:pick&&pick.trim()?pick.trim():null,source:m.source||null};
+}
+async function loadMatches(){
+ $('sync-status').textContent='Récupération…';
+ try{
+  const r=await fetch('./matches.json?ts='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const data=await r.json(),raw=Array.isArray(data)?data:data.matches;
+  if(!Array.isArray(raw))throw Error('Format JSON invalide : tableau matches attendu.');
+  allMatches=raw.map(normalize).filter(Boolean).sort((a,b)=>a.kickoff-b.kickoff);
+  renderMatches();
+  $('sync-status').textContent=`${allMatches.length} match(s) futur(s) avec date vérifiable.`;
+ }catch(e){allMatches=[];renderMatches();$('sync-status').textContent='Données indisponibles : '+e.message;}
+}
+function leagueMatch(m,f){
+ if(f==='ALL')return true;const l=m.league.toLowerCase();
+ if(f==='LDC')return /champions league|ligue des champions|ldc/.test(l);
+ if(f==='Afrique')return /afrique|africa|caf|champions league africa|can/.test(l);
+ return l.includes(f.toLowerCase());
+}
+function renderMatches(){
+ const list=$('matches-list'),arr=allMatches.filter(m=>leagueMatch(m,activeLeague));
+ if(!arr.length){list.innerHTML='<p class="muted">Aucun match futur vérifiable pour ce filtre. Vérifie la source matches.json et son actualisation.</p>';return}
+ list.innerHTML=arr.map((m,i)=>`<article class="match"><div class="matchtop"><span>${esc(m.league)}</span><span>${esc(m.kickoff.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}</span></div><div class="teams">${esc(m.home)} – ${esc(m.away)}</div><div class="matchbottom"><span class="pill">● Coup d’envoi futur vérifié</span>${m.safePick&&m.safeOdd?`<button class="mini" data-add="${i}">Ajouter au coupon</button>`:'<small class="muted">Pronostic/cote absents</small>'}</div></article>`).join('');
+ list.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const m=arr[+b.dataset.add];$('scan-input').value+=($('scan-input').value.trim()?'\n':'')+`${m.home} vs ${m.away} (${m.safePick}) @ ${m.safeOdd}`;showTab('coupons')}));
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-league]');if(!b)return;activeLeague=b.dataset.league;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderMatches()});
+function generateCoupon(){
+ const pool=allMatches.filter(m=>m.safePick&&m.safeOdd&&m.safeOdd>1.01);
+ if(pool.length<3){alert('Il faut au moins 3 matchs futurs avec un pronostic ET une cote fournis par la source. Aucun choix artificiel ne sera ajouté.');return}
+ const chosen=pool.slice(0,3);
+ $('scan-input').value=chosen.map(m=>`${m.home} vs ${m.away} (${m.safePick}) @ ${m.safeOdd}`).join('\n');
+ showTab('coupons');scanCoupon();
+}
+function showTab(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function scanCoupon(){
+ const lines=$('scan-input').value.split(/\n/).map(x=>x.trim()).filter(Boolean),items=[];
+ for(const line of lines){const m=line.match(/^(.*?)\s*@\s*(\d+(?:[.,]\d+)?)$/);if(!m)continue;const odd=Number(m[2].replace(',','.'));if(m[1]&&Number.isFinite(odd)&&odd>1.01)items.push({name:m[1],odd})}
+ if(!items.length){$('scan-result').innerHTML='<div class="result bad">Aucune ligne valide. Format attendu : Équipe A vs Équipe B @ 1.80</div>';return}
+ const total=items.reduce((p,x)=>p*x.odd,1),stake=Number($('stake').value),bank=Number($('bankroll').value);
+ if(!(stake>0&&bank>0)){$('scan-result').innerHTML='<div class="result bad">Bankroll et mise doivent être supérieures à zéro.</div>';return}
+ const implied=items.map(x=>100/x.odd),combined=100/total,returned=stake*total;
+ const largest=items.reduce((a,x,i)=>x.odd>items[a].odd?i:a,0);
+ $('scan-result').innerHTML=`<div class="result"><div class="metric">Cote cumulée : ${total.toFixed(2)}</div>${items.map((x,i)=>`<div class="leg">${esc(x.name)} — cote ${x.odd.toFixed(2)}<br><span class="muted">Probabilité implicite brute de la cote : ${implied[i].toFixed(1)}%</span>${i===largest&&items.length>1?' <b style="color:#fca5a5">Cote la plus élevée</b>':''}</div>`).join('')}<p>Probabilité implicite combinée brute : <b>${combined.toFixed(2)}%</b>. Elle ne constitue pas une chance réelle estimée et ne corrige pas la marge du bookmaker.</p><p>Retour potentiel brut : <b>${money(returned)}</b> • bénéfice potentiel : <b>${money(returned-stake)}</b></p><p>La cote la plus élevée est seulement le plus gros multiplicateur, pas nécessairement le « maillon faible ».</p><p class="notice ${stake>bank*.02?'bad':'good'}">Mise = ${(stake/bank*100).toFixed(1)}% de la bankroll. Repère de prudence indicatif : éviter de risquer une part importante de sa bankroll. Aucun montant n’est sans risque.</p></div>`;
+}
+function montante(){
+ const start=Number($('m-start').value),odd=Number($('m-odd').value),steps=Math.floor(Number($('m-steps').value));
+ if(!(start>0&&odd>1&&steps>=1&&steps<=8)){$('montante-result').innerHTML='<div class="result bad">Valeurs invalides.</div>';return}
+ let stake=start,rows='',totalStaked=0;
+ for(let i=1;i<=steps;i++){totalStaked+=stake;const gross=stake*odd;rows+=`<tr><td>${i}</td><td>${money(stake)}</td><td>${money(gross)}</td><td>${money(gross-stake)}</td></tr>`;stake=gross}
+ $('montante-result').innerHTML=`<div class="result"><table><tr><th>Palier</th><th>Mise</th><th>Retour brut si gagné</th><th>Bénéfice du pari</th></tr>${rows}</table><p>Total engagé si tous les paliers sont joués : <b>${money(totalStaked)}</b>.</p><p class="notice">Simulation conditionnelle : une seule défaite peut interrompre la progression et faire perdre la mise du palier concerné. Aucun capital n’est automatiquement sécurisé.</p></div>`;
+}
+function fact(n){let x=1;for(let i=2;i<=n;i++)x*=i;return x}
+function poissonP(k,l){return Math.exp(-l)*Math.pow(l,k)/fact(k)}
+function poisson(){
+ const hgf=Number($('hgf').value),hga=Number($('hga').value),agf=Number($('agf').value),aga=Number($('aga').value),odds=[Number($('o1').value),Number($('ox').value),Number($('o2').value)];
+ if([hgf,hga,agf,aga].some(x=>!Number.isFinite(x)||x<0)||odds.some(x=>!Number.isFinite(x)||x<=1)){$('predict-result').innerHTML='<div class="result bad">Entre des moyennes positives ou nulles et des cotes supérieures à 1.</div>';return}
+ const lh=Math.max(.01,(hgf+aga)/2),la=Math.max(.01,(agf+hga)/2);let p1=0,px=0,p2=0,over=0,best={p:0,score:''},sum=0;
+ for(let h=0;h<=10;h++)for(let a=0;a<=10;a++){const p=poissonP(h,lh)*poissonP(a,la);sum+=p;if(h>a)p1+=p;else if(h===a)px+=p;else p2+=p;if(h+a>=3)over+=p;if(p>best.p)best={p,score:`${h}-${a}`}}
+ p1/=sum;px/=sum;p2/=sum;over/=sum;
+ const names=[$('home-name').value||'Domicile','Nul',$('away-name').value||'Extérieur'],ps=[p1,px,p2];
+ $('predict-result').innerHTML=`<div class="result"><div class="metric">Score modal indicatif : ${best.score}</div>${ps.map((p,i)=>`<div>${esc(names[i])} : <b>${(p*100).toFixed(1)}%</b> <span class="muted">• cote théorique sans marge ${(1/p).toFixed(2)}</span><div class="bar"><div class="fill" style="width:${p*100}%"></div></div></div>`).join('')}<p>Plus de 2,5 buts : <b>${(over*100).toFixed(1)}%</b></p><p class="muted">Paramètres calculés : λ domicile ${lh.toFixed(2)}, λ extérieur ${la.toFixed(2)}. Les résultats sont renormalisés sur les scores 0 à 10. Les moyennes doivent provenir de statistiques récentes et comparables pour être utiles.</p><p class="notice">Estimation mathématique pédagogique, non calibrée et non validée sur un historique. Ne constitue pas une recommandation de pari.</p></div>`;
+}
+function hedge(){
+ const s=Number($('hedge-stake').value),r=Number($('hedge-return').value),o=Number($('hedge-odds').value),c=Number($('cashout').value);
+ if(!(s>=0&&r>=0&&o>1&&c>=0)){$('hedge-result').innerHTML='<div class="result bad">Vérifie les montants et la cote.</div>';return}
+ const h=r/o,netWin=r-s-h,netOpp=h*(o-1)-s,cash=c-s;
+ $('hedge-result').innerHTML=`<div class="result"><p>Mise de couverture théorique : <b>${money(h)}</b></p><p>Net si pari initial gagne : <b>${money(netWin)}</b></p><p>Net si couverture gagne : <b>${money(netOpp)}</b></p><p>Net du cashout : <b>${money(cash)}</b></p><p class="muted">Calcul avant frais, limites, variation de cote ou règles particulières du bookmaker. La couverture n’est pas nécessairement disponible au montant exact.</p></div>`;
+}
+function addBet(){
+ const label=$('j-label').value.trim()||'Ticket',stake=Number($('j-stake').value),odds=Number($('j-odds').value),outcome=$('j-outcome').value;
+ if(!(stake>0&&odds>1)){alert('Mise positive et cote supérieure à 1 requises.');return}
+ const profit=outcome==='WIN'?stake*(odds-1):outcome==='LOSS'?-stake:0;
+ bets.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),label,stake,odds,outcome,profit});
+ saveBets();$('j-label').value='';renderJournal();
+}
+function saveBets(){localStorage.setItem('bs7_bets',JSON.stringify(bets))}
+function renderJournal(){
+ const list=$('journal-list');let staked=0,profit=0,wins=0,settled=0;
+ if(!bets.length)list.textContent='Aucun pari enregistré.';
+ else list.innerHTML=bets.map(b=>{staked+=b.outcome==='VOID'?0:Number(b.stake);profit+=Number(b.profit);if(b.outcome!=='VOID')settled++;if(b.outcome==='WIN')wins++;return `<div class="matchbottom" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(b.label)}</b><div class="muted">${esc(b.date)} • ${b.outcome==='WIN'?'Gagné':b.outcome==='LOSS'?'Perdu':'Remboursé'} • @${Number(b.odds).toFixed(2)}</div></div><b style="color:${b.profit>=0?'#6ee7b7':'#fca5a5'}">${b.profit>=0?'+':''}${money(b.profit)}</b></div>`}).join('');
+ $('j-profit').textContent=(profit>=0?'+':'')+money(profit);$('j-rate').textContent=(settled?Math.round(wins/settled*100):0)+'%';$('j-roi').textContent=(staked?profit/staked*100:0).toFixed(1)+'%';
+}
+function exportJournal(){const blob=new Blob([JSON.stringify(bets,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='betshield-journal.json';a.click();URL.revokeObjectURL(url)}
+function importJournal(e){const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d)||!d.every(validBet))throw Error();bets=d;saveBets();renderJournal();alert('Journal importé.')}catch{alert('Fichier JSON invalide ou format incompatible.')}e.target.value=''};reader.readAsText(f)}
+function clearJournal(){if(confirm('Effacer définitivement le journal local ?')){bets=[];saveBets();renderJournal()}}
+renderJournal();loadMatches();setInterval(loadMatches,300000);
 </script>
-
-<!-- BARRE SOCIALE ADSTERRA -->
-<script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
 </body>
 </html>
