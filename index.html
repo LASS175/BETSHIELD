@@ -7,31 +7,28 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BETSHIELD" />
-  <title>BETSHIELD v6.0 — 100% Gratuit | Matchs, Coupons Sûrs & Analyse</title>
+  <title>BETSHIELD v6.1 — 100% Gratuit | Matchs, Coupons Sûrs & Analyse</title>
 
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
   <script>
     (function initPWA() {
-      const iconUrl = new URL('logo.png', location.href).href;
-      document.getElementById('apple-touch-icon').href = iconUrl;
-      const manifest = {
-        name: 'BETSHIELD — Analyse & Coupons Gratuits',
-        short_name: 'BETSHIELD',
-        start_url: location.href.split('#')[0],
-        display: 'standalone',
-        background_color: '#0b0f19',
-        theme_color: '#0b0f19',
-        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
-      };
-      document.getElementById('pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+      try {
+        const iconUrl = new URL('logo.png', location.href).href;
+        document.getElementById('apple-touch-icon').href = iconUrl;
+        const manifest = {
+          name: 'BETSHIELD — Analyse & Coupons Gratuits',
+          short_name: 'BETSHIELD',
+          start_url: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#0b0f19',
+          theme_color: '#0b0f19',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+        };
+        document.getElementById('pwa-manifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+      } catch (e) {}
     })();
   </script>
-
-  <!-- ===================================================================== -->
-  <!-- 1. SCRIPT GLOBAL ADSTERRA (BARRE SOCIALE / SOCIAL BAR)               -->
-  <!-- ===================================================================== -->
-  <script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
 
   <style>
     :root {
@@ -56,7 +53,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding-bottom: 138px;
+      padding-bottom: 126px;
       line-height: 1.45;
     }
 
@@ -130,21 +127,13 @@
       border-bottom: 1px solid #fca5a5;
     }
 
-    /* EMPLACEMENTS PUBLICITAIRES */
     .ad-slot {
       width: 100%;
-      min-height: 54px;
-      margin: 8px 0 12px;
-      border: 1px dashed #374151;
-      border-radius: 10px;
-      background: rgba(17, 24, 39, 0.75);
+      margin: 10px 0 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 0.66rem;
-      color: #6b7280;
-      text-align: center;
     }
 
     .ad-sticky-bottom {
@@ -387,6 +376,13 @@
     .profit-pos { color: #34d399; font-weight: 800; }
     .profit-neg { color: #f87171; font-weight: 800; }
 
+    .sync-badge {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -423,7 +419,7 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <img src="logo.png" alt="BETSHIELD" class="brand-logo" /> BETSHIELD <span class="free-tag">100% GRATUIT</span>
+      <img src="logo.png" alt="BETSHIELD" class="brand-logo" onerror="this.style.display='none'" /> BETSHIELD <span class="free-tag">100% GRATUIT</span>
     </div>
     <div class="header-controls">
       <select class="mini-select" id="currency-select" onchange="changeCurrency()">
@@ -461,33 +457,21 @@
 
       <div class="filter-row" id="league-filters">
         <button class="chip active" onclick="filterMatches('ALL', this)">Tous</button>
-        <button class="chip" onclick="filterMatches('Ligue des Champions', this)">LDC</button>
+        <button class="chip" onclick="filterMatches('LDC', this)">LDC</button>
         <button class="chip" onclick="filterMatches('Premier League', this)">Premier League</button>
         <button class="chip" onclick="filterMatches('La Liga', this)">La Liga</button>
         <button class="chip" onclick="filterMatches('Ligue 1', this)">Ligue 1</button>
-        <button class="chip" onclick="filterMatches('CAN / Afrique', this)">Afrique</button>
+        <button class="chip" onclick="filterMatches('Afrique', this)">Afrique</button>
       </div>
 
       <div id="matches-list"></div>
+      <div class="sync-badge" id="sync-status">Chargement automatique des matchs...</div>
     </div>
 
-    <!-- 2. EMPLACEMENT PUB NATIVE (ENTRE LES BLOCS) -->
+    <!-- EMPLACEMENT PUB NATIVE ADSTERRA -->
     <div class="ad-slot" id="ad-native">
       <script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b3af32ab987d483544ae36f45ba5cf3c"></script>
       <div id="container-b3af32ab987d483544ae36f45ba5cf3c"></div>
-    </div>
-
-    <div class="card">
-      <h2>🔌 Connexion API-Football (Temps Réel)</h2>
-      <p class="sub">Optionnel : colle ta clé gratuite <strong>api-football.com</strong> pour charger automatiquement les vrais matchs en direct du jour.</p>
-      <div class="field">
-        <input type="password" id="api-key-input" placeholder="Clé x-apisports-key (ex: 8f3a...)" />
-      </div>
-      <div class="row-2">
-        <button class="btn-primary" onclick="chargerMatchsLiveAPI()">🔄 Charger les Matchs Live</button>
-        <button class="btn-secondary" style="margin-top:0;" onclick="sauverCleAPI()">💾 Enregistrer la clé</button>
-      </div>
-      <div id="api-status" style="font-size:0.72rem;color:var(--muted);margin-top:6px;">Mode actuel : Catalogue intégré (hors-ligne).</div>
     </div>
   </section>
 
@@ -504,11 +488,11 @@
       <div class="row-3">
         <div class="field">
           <label>Bankroll (<span class="cur-lbl">FCFA</span>)</label>
-          <input type="number" id="scan-bankroll" value="50000" />
+          <input type="number" id="scan-bankroll" value="50000" min="1" />
         </div>
         <div class="field">
           <label>Mise (<span class="cur-lbl">FCFA</span>)</label>
-          <input type="number" id="scan-stake" value="2000" />
+          <input type="number" id="scan-stake" value="2000" min="1" />
         </div>
         <div class="field">
           <label>Tipster</label>
@@ -525,8 +509,8 @@
       <h2>📈 Simulateur de Montante Sécurisée</h2>
       <p class="sub">La mise de départ est <strong>automatiquement sécurisée dès le Palier 2</strong> pour jouer sans risque avec les bénéfices.</p>
       <div class="row-3">
-        <div class="field"><label>Mise départ</label><input type="number" id="m-start" value="2000" /></div>
-        <div class="field"><label>Cote / palier</label><input type="number" id="m-odd" step="0.05" value="1.45" /></div>
+        <div class="field"><label>Mise départ</label><input type="number" id="m-start" value="2000" min="1" /></div>
+        <div class="field"><label>Cote / palier</label><input type="number" id="m-odd" step="0.05" value="1.45" min="1.05" /></div>
         <div class="field"><label>Paliers</label><input type="number" id="m-steps" min="2" max="8" value="4" /></div>
       </div>
       <button class="btn-primary" onclick="calculerMontante()">🚀 Générer mon Plan de Montante</button>
@@ -545,17 +529,17 @@
         <div class="field"><label>Extérieur</label><input type="text" id="p-away-name" value="Équipe B" /></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>Buts marqués/m (Dom.)</label><input type="number" id="p-home-gf" step="0.1" value="1.9" /></div>
-        <div class="field"><label>Buts encaissés/m (Dom.)</label><input type="number" id="p-home-ga" step="0.1" value="0.8" /></div>
+        <div class="field"><label>Buts marqués/m (Dom.)</label><input type="number" id="p-home-gf" step="0.1" min="0" value="1.9" /></div>
+        <div class="field"><label>Buts encaissés/m (Dom.)</label><input type="number" id="p-home-ga" step="0.1" min="0" value="0.8" /></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>Buts marqués/m (Ext.)</label><input type="number" id="p-away-gf" step="0.1" value="1.2" /></div>
-        <div class="field"><label>Buts encaissés/m (Ext.)</label><input type="number" id="p-away-ga" step="0.1" value="1.4" /></div>
+        <div class="field"><label>Buts marqués/m (Ext.)</label><input type="number" id="p-away-gf" step="0.1" min="0" value="1.2" /></div>
+        <div class="field"><label>Buts encaissés/m (Ext.)</label><input type="number" id="p-away-ga" step="0.1" min="0" value="1.4" /></div>
       </div>
       <div class="row-3">
-        <div class="field"><label>Cote 1</label><input type="number" id="p-odds-1" step="0.01" value="1.75" /></div>
-        <div class="field"><label>Cote X</label><input type="number" id="p-odds-x" step="0.01" value="3.60" /></div>
-        <div class="field"><label>Cote 2</label><input type="number" id="p-odds-2" step="0.01" value="4.50" /></div>
+        <div class="field"><label>Cote 1</label><input type="number" id="p-odds-1" step="0.01" min="1.01" value="1.75" /></div>
+        <div class="field"><label>Cote X</label><input type="number" id="p-odds-x" step="0.01" min="1.01" value="3.60" /></div>
+        <div class="field"><label>Cote 2</label><input type="number" id="p-odds-2" step="0.01" min="1.01" value="4.50" /></div>
       </div>
 
       <button class="btn-primary" onclick="analyserMatchPoisson()">⚡ Calculer les Probabilités & Value Bets</button>
@@ -569,12 +553,12 @@
       <h2>⚖️ Comparateur Cashout vs Couverture</h2>
       <p class="sub">Il te reste 1 match ? Compare le Cashout de ton bookmaker avec une couverture manuelle.</p>
       <div class="row-2">
-        <div class="field"><label>Mise initiale</label><input type="number" id="hedge-stake" value="5000" /></div>
-        <div class="field"><label>Gain potentiel</label><input type="number" id="hedge-potential" value="75000" /></div>
+        <div class="field"><label>Mise initiale</label><input type="number" id="hedge-stake" value="5000" min="0" /></div>
+        <div class="field"><label>Gain potentiel</label><input type="number" id="hedge-potential" value="75000" min="0" /></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>Cote inverse</label><input type="number" id="hedge-opp-odds" step="0.01" value="2.10" /></div>
-        <div class="field"><label>Cashout proposé</label><input type="number" id="hedge-cashout" value="28000" /></div>
+        <div class="field"><label>Cote inverse</label><input type="number" id="hedge-opp-odds" step="0.01" min="1.01" value="2.10" /></div>
+        <div class="field"><label>Cashout proposé</label><input type="number" id="hedge-cashout" value="28000" min="0" /></div>
       </div>
       <button class="btn-primary" onclick="calculerCouverture()">🧮 Comparer Cashout vs Couverture</button>
       <div id="hedge-result" class="result-box" style="display:none;"></div>
@@ -592,8 +576,8 @@
       <h2>📓 Enregistrer un Ticket</h2>
       <div class="field"><label>Match / Coupon</label><input type="text" id="j-label" placeholder="Ex: Coupon Sûr Soir" /></div>
       <div class="row-3">
-        <div class="field"><label>Mise</label><input type="number" id="j-stake" value="2000" /></div>
-        <div class="field"><label>Cote</label><input type="number" id="j-odds" step="0.01" value="2.10" /></div>
+        <div class="field"><label>Mise</label><input type="number" id="j-stake" value="2000" min="1" /></div>
+        <div class="field"><label>Cote</label><input type="number" id="j-odds" step="0.01" min="1.01" value="2.10" /></div>
         <div class="field"><label>Résultat</label><select id="j-outcome"><option value="WIN">✅ Gagné</option><option value="LOSS">❌ Perdu</option></select></div>
       </div>
       <button class="btn-primary" onclick="ajouterPari()">💾 Sauvegarder</button>
@@ -611,7 +595,7 @@
   </section>
 </main>
 
-<!-- 3. EMPLACEMENT PUB FIXE BAS (BANNIÈRE 320x50 ADSTERRA) -->
+<!-- EMPLACEMENT PUB FIXE BAS (BANNIÈRE 320x50 ADSTERRA) -->
 <div class="ad-sticky-bottom" id="ad-bottom">
   <script>
     atOptions = {
@@ -635,7 +619,12 @@
 
 <script>
   let currentCurrency = localStorage.getItem('bs_currency') || 'FCFA';
-  let bets = JSON.parse(localStorage.getItem('bs_bets') || '[]');
+  let bets = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('bs_bets') || '[]');
+    if (Array.isArray(saved)) bets = saved;
+  } catch (e) { bets = []; }
+
   let activeLeague = 'ALL';
 
   let matchesData = [
@@ -647,129 +636,123 @@
     { league: 'CAN / Afrique', home: 'Côte d’Ivoire', away: 'Sénégal', time: '18:00', live: false, o1: 2.35, ox: 3.10, o2: 3.20, safePick: 'Moins de 3.5 Buts', safeOdd: 1.24, conf: 86 }
   ];
 
-  document.getElementById('currency-select').value = currentCurrency;
-  document.getElementById('api-key-input').value = localStorage.getItem('bs_api_key') || '';
+  const curSelect = document.getElementById('currency-select');
+  if (curSelect) curSelect.value = currentCurrency;
   updateCurrencyLabels();
   renderMatches();
   renderJournal();
+  chargerMatchsAuto();
 
-  function formatMoney(amount) { return `${Math.round(amount).toLocaleString('fr-FR')} ${currentCurrency}`; }
+  function safeAttr(str) {
+    return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+
+  function formatMoney(amount) {
+    const num = Number.isFinite(amount) ? Math.round(amount) : 0;
+    return `${num.toLocaleString('fr-FR')} ${currentCurrency}`;
+  }
+
   function changeCurrency() {
     currentCurrency = document.getElementById('currency-select').value;
     localStorage.setItem('bs_currency', currentCurrency);
     updateCurrencyLabels();
     renderJournal();
   }
-  function updateCurrencyLabels() { document.querySelectorAll('.cur-lbl').forEach(el => el.textContent = currentCurrency); }
+
+  function updateCurrencyLabels() {
+    document.querySelectorAll('.cur-lbl').forEach(el => el.textContent = currentCurrency);
+  }
 
   function switchTab(id, btn) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + id).classList.add('active');
+    const target = document.getElementById('tab-' + id);
+    if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
+  }
+
+  function matchesLeagueFilter(leagueName, filter) {
+    if (filter === 'ALL') return true;
+    const l = String(leagueName || '').toLowerCase();
+    if (filter === 'LDC') return l.includes('champions') || l.includes('ldc');
+    if (filter === 'Afrique') return l.includes('afrique') || l.includes('africa') || l.includes('can') || l.includes('caf');
+    return l.includes(filter.toLowerCase());
   }
 
   function filterMatches(league, btn) {
     activeLeague = league;
     document.querySelectorAll('#league-filters .chip').forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     renderMatches();
   }
 
   function renderMatches() {
     const list = document.getElementById('matches-list');
-    const filtered = activeLeague === 'ALL' ? matchesData : matchesData.filter(m => m.league.toLowerCase().includes(activeLeague.toLowerCase()));
+    const filtered = matchesData.filter(m => matchesLeagueFilter(m.league, activeLeague));
     if (!filtered.length) {
       list.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:12px;">Aucun match trouvé dans cette ligue.</div>';
       return;
     }
-    list.innerHTML = filtered.map(m => `
+    list.innerHTML = filtered.map(m => {
+      const title = `${m.home} vs ${m.away}`;
+      return `
       <div class="match-card">
         <div class="match-head">
           <span>${m.league}</span>
           <span class="${m.live ? 'live-dot' : ''}">${m.live ? '🔴 ' : '🕒 '}${m.time}</span>
         </div>
-        <div class="match-teams">${m.home} vs ${m.away}</div>
+        <div class="match-teams">${title}</div>
         <div class="match-odds-row">
-          <div class="odd-pill" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (1)', ${m.o1})">1<br/><strong>${m.o1.toFixed(2)}</strong></div>
-          <div class="odd-pill" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (X)', ${m.ox})">X<br/><strong>${m.ox.toFixed(2)}</strong></div>
-          <div class="odd-pill" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (2)', ${m.o2})">2<br/><strong>${m.o2.toFixed(2)}</strong></div>
+          <div class="odd-pill" onclick="ajouterAuCoupon('${safeAttr(title)} (1)', ${Number(m.o1) || 1.5})">1<br/><strong>${(Number(m.o1) || 1.5).toFixed(2)}</strong></div>
+          <div class="odd-pill" onclick="ajouterAuCoupon('${safeAttr(title)} (X)', ${Number(m.ox) || 3.2})">X<br/><strong>${(Number(m.ox) || 3.2).toFixed(2)}</strong></div>
+          <div class="odd-pill" onclick="ajouterAuCoupon('${safeAttr(title)} (2)', ${Number(m.o2) || 3.5})">2<br/><strong>${(Number(m.o2) || 3.5).toFixed(2)}</strong></div>
         </div>
         <div class="match-actions">
-          <span class="safe-tag">🛡️ Sûr : ${m.safePick} (@${m.safeOdd.toFixed(2)})</span>
-          <button class="btn-mini" onclick="ajouterAuCoupon('${m.home} vs ${m.away} (${m.safePick})', ${m.safeOdd})">+ Coupon Sûr</button>
+          <span class="safe-tag">🛡️ Sûr : ${m.safePick} (@${(Number(m.safeOdd) || 1.3).toFixed(2)})</span>
+          <button class="btn-mini" onclick="ajouterAuCoupon('${safeAttr(title)} (${safeAttr(m.safePick)})', ${Number(m.safeOdd) || 1.3})">+ Coupon Sûr</button>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
+  }
+
+  async function chargerMatchsAuto() {
+    const badge = document.getElementById('sync-status');
+    try {
+      const res = await fetch('matches.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('offline');
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        matchesData = data;
+        renderMatches();
+        if (badge) badge.textContent = `✅ ${data.length} matchs du jour synchronisés automatiquement.`;
+        return;
+      }
+      if (badge) badge.textContent = 'Catalogue intégré actif.';
+    } catch (e) {
+      if (badge) badge.textContent = 'Mode hors-ligne : catalogue intégré actif.';
+    }
   }
 
   function ajouterAuCoupon(label, odd) {
     const area = document.getElementById('scan-input');
-    const line = `${label} @ ${odd.toFixed(2)}`;
+    const line = `${label} @ ${(Number(odd) || 1.5).toFixed(2)}`;
     area.value = area.value.trim() ? `${area.value.trim()}\n${line}` : line;
     switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
     scannerCoupon();
   }
 
   function genererCouponSurAuto() {
-    const sorted = [...matchesData].sort((a, b) => b.conf - a.conf).slice(0, 3);
-    const lines = sorted.map(m => `${m.home} vs ${m.away} (${m.safePick}) @ ${m.safeOdd.toFixed(2)}`);
+    const sorted = [...matchesData].sort((a, b) => (b.conf || 0) - (a.conf || 0)).slice(0, 3);
+    const lines = sorted.map(m => `${m.home} vs ${m.away} (${m.safePick}) @ ${(Number(m.safeOdd) || 1.3).toFixed(2)}`);
     document.getElementById('scan-input').value = lines.join('\n');
     switchTab('coupons', document.querySelectorAll('.nav-btn')[1]);
     scannerCoupon();
   }
 
-  function sauverCleAPI() {
-    const key = document.getElementById('api-key-input').value.trim();
-    localStorage.setItem('bs_api_key', key);
-    document.getElementById('api-status').textContent = key ? '✅ Clé API enregistrée. Appuie sur « Charger les Matchs Live ».' : 'Clé effacée. Mode catalogue intégré actif.';
-  }
-
-  async function chargerMatchsLiveAPI() {
-    const key = document.getElementById('api-key-input').value.trim() || localStorage.getItem('bs_api_key');
-    const status = document.getElementById('api-status');
-    if (!key) {
-      status.textContent = '⚠️ Entre d’abord ta clé gratuite API-Football (api-football.com).';
-      return;
-    }
-    status.textContent = '⏳ Chargement des matchs en direct...';
-    try {
-      const today = new Date().toISOString().slice(0, 10);
-      const res = await fetch(`https://v3.football.api-sports.io/fixtures?date=${today}`, {
-        headers: { 'x-apisports-key': key }
-      });
-      const data = await res.json();
-      if (!data.response || !data.response.length) {
-        status.textContent = '⚠️ Aucun match retourné ou quota atteint. Mode catalogue conservé.';
-        return;
-      }
-      matchesData = data.response.slice(0, 20).map(fx => {
-        const isLive = ['1H', '2H', 'HT'].includes(fx.fixture.status.short);
-        const timeStr = isLive ? `LIVE ${fx.fixture.status.elapsed || ''}'` : (fx.fixture.date || '').slice(11, 16);
-        return {
-          league: fx.league.name || 'Match',
-          home: fx.teams.home.name,
-          away: fx.teams.away.name,
-          time: timeStr,
-          live: isLive,
-          o1: 1.85, ox: 3.40, o2: 3.90,
-          safePick: '1X ou +1.5 Buts',
-          safeOdd: 1.38,
-          conf: 78
-        };
-      });
-      activeLeague = 'ALL';
-      renderMatches();
-      status.textContent = `✅ ${matchesData.length} matchs en direct/du jour chargés !`;
-    } catch (err) {
-      status.textContent = '❌ Erreur réseau ou clé invalide. Vérifie ta connexion.';
-    }
-  }
-
   function scannerCoupon() {
     const raw = document.getElementById('scan-input').value.trim();
-    const bankroll = parseFloat(document.getElementById('scan-bankroll').value) || 50000;
-    const stake = parseFloat(document.getElementById('scan-stake').value) || 2000;
+    const bankroll = Math.max(1, parseFloat(document.getElementById('scan-bankroll').value) || 50000);
+    const stake = Math.max(1, parseFloat(document.getElementById('scan-stake').value) || 2000);
     const author = document.getElementById('scan-author').value.trim() || 'BETSHIELD';
     const book = document.getElementById('bookmaker-select').value;
 
@@ -780,7 +763,7 @@
       if (m) {
         const name = m[1].trim() || 'Match';
         const odd = parseFloat(m[2].replace(',', '.'));
-        if (odd > 1.01) items.push({ name, odd });
+        if (Number.isFinite(odd) && odd > 1.01) items.push({ name, odd });
       }
     });
 
@@ -843,8 +826,8 @@
   }
 
   function calculerMontante() {
-    const startStake = parseFloat(document.getElementById('m-start').value) || 2000;
-    const odd = parseFloat(document.getElementById('m-odd').value) || 1.45;
+    const startStake = Math.max(1, parseFloat(document.getElementById('m-start').value) || 2000);
+    const odd = Math.max(1.05, parseFloat(document.getElementById('m-odd').value) || 1.45);
     const steps = Math.min(8, Math.max(2, parseInt(document.getElementById('m-steps').value, 10) || 4));
 
     let current = startStake;
@@ -890,16 +873,16 @@
   function analyserMatchPoisson() {
     const homeName = document.getElementById('p-home-name').value.trim() || 'Domicile';
     const awayName = document.getElementById('p-away-name').value.trim() || 'Extérieur';
-    const hGF = parseFloat(document.getElementById('p-home-gf').value) || 1.2;
-    const hGA = parseFloat(document.getElementById('p-home-ga').value) || 1.0;
-    const aGF = parseFloat(document.getElementById('p-away-gf').value) || 1.1;
-    const aGA = parseFloat(document.getElementById('p-away-ga').value) || 1.2;
-    const o1 = parseFloat(document.getElementById('p-odds-1').value) || 2.0;
-    const ox = parseFloat(document.getElementById('p-odds-x').value) || 3.2;
-    const o2 = parseFloat(document.getElementById('p-odds-2').value) || 3.5;
+    const hGF = Math.max(0, parseFloat(document.getElementById('p-home-gf').value) || 0);
+    const hGA = Math.max(0, parseFloat(document.getElementById('p-home-ga').value) || 0);
+    const aGF = Math.max(0, parseFloat(document.getElementById('p-away-gf').value) || 0);
+    const aGA = Math.max(0, parseFloat(document.getElementById('p-away-ga').value) || 0);
+    const o1 = Math.max(1.01, parseFloat(document.getElementById('p-odds-1').value) || 2.0);
+    const ox = Math.max(1.01, parseFloat(document.getElementById('p-odds-x').value) || 3.2);
+    const o2 = Math.max(1.01, parseFloat(document.getElementById('p-odds-2').value) || 3.5);
 
-    const lambdaHome = ((hGF + aGA) / 2) * 1.12;
-    const lambdaAway = ((aGF + hGA) / 2) * 0.94;
+    const lambdaHome = Math.max(0.05, ((hGF + aGA) / 2) * 1.12);
+    const lambdaAway = Math.max(0.05, ((aGF + hGA) / 2) * 0.94);
     let prob1 = 0, probX = 0, prob2 = 0, probOver25 = 0, bestScore = '1-0', bestP = 0;
 
     for (let h = 0; h <= 6; h++) {
@@ -926,21 +909,21 @@
       <div class="big-metric">Score probable : ${bestScore}</div>
       <div class="prob-bar-wrap">
         <div class="prob-row"><span>1 (${homeName})</span><strong>${(prob1 * 100).toFixed(1)}%</strong></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${prob1 * 100}%;background:#10b981;"></div></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, prob1 * 100)}%;background:#10b981;"></div></div>
         <div class="prob-row"><span>X (Nul)</span><strong>${(probX * 100).toFixed(1)}%</strong></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${probX * 100}%;background:#f59e0b;"></div></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, probX * 100)}%;background:#f59e0b;"></div></div>
         <div class="prob-row"><span>2 (${awayName})</span><strong>${(prob2 * 100).toFixed(1)}%</strong></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${prob2 * 100}%;background:#38bdf8;"></div></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, prob2 * 100)}%;background:#38bdf8;"></div></div>
       </div>
       <div style="font-size:0.77rem;color:#6ee7b7;font-weight:700;">${valueAdvice} • +2.5 Buts : ${(probOver25 * 100).toFixed(0)}%</div>
     `;
   }
 
   function calculerCouverture() {
-    const stake = parseFloat(document.getElementById('hedge-stake').value) || 0;
-    const potential = parseFloat(document.getElementById('hedge-potential').value) || 0;
-    const oppOdds = parseFloat(document.getElementById('hedge-opp-odds').value) || 1.01;
-    const cashout = parseFloat(document.getElementById('hedge-cashout').value) || 0;
+    const stake = Math.max(0, parseFloat(document.getElementById('hedge-stake').value) || 0);
+    const potential = Math.max(0, parseFloat(document.getElementById('hedge-potential').value) || 0);
+    const oppOdds = Math.max(1.01, parseFloat(document.getElementById('hedge-opp-odds').value) || 1.01);
+    const cashout = Math.max(0, parseFloat(document.getElementById('hedge-cashout').value) || 0);
     const book = document.getElementById('bookmaker-select').value;
     const hedgeStake = potential / oppOdds;
     const guaranteedNet = potential - stake - hedgeStake;
@@ -954,8 +937,8 @@
 
   function ajouterPari() {
     const label = document.getElementById('j-label').value.trim() || 'Coupon';
-    const stake = parseFloat(document.getElementById('j-stake').value) || 0;
-    const odds = parseFloat(document.getElementById('j-odds').value) || 1;
+    const stake = Math.max(1, parseFloat(document.getElementById('j-stake').value) || 0);
+    const odds = Math.max(1.01, parseFloat(document.getElementById('j-odds').value) || 1.01);
     const outcome = document.getElementById('j-outcome').value;
     const book = document.getElementById('bookmaker-select').value;
     const profit = outcome === 'WIN' ? stake * (odds - 1) : -stake;
@@ -991,23 +974,36 @@
     reader.readAsText(file);
   }
 
-  function viderJournal() { if (!confirm('Effacer l’historique ?')) return; bets = []; localStorage.setItem('bs_bets', '[]'); renderJournal(); }
+  function viderJournal() {
+    if (!confirm('Effacer l’historique ?')) return;
+    bets = [];
+    localStorage.setItem('bs_bets', '[]');
+    renderJournal();
+  }
 
   function renderJournal() {
     const list = document.getElementById('journal-list');
     let totalStake = 0, totalProfit = 0, wins = 0;
     const today = new Date().toISOString().slice(0, 10);
-    const todayLosses = bets.slice(0, 2).filter(b => b.date === today && b.outcome === 'LOSS').length;
+    const todayLosses = bets.filter(b => b.date === today && b.outcome === 'LOSS').length;
     document.getElementById('global-tilt-banner').style.display = todayLosses >= 2 ? 'block' : 'none';
-    if (!bets.length) list.innerHTML = 'Aucun ticket enregistré.';
-    else list.innerHTML = bets.map(b => {
-      totalStake += b.stake; totalProfit += b.profit; if (b.outcome === 'WIN') wins++;
-      return `<div class="bet-item"><div><strong>${b.label}</strong><div class="bet-meta">${b.date} • ${b.book} • @${b.odds}</div></div><div class="${b.profit >= 0 ? 'profit-pos' : 'profit-neg'}">${b.profit >= 0 ? '+' : ''}${formatMoney(b.profit)}</div></div>`;
-    }).join('');
+    if (!bets.length) {
+      list.innerHTML = 'Aucun ticket enregistré.';
+    } else {
+      list.innerHTML = bets.map(b => {
+        totalStake += Number(b.stake) || 0;
+        totalProfit += Number(b.profit) || 0;
+        if (b.outcome === 'WIN') wins++;
+        return `<div class="bet-item"><div><strong>${b.label}</strong><div class="bet-meta">${b.date} • ${b.book} • @${b.odds}</div></div><div class="${b.profit >= 0 ? 'profit-pos' : 'profit-neg'}">${b.profit >= 0 ? '+' : ''}${formatMoney(b.profit)}</div></div>`;
+      }).join('');
+    }
     document.getElementById('j-profit').textContent = (totalProfit >= 0 ? '+' : '') + formatMoney(totalProfit);
     document.getElementById('j-winrate').textContent = `${bets.length ? Math.round((wins / bets.length) * 100) : 0}%`;
     document.getElementById('j-roi').textContent = `${totalStake ? ((totalProfit / totalStake) * 100).toFixed(1) : '0'}%`;
   }
 </script>
+
+<!-- BARRE SOCIALE ADSTERRA -->
+<script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
 </body>
 </html>
