@@ -1,32 +1,46 @@
 import json
 import os
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 API_KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
 if not API_KEY:
     raise RuntimeError("La clé secrète API_FOOTBALL_KEY est manquante dans GitHub Secrets.")
 
-today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-url = f"https://v3.football.api-sports.io/fixtures?date={today_utc}&status=NS"
+now_utc = datetime.now(timezone.utc)
+now_ts = now_utc.timestamp()
 
-req = urllib.request.Request(
-    url,
-    headers={
-        "x-apisports-key": API_KEY,
-        "Accept": "application/json",
-    },
-)
+# On récupère aujourd'hui + demain en UTC pour éviter d'être vide le soir
+dates = [
+    now_utc.strftime("%Y-%m-%d"),
+    (now_utc + timedelta(days=1)).strftime("%Y-%m-%d"),
+]
 
-with urllib.request.urlopen(req, timeout=30) as resp:
-    payload = json.loads(resp.read().decode("utf-8"))
+raw_fixtures = []
+for d in dates:
+    url = f"https://v3.football.api-sports.io/fixtures?date={d}&status=NS"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "x-apisports-key": API_KEY,
+            "Accept": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+        raw_fixtures.extend(payload.get("response", []))
 
-raw_fixtures = payload.get("response", [])
-now_ts = datetime.now(timezone.utc).timestamp()
-
+seen_ids = set()
 matches = []
+
 for item in raw_fixtures:
     fixture = item.get("fixture", {})
+    fixture_id = fixture.get("id")
+    if fixture_id is not None:
+        if fixture_id in seen_ids:
+            continue
+        seen_ids.add(fixture_id)
+
     league = item.get("league", {})
     teams = item.get("teams", {})
 
@@ -64,7 +78,7 @@ for item in raw_fixtures:
 matches.sort(key=lambda m: m["kickoff"])
 
 output = {
-    "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "updated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
     "matches": matches[:80],
 }
 
