@@ -29,9 +29,9 @@
   </script>
 
   <!-- ===================================================================== -->
-  <!-- 1. SCRIPT GLOBAL MONETAG / ADSTERRA (Popunder / Social Bar / In-Page) -->
-  <!-- COLLE TON <script>...</script> JUSTE EN DESSOUS                       -->
+  <!-- 1. SCRIPT GLOBAL ADSTERRA (BARRE SOCIALE / SOCIAL BAR)               -->
   <!-- ===================================================================== -->
+  <script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
 
   <style>
     :root {
@@ -159,8 +159,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.65rem;
-      color: #6b7280;
+      overflow: hidden;
     }
 
     main { max-width: 560px; margin: 0 auto; padding: 12px 14px; }
@@ -452,12 +451,6 @@
 <div id="global-tilt-banner">🛑 ALERTE ANTI-TILT : 2 pertes enregistrées aujourd'hui ! Fais une pause jusqu'à demain pour protéger ton capital.</div>
 
 <main>
-  <!-- 2. EMPLACEMENT PUB HAUT (BANNIÈRE 320x50 / 320x100) -->
-  <div class="ad-slot" id="ad-top">
-    <!-- COLLE TON CODE BANNIÈRE HAUT ADSTERRA / MONETAG ICI -->
-    <span>Espace Publicitaire — Bannière Haute</span>
-  </div>
-
   <!-- 1. MATCHS DU JOUR & LIVE -->
   <section id="tab-matches" class="tab-panel active">
     <div class="card">
@@ -478,10 +471,10 @@
       <div id="matches-list"></div>
     </div>
 
-    <!-- 3. EMPLACEMENT PUB NATIVE (ENTRE LES BLOCS) -->
+    <!-- 2. EMPLACEMENT PUB NATIVE (ENTRE LES BLOCS) -->
     <div class="ad-slot" id="ad-native">
-      <!-- COLLE TON CODE NATIVE BANNER ADSTERRA / MONETAG ICI -->
-      <span>Espace Publicitaire — Bannière Native</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b3af32ab987d483544ae36f45ba5cf3c"></script>
+      <div id="container-b3af32ab987d483544ae36f45ba5cf3c"></div>
     </div>
 
     <div class="card">
@@ -618,10 +611,18 @@
   </section>
 </main>
 
-<!-- 4. EMPLACEMENT PUB FIXE BAS (320x50) -->
+<!-- 3. EMPLACEMENT PUB FIXE BAS (BANNIÈRE 320x50 ADSTERRA) -->
 <div class="ad-sticky-bottom" id="ad-bottom">
-  <!-- COLLE TON CODE BANNIÈRE 320x50 ADSTERRA / MONETAG ICI -->
-  <span>Espace Publicitaire — 320×50</span>
+  <script>
+    atOptions = {
+      'key' : 'c9fda958272de0b39e8fd209e5dcd7a3',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://czernik.org/22/c9fda958272de0b39e8fd209e5dcd7a3"></script>
 </div>
 
 <nav class="bottom-nav">
