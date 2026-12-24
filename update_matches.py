@@ -31,6 +31,44 @@ HIGH_SCORING_LEAGUES = ("premier league", "bundesliga", "eredivisie", "champions
 TACTICAL_LEAGUES = ("ligue 1", "serie a", "liga portugal", "super lig")
 
 
+def detect_favorite(odds_list):
+    """Identifie le favori réel via les cotes 1X2 (Fulltime Result)."""
+    home_odd = None
+    away_odd = None
+
+    for o in odds_list or []:
+        try:
+            val = float(o.get("value"))
+        except (TypeError, ValueError):
+            continue
+        if val <= 1.01:
+            continue
+
+        raw_label = str(o.get("label") or "").strip().lower()
+        name = str(o.get("name") or "").strip().lower()
+        market_desc = str(o.get("market_description") or "").strip().lower()
+        combined = f"{market_desc} {name}"
+
+        if any(k in combined for k in ("fulltime", "1x2", "match winner", "result")) or raw_label in ("1", "2", "home", "away"):
+            if raw_label in ("1", "home") and (home_odd is None or val < home_odd):
+                home_odd = val
+            elif raw_label in ("2", "away") and (away_odd is None or val < away_odd):
+                away_odd = val
+
+    if home_odd and away_odd:
+        # Favori net si l'écart de cote est significatif
+        if home_odd + 0.25 < away_odd:
+            return "home", home_odd, away_odd
+        if away_odd + 0.25 < home_odd:
+            return "away", home_odd, away_odd
+    elif home_odd and home_odd <= 1.95:
+        return "home", home_odd, away_odd
+    elif away_odd and away_odd <= 1.95:
+        return "away", home_odd, away_odd
+
+    return "balanced", home_odd, away_odd
+
+
 def format_market_pick(o, home, away):
     """Traduit un marché Sportmonks en vraie proposition de parieur."""
     raw_label = str(o.get("label") or "").strip().lower()
@@ -39,43 +77,49 @@ def format_market_pick(o, home, away):
     market_desc = str(o.get("market_description") or "").strip().lower()
     combined = f"{market_desc} {name}"
 
-    # 1. CORNERS (uniquement lignes réalistes)
+    # 1. CORNERS
     if "corner" in combined and total:
         if "over" in raw_label:
-            return f"+{total} corners", "corners"
+            return f"+{total} corners", "corners", None
         if "under" in raw_label:
-            return f"-{total} corners", "corners"
+            return f"-{total} corners", "corners", None
 
-    # 2. NOMBRE DE BUTS (uniquement avec ligne précise)
+    # 2. NOMBRE DE BUTS
     if any(k in combined for k in ("over/under", "goals", "buts", "total")) and total:
         if raw_label in ("over", "plus"):
-            return f"+{total} buts", "goals"
+            return f"+{total} buts", "goals", None
         if raw_label in ("under", "moins"):
-            return f"-{total} buts", "goals"
+            return f"-{total} buts", "goals", None
 
     # 3. DOUBLE CHANCE
     if "double chance" in combined or raw_label in ("1x", "x2", "12", "home/draw", "draw/away", "home/away"):
         if raw_label in ("1x", "home/draw"):
-            return "Double Chance 1X", "dc"
+            return "Double Chance 1X", "dc", "home"
         if raw_label in ("x2", "draw/away"):
-            return "Double Chance X2", "dc"
+            return "Double Chance X2", "dc", "away"
         if raw_label in ("12", "home/away"):
-            return "Double Chance 12", "dc"
+            return "Double Chance 12", "dc", "both"
 
     # 4. V1 / X / V2 (Fulltime Result / 1X2)
     if any(k in combined for k in ("fulltime", "1x2", "match winner", "result")) or raw_label in ("1", "x", "2", "home", "draw", "away"):
         if raw_label in ("1", "home"):
-            return f"V1 ({home})", "1x2"
+            return f"V1 ({home})", "1x2", "home"
         if raw_label in ("x", "draw"):
-            return "X (Match nul)", "1x2"
+            return "X (Match nul)", "1x2", "draw"
         if raw_label in ("2", "away"):
-            return f"V2 ({away})", "1x2"
+            return f"V2 ({away})", "1x2", "away"
 
-    return None, None
+    return None, None, None
 
 
-def pick_from_odds(odds_list, home, away):
-    """Sélectionne la cote réelle la plus équilibrée et réaliste (1.20 à 2.35)."""
+def pick_from_odds(odds_list, home, away, fixture_id):
+    """Sélectionne un pronostic réaliste aligné avec le favori du match."""
+    fav, _, _ = detect_favorite(odds_list)
+    seed = int(hashlib.md5(f"{fixture_id}-{home}-{away}".encode("utf-8")).hexdigest()[:6], 16)
+
+    # Cible de cote légèrement variée pour éviter de n'avoir que des 1.44
+    target_odd = [1.34, 1.48, 1.62, 1.78, 1.42, 1.55][seed % 6]
+
     candidates = []
     for o in odds_list or []:
         try:
@@ -83,19 +127,32 @@ def pick_from_odds(odds_list, home, away):
         except (TypeError, ValueError):
             continue
 
-        # Zone réaliste de paris sportifs
         if odd_val < 1.20 or odd_val > 2.35:
             continue
 
-        pretty, cat = format_market_pick(o, home, away)
+        pretty, cat, side = format_market_pick(o, home, away)
         if not pretty:
             continue
 
-        # Score de réalisme : on privilégie les cotes autour de 1.35 - 1.65
-        distance_to_sweet_spot = abs(odd_val - 1.45)
-        cat_bonus = {"dc": 0.0, "goals": 0.05, "1x2": 0.12, "corners": 0.18}.get(cat, 0.25)
-        score = distance_to_sweet_spot + cat_bonus
+        # 🔒 RÈGLE ANTI-CONTRE-COURANT : on ne parie jamais contre un favori net
+        if fav == "home" and side == "away":
+            continue
+        if fav == "away" and side == "home":
+            continue
 
+        distance = abs(odd_val - target_odd)
+        # Légère préférence pour les paris qui suivent le favori ou les buts
+        bonus = 0.0
+        if fav in ("home", "away") and side == fav:
+            bonus -= 0.14
+        elif cat == "goals":
+            bonus -= 0.06
+        elif cat == "corners":
+            bonus += 0.08
+        elif side == "draw":
+            bonus += 0.25
+
+        score = distance + bonus
         candidates.append((score, odd_val, pretty))
 
     if not candidates:
@@ -126,7 +183,6 @@ def realistic_fallback_pick(league_name, home, away, fixture_id):
             ("-3.5 buts", 1.28),
             ("Double Chance 1X", 1.32),
             ("Double Chance X2", 1.48),
-            ("X (Match nul)", 3.10),
             ("+7.5 corners", 1.42),
             ("-2.5 buts", 1.75),
         ]
@@ -182,7 +238,7 @@ for item in raw_fixtures:
         continue
 
     league_name = (item.get("league") or {}).get("name") or "Football"
-    safe_pick, safe_odd, implied_prob = pick_from_odds(item.get("odds"), home, away)
+    safe_pick, safe_odd, implied_prob = pick_from_odds(item.get("odds"), home, away, fixture_id or 0)
 
     if safe_pick and safe_odd:
         pick_source = "Sportmonks Odds"
@@ -223,7 +279,7 @@ output = {
     "suggested_coupon": {
         "selections": top_coupon,
         "total_odd": round(total_odd, 2) if top_coupon else None,
-        "note": "Sélection indicative basée sur les probabilités implicites (aucun gain garanti).",
+        "note": "Sélection indicative alignée sur les favoris et probabilités implicites (aucun gain garanti).",
     },
 }
 
