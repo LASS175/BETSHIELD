@@ -1,0 +1,18 @@
+{
+  "name": "BETSHIELD v7.0",
+  "short_name": "BETSHIELD",
+  "description": "Pronostics réalistes, cotes réelles et coupons intelligents.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070d1a",
+  "theme_color": "#070d1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/53/53283.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
