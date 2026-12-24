@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BETSHIELD v7.0 • Pronostics & Coupons</title>
+  <title>BETSHIELD v7.0 • Pronostics Réalistes & Coupons</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #1f2937;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f9fafb;
-      --muted: #9ca3af;
+      --bg: #070d1a;
+      --card: #0f172a;
+      --card-2: #1e293b;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --gold: #f59e0b;
       --green: #10b981;
+      --blue: #38bdf8;
     }
 
     * {
@@ -26,16 +27,16 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 45px;
       min-height: 100vh;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(11, 17, 32, 0.96);
-      backdrop-filter: blur(8px);
+      z-index: 60;
+      background: rgba(7, 13, 26, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       display: flex;
@@ -47,7 +48,7 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -55,11 +56,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
       color: var(--gold);
       font-size: 20px;
       font-weight: 800;
@@ -70,26 +71,27 @@
     .brand {
       font-size: 16px;
       font-weight: 800;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
 
     .badge-ver {
       background: rgba(16, 185, 129, 0.18);
       color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
-      margin-left: 4px;
+      margin-left: 5px;
     }
 
     .currency-pill {
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
     }
@@ -100,17 +102,47 @@
       padding: 14px;
     }
 
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .card h2 {
       font-size: 16px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -138,10 +170,10 @@
 
     .btn-primary {
       width: 100%;
-      background: var(--gold);
-      color: #111827;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #0f172a;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 12px;
       font-size: 14px;
       font-weight: 800;
@@ -173,7 +205,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
@@ -182,13 +214,13 @@
     .filter-btn.active {
       border-color: var(--gold);
       color: var(--gold);
-      background: rgba(245, 158, 11, 0.12);
+      background: rgba(245, 158, 11, 0.14);
     }
 
     .match-card {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 12px;
       margin-bottom: 10px;
       display: flex;
@@ -205,11 +237,26 @@
     .match-meta {
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .src-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .src-badge.real {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .match-teams {
@@ -217,22 +264,45 @@
       font-weight: 700;
       line-height: 1.3;
       color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .conf-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .conf-bar {
+      flex: 1;
+      max-width: 90px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .conf-fill {
+      height: 100%;
+      border-radius: 999px;
     }
 
     .match-pick-box {
       flex-shrink: 0;
       text-align: right;
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 10px;
-      padding: 7px 10px;
-      min-width: 115px;
-      max-width: 150px;
+      border-radius: 11px;
+      padding: 8px 10px;
+      min-width: 118px;
+      max-width: 155px;
     }
 
     .match-pick-label {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: #34d399;
       line-height: 1.25;
     }
@@ -241,7 +311,7 @@
       font-size: 12px;
       font-weight: 800;
       color: #fbbf24;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .coupon-summary {
@@ -251,7 +321,7 @@
       padding: 12px;
       margin-top: 12px;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     label {
@@ -263,7 +333,7 @@
 
     input {
       width: 100%;
-      background: #0f172a;
+      background: #070d1a;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
@@ -303,11 +373,27 @@
   </header>
 
   <main>
+    <!-- INDICATEURS DE FIABILITÉ -->
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpi-total">--</div>
+        <div class="kpi-label">Matchs vérifiés</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpi-real">--</div>
+        <div class="kpi-label">Cotes réelles</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val" id="kpi-conf">--%</div>
+        <div class="kpi-label">Confiance moy.</div>
+      </div>
+    </div>
+
     <!-- 1. COUPON PROPOSÉ (JUSQU'À 3 ÉQUIPES) -->
     <section id="section-coupon" class="card">
       <h2>🎟️ Coupon proposé (max. 3 équipes)</h2>
       <p class="sub">
-        Sélection automatique prudente basée sur les matchs vérifiés. Aucun gain n'est garanti.
+        Sélection prudente classée par indice de confiance et cotes réalistes. Aucun gain n'est garanti.
       </p>
 
       <div id="coupon-selections"></div>
@@ -340,7 +426,7 @@
     <section id="section-matches" class="card">
       <h2>⚽ Pronostics par matchs</h2>
       <p class="sub">
-        Chaque ligne affiche les équipes à gauche et le pronostic directement à droite.
+        Équipes et indice de confiance à gauche • Pronostic et cote réaliste à droite.
       </p>
 
       <div class="filters" id="league-filters">
@@ -388,6 +474,20 @@
       }
     }
 
+    function getConfidence(m) {
+      if (m.impliedProb && !isNaN(m.impliedProb)) {
+        return Math.min(92, Math.max(30, Math.round(Number(m.impliedProb))));
+      }
+      const odd = Number(m.safeOdd || 1.45);
+      return Math.min(90, Math.max(30, Math.round((1 / odd) * 100)));
+    }
+
+    function confColor(val) {
+      if (val >= 70) return "#10b981";
+      if (val >= 55) return "#f59e0b";
+      return "#38bdf8";
+    }
+
     async function loadMatches() {
       const listEl = document.getElementById("matches-list");
       const countEl = document.getElementById("matches-count");
@@ -398,6 +498,7 @@
         if (!res.ok) throw new Error("matches.json introuvable");
         const data = await res.json();
         allMatches = Array.isArray(data.matches) ? data.matches : [];
+        updateKpis();
         renderCoupon();
         renderMatches();
       } catch (err) {
@@ -414,6 +515,52 @@
       });
     }
 
+    function updateKpis() {
+      const future = getFutureMatches();
+      const realCount = future.filter(m => m.pickSource === "Sportmonks Odds").length;
+      const avgConf = future.length
+        ? Math.round(future.reduce((acc, m) => acc + getConfidence(m), 0) / future.length)
+        : 0;
+
+      document.getElementById("kpi-total").textContent = future.length;
+      document.getElementById("kpi-real").textContent = realCount;
+      document.getElementById("kpi-conf").textContent = `${avgConf}%`;
+    }
+
+    function matchCardHtml(m, prefixLabel) {
+      const pick = m.safePick || "Double Chance 1X";
+      const oddTxt = m.safeOdd ? `Cote ${Number(m.safeOdd).toFixed(2)}` : "Cote —";
+      const conf = getConfidence(m);
+      const col = confColor(conf);
+      const isReal = m.pickSource === "Sportmonks Odds";
+      const srcHtml = isReal
+        ? `<span class="src-badge real">✓ Cote réelle</span>`
+        : `<span class="src-badge">📊 Estimation</span>`;
+
+      return `
+        <div class="match-card">
+          <div class="match-info">
+            <div class="match-meta">
+              <span>${prefixLabel ? prefixLabel + " • " : ""}${m.league || "Football"}</span>
+              <span>${formatKickoff(m.kickoff)}</span>
+              ${srcHtml}
+            </div>
+            <div class="match-teams">${m.home} – ${m.away}</div>
+            <div class="conf-row">
+              <span>Fiabilité ${conf}%</span>
+              <div class="conf-bar">
+                <div class="conf-fill" style="width:${conf}%; background:${col};"></div>
+              </div>
+            </div>
+          </div>
+          <div class="match-pick-box">
+            <div class="match-pick-label">${pick}</div>
+            <div class="match-pick-odd">${oddTxt}</div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderMatches() {
       const listEl = document.getElementById("matches-list");
       const countEl = document.getElementById("matches-count");
@@ -423,32 +570,14 @@
         return (m.league || "").toLowerCase().includes(currentFilter.toLowerCase());
       });
 
-      countEl.textContent = `${filtered.length} match(s) futur(s) avec pronostic`;
+      countEl.textContent = `${filtered.length} match(s) futur(s) vérifié(s)`;
 
       if (!filtered.length) {
         listEl.innerHTML = `<p style="font-size:13px; color:var(--muted); padding:10px 0;">Aucun match futur vérifiable pour ce filtre.</p>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(m => {
-        const pick = m.safePick || "Double chance 1X";
-        const oddTxt = m.safeOdd ? `Cote ${Number(m.safeOdd).toFixed(2)}` : "Cote —";
-        return `
-          <div class="match-card">
-            <div class="match-info">
-              <div class="match-meta">
-                <span>${m.league || "Football"}</span>
-                <span>${formatKickoff(m.kickoff)}</span>
-              </div>
-              <div class="match-teams">${m.home} – ${m.away}</div>
-            </div>
-            <div class="match-pick-box">
-              <div class="match-pick-label">${pick}</div>
-              <div class="match-pick-odd">${oddTxt}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      listEl.innerHTML = filtered.map(m => matchCardHtml(m, "")).join("");
     }
 
     function shuffleCoupon() {
@@ -464,7 +593,7 @@
 
       const eligible = getFutureMatches()
         .slice()
-        .sort((a, b) => (Number(a.safeOdd || 9) - Number(b.safeOdd || 9)));
+        .sort((a, b) => getConfidence(b) - getConfidence(a));
 
       if (!eligible.length) {
         currentCouponPicks = [];
@@ -480,22 +609,7 @@
       }
       currentCouponPicks = picks;
 
-      container.innerHTML = picks.map((m, i) => `
-        <div class="match-card">
-          <div class="match-info">
-            <div class="match-meta">
-              <span>Sélection ${i + 1} • ${m.league || "Football"}</span>
-              <span>${formatKickoff(m.kickoff)}</span>
-            </div>
-            <div class="match-teams">${m.home} – ${m.away}</div>
-          </div>
-          <div class="match-pick-box">
-            <div class="match-pick-label">${m.safePick || "Double chance 1X"}</div>
-            <div class="match-pick-odd">Cote ${Number(m.safeOdd || 1.35).toFixed(2)}</div>
-          </div>
-        </div>
-      `).join("");
-
+      container.innerHTML = picks.map((m, i) => matchCardHtml(m, `Sélection ${i + 1}`)).join("");
       renderCouponSummary();
     }
 
