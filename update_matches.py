@@ -3,59 +3,48 @@ import os
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-API_KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
-if not API_KEY:
-    raise RuntimeError("La clé secrète API_FOOTBALL_KEY est manquante dans GitHub Secrets.")
+API_TOKEN = os.environ.get("API_FOOTBALL_KEY", "").strip()
+if not API_TOKEN:
+    raise RuntimeError("Le jeton API Sportmonks est manquant dans GitHub Secrets (API_FOOTBALL_KEY).")
 
 now_utc = datetime.now(timezone.utc)
 now_ts = now_utc.timestamp()
 
-# On récupère aujourd'hui + demain en UTC pour éviter d'être vide le soir
-dates = [
-    now_utc.strftime("%Y-%m-%d"),
-    (now_utc + timedelta(days=1)).strftime("%Y-%m-%d"),
-]
+start_date = now_utc.strftime("%Y-%m-%d")
+end_date = (now_utc + timedelta(days=1)).strftime("%Y-%m-%d")
 
-raw_fixtures = []
-for d in dates:
-    url = f"https://v3.football.api-sports.io/fixtures?date={d}&status=NS"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "x-apisports-key": API_KEY,
-            "Accept": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-        errors = payload.get("errors")
-        if errors:
-            print(f"ERREUR API ({d}) : {errors}")
-        items = payload.get("response", [])
-        print(f"Date {d} : {len(items)} match(s) brut(s) reçu(s)")
-        raw_fixtures.extend(items)
+url = (
+    f"https://api.sportmonks.com/v3/football/fixtures/between/"
+    f"{start_date}/{end_date}?api_token={API_TOKEN}&include=participants;league"
+)
+
+req = urllib.request.Request(url, headers={"Accept": "application/json"})
+
+with urllib.request.urlopen(req, timeout=30) as resp:
+    payload = json.loads(resp.read().decode("utf-8"))
+
+if payload.get("message") and "data" not in payload:
+    print(f"ERREUR API SPORTMONKS : {payload['message']}")
+
+raw_fixtures = payload.get("data", [])
+print(f"Période {start_date} -> {end_date} : {len(raw_fixtures)} match(s) brut(s) reçu(s)")
 
 seen_ids = set()
 matches = []
 
 for item in raw_fixtures:
-    fixture = item.get("fixture", {})
-    fixture_id = fixture.get("id")
+    fixture_id = item.get("id")
     if fixture_id is not None:
         if fixture_id in seen_ids:
             continue
         seen_ids.add(fixture_id)
 
-    league = item.get("league", {})
-    teams = item.get("teams", {})
-
-    kickoff = fixture.get("date")
-    status_short = (fixture.get("status") or {}).get("short", "")
-    if not kickoff or status_short != "NS":
+    starting_at = item.get("starting_at")  # Format: "YYYY-MM-DD HH:MM:SS" (UTC)
+    if not starting_at:
         continue
 
     try:
-        dt = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+        dt = datetime.strptime(starting_at, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
     except ValueError:
         continue
 
@@ -63,21 +52,31 @@ for item in raw_fixtures:
     if dt.timestamp() <= now_ts:
         continue
 
-    home = (teams.get("home") or {}).get("name")
-    away = (teams.get("away") or {}).get("name")
+    participants = item.get("participants") or []
+    home = None
+    away = None
+    for p in participants:
+        loc = (p.get("meta") or {}).get("location")
+        if loc == "home":
+            home = p.get("name")
+        elif loc == "away":
+            away = p.get("name")
+
     if not home or not away:
         continue
 
+    league_obj = item.get("league") or {}
+
     matches.append({
-        "league": league.get("name") or "Football",
+        "league": league_obj.get("name") or "Football",
         "home": home,
         "away": away,
-        "kickoff": dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "kickoff": dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "status": "NS",
         "live": False,
         "safePick": None,
         "safeOdd": None,
-        "source": "API-Football",
+        "source": "Sportmonks",
     })
 
 matches.sort(key=lambda m: m["kickoff"])
