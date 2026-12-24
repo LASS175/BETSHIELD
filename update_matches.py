@@ -11,7 +11,7 @@ now_utc = datetime.now(timezone.utc)
 now_ts = now_utc.timestamp()
 
 start_date = now_utc.strftime("%Y-%m-%d")
-end_date = (now_utc + timedelta(days=1)).strftime("%Y-%m-%d")
+end_date = (now_utc + timedelta(days=7)).strftime("%Y-%m-%d")
 
 url = (
     f"https://api.sportmonks.com/v3/football/fixtures/between/"
@@ -23,11 +23,11 @@ req = urllib.request.Request(url, headers={"Accept": "application/json"})
 with urllib.request.urlopen(req, timeout=30) as resp:
     payload = json.loads(resp.read().decode("utf-8"))
 
-if payload.get("message") and "data" not in payload:
-    print(f"ERREUR API SPORTMONKS : {payload['message']}")
-
 raw_fixtures = payload.get("data", [])
 print(f"Période {start_date} -> {end_date} : {len(raw_fixtures)} match(s) brut(s) reçu(s)")
+
+if not raw_fixtures:
+    print("INFO API :", payload.get("message", "Aucune donnée retournée pour cette période."))
 
 seen_ids = set()
 matches = []
@@ -39,7 +39,7 @@ for item in raw_fixtures:
             continue
         seen_ids.add(fixture_id)
 
-    starting_at = item.get("starting_at")  # Format: "YYYY-MM-DD HH:MM:SS" (UTC)
+    starting_at = item.get("starting_at")
     if not starting_at:
         continue
 
@@ -48,7 +48,6 @@ for item in raw_fixtures:
     except ValueError:
         continue
 
-    # On garde strictement les matchs dont le coup d'envoi est dans le futur
     if dt.timestamp() <= now_ts:
         continue
 
