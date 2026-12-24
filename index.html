@@ -180,6 +180,24 @@
       cursor: pointer;
     }
 
+    .btn-whatsapp {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+    }
+
     .btn-secondary {
       background: var(--card-2);
       color: var(--text);
@@ -360,6 +378,16 @@
       color: var(--muted);
       margin-top: 8px;
     }
+
+    footer {
+      text-align: center;
+      padding: 20px 12px 24px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
   </style>
 </head>
 <body>
@@ -414,6 +442,10 @@
       <button class="btn-primary" style="margin-top:12px;" onclick="shuffleCoupon()">
         🔄 Proposer un autre coupon
       </button>
+
+      <button class="btn-whatsapp" type="button" onclick="shareCouponWhatsApp()">
+        📲 Partager le coupon sur WhatsApp
+      </button>
     </section>
 
     <!-- 1ER CODE ADSTERRA (Native Banner) -->
@@ -445,6 +477,10 @@
       </div>
     </section>
   </main>
+
+  <footer>
+    🛡️ BETSHIELD v7.0 — <strong style="color: #22c55e;">Créé par DOUMBIA LANCINE</strong>
+  </footer>
 
   <script>
     let allMatches = [];
@@ -632,6 +668,26 @@
         <strong>Probabilité implicite :</strong> ${impliedProb.toFixed(1)}%<br/>
         <strong>Gain potentiel :</strong> ${Math.round(gain).toLocaleString("fr-FR")} FCFA
       `;
+    }
+
+    function shareCouponWhatsApp() {
+      if (!currentCouponPicks.length) {
+        alert("Aucun coupon disponible pour le moment.");
+        return;
+      }
+
+      const totalOdd = currentCouponPicks.reduce((acc, m) => acc * Number(m.safeOdd || 1.35), 1);
+      let message = "🛡️ *BETSHIELD v7.0 — Coupon du jour*\n\n";
+
+      currentCouponPicks.forEach((m, i) => {
+        message += `${i + 1}. *${m.home} – ${m.away}*\n`;
+        message += `   ✅ ${m.safePick || "Double Chance 1X"} @ *${Number(m.safeOdd || 1.35).toFixed(2)}*\n`;
+      });
+
+      message += `\n🔥 *Cote totale estimée : ${totalOdd.toFixed(2)}*\n`;
+      message += "\n👉 Voir tous les matchs & cotes réelles :\nhttps://lass175.github.io/BETSHIELD/";
+
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
     }
 
     loadMatches();
