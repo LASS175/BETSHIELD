@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:51:46Z",
+  "updated_at": "2026-12-24T22:16:44Z",
   "matches": [
     {
       "league": "Premier League",
@@ -151,7 +151,7 @@
       "kickoff": "2026-12-26T20:00:00Z",
       "status": "NS",
       "live": false,
-      "safePick": "+2.5 buts",
+      "safePick": "-1.5 buts",
       "safeOdd": 1.53,
       "impliedProb": 65.4,
       "pickSource": "Sportmonks Odds",
