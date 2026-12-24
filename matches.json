@@ -1,4 +1,280 @@
 {
-  "updated_at": "2026-12-24T12:30:29Z",
-  "matches": []
+  "updated_at": "2026-12-24T12:42:05Z",
+  "matches": [
+    {
+      "league": "Premier League",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "kickoff": "2026-12-26T12:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Everton",
+      "away": "Sunderland",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "St. Johnstone",
+      "away": "Aberdeen",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "Falkirk",
+      "away": "Dundee United",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "Dundee",
+      "away": "St. Mirren",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "Celtic",
+      "away": "Motherwell",
+      "kickoff": "2026-12-26T15:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Hull City",
+      "away": "Liverpool",
+      "kickoff": "2026-12-26T17:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "kickoff": "2026-12-26T17:45:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "kickoff": "2026-12-26T20:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "Hearts",
+      "away": "Hibernian",
+      "kickoff": "2026-12-27T12:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "kickoff": "2026-12-27T14:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "kickoff": "2026-12-27T16:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "kickoff": "2026-12-27T19:00:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Tottenham Hotspur",
+      "away": "Brighton & Hove Albion",
+      "kickoff": "2026-12-29T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "kickoff": "2026-12-29T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Everton",
+      "away": "Manchester City",
+      "kickoff": "2026-12-29T20:15:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Newcastle United",
+      "away": "Nottingham Forest",
+      "kickoff": "2026-12-30T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "kickoff": "2026-12-30T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "kickoff": "2026-12-30T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Crystal Palace",
+      "away": "AFC Bournemouth",
+      "kickoff": "2026-12-30T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premier League",
+      "home": "Coventry City",
+      "away": "Brentford",
+      "kickoff": "2026-12-30T19:30:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    },
+    {
+      "league": "Premiership",
+      "home": "St. Johnstone",
+      "away": "Hearts",
+      "kickoff": "2026-12-30T19:45:00Z",
+      "status": "NS",
+      "live": false,
+      "safePick": null,
+      "safeOdd": null,
+      "source": "Sportmonks"
+    }
+  ]
 }
