@@ -708,5 +708,68 @@
       });
     }
   </script>
+
+  <!-- Bouton d'installation PWA (BETSHIELD v7.0) -->
+  <button
+    id="pwa-install-btn"
+    type="button"
+    style="
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+      cursor: pointer;
+      white-space: nowrap;
+    "
+  >
+    📲 Installer BETSHIELD
+  </button>
+
+  <script>
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("pwa-install-btn");
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isStandalone) {
+        installBtn.style.display = "inline-flex";
+      }
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") {
+          installBtn.style.display = "none";
+        }
+        deferredPrompt = null;
+      } else {
+        alert(
+          "Pour installer BETSHIELD :\n\n• Sur Android (Chrome) : menu ⋮ → Installer l'application.\n• Sur iPhone (Safari) : bouton Partager → Sur l'écran d'accueil."
+        );
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBtn.style.display = "none";
+      deferredPrompt = null;
+    });
+  </script>
 </body>
 </html>
