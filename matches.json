@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T15:19:12Z",
+  "updated_at": "2026-12-24T17:51:46Z",
   "matches": [
     {
       "league": "Premier League",
@@ -48,8 +48,8 @@
       "status": "NS",
       "live": false,
       "safePick": "V2 (Brighton & Hove Albion)",
-      "safeOdd": 1.85,
-      "impliedProb": 54.1,
+      "safeOdd": 1.83,
+      "impliedProb": 54.6,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -204,8 +204,8 @@
       "status": "NS",
       "live": false,
       "safePick": "V2 (Arsenal)",
-      "safeOdd": 1.35,
-      "impliedProb": 74.1,
+      "safeOdd": 1.33,
+      "impliedProb": 75.2,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -363,13 +363,13 @@
         "status": "NS",
         "live": false,
         "safePick": "V2 (Brighton & Hove Albion)",
-        "safeOdd": 1.85,
-        "impliedProb": 54.1,
+        "safeOdd": 1.83,
+        "impliedProb": 54.6,
         "pickSource": "Sportmonks Odds",
         "source": "Sportmonks"
       }
     ],
-    "total_odd": 3.97,
+    "total_odd": 3.93,
     "note": "Sélection indicative sur marchés classiques alignée sur les favoris (aucun gain garanti)."
   }
 }
