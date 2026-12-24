@@ -32,41 +32,82 @@ HIGH_SCORING_LEAGUES = ("premier league", "bundesliga", "eredivisie", "champions
 TACTICAL_LEAGUES = ("ligue 1", "serie a", "liga portugal", "super lig")
 
 
-def detect_favorite(odds_list):
-    """Identifie le favori réel via les cotes 1X2 (Fulltime Result)."""
-    home_odd = None
-    away_odd = None
+def parse_1x2_side(o, home, away):
+    """Détermine proprement si une cote 1X2 correspond à 1 (home), X (draw) ou 2 (away)."""
+    raw_label = str(o.get("label") or "").strip().lower()
+    name = str(o.get("name") or "").strip().lower()
+    home_l = (home or "").strip().lower()
+    away_l = (away or "").strip().lower()
+
+    if raw_label in ("1", "home") or name in ("1", "home"):
+        return "home"
+    if raw_label in ("2", "away") or name in ("2", "away"):
+        return "away"
+    if raw_label in ("x", "draw") or name in ("x", "draw"):
+        return "draw"
+
+    # Parfois Sportmonks met directement le nom de l'équipe dans label/name
+    if home_l and (raw_label == home_l or name == home_l or home_l in raw_label):
+        return "home"
+    if away_l and (raw_label == away_l or name == away_l or away_l in raw_label):
+        return "away"
+
+    return None
+
+
+def is_fulltime_1x2(o):
+    """Vérifie avec certitude qu'il s'agit du marché 1X2 temps réglementaire (Sportmonks market_id = 1)."""
+    market_id = o.get("market_id")
+    if market_id is not None:
+        try:
+            if int(market_id) == 1:
+                return True
+        except (TypeError, ValueError):
+            pass
+
+    market_desc = str(o.get("market_description") or "").strip().lower()
+    if any(k in market_desc for k in ("fulltime result", "full time result", "match winner", "1x2")):
+        # Exclure les mi-temps / handicaps / corners
+        if not any(bad in market_desc for bad in ("half", "1st", "2nd", "handicap", "corner", "asian", "card")):
+            return True
+    return False
+
+
+def detect_favorite(odds_list, home, away):
+    """Identifie le vrai favori du match via le marché officiel 1X2 (market_id = 1)."""
+    home_odds = []
+    away_odds = []
 
     for o in odds_list or []:
+        if not is_fulltime_1x2(o):
+            continue
         try:
             val = float(o.get("value"))
         except (TypeError, ValueError):
             continue
-        if val <= 1.01:
+        if val <= 1.01 or val > 25.0:
             continue
 
-        raw_label = str(o.get("label") or "").strip().lower()
-        name = str(o.get("name") or "").strip().lower()
-        market_desc = str(o.get("market_description") or "").strip().lower()
-        combined = f"{market_desc} {name}"
+        side = parse_1x2_side(o, home, away)
+        if side == "home":
+            home_odds.append(val)
+        elif side == "away":
+            away_odds.append(val)
 
-        if any(k in combined for k in ("fulltime", "1x2", "match winner", "result")) or raw_label in ("1", "2", "home", "away"):
-            if raw_label in ("1", "home") and (home_odd is None or val < home_odd):
-                home_odd = val
-            elif raw_label in ("2", "away") and (away_odd is None or val < away_odd):
-                away_odd = val
+    home_avg = (sum(home_odds) / len(home_odds)) if home_odds else None
+    away_avg = (sum(away_odds) / len(away_odds)) if away_odds else None
 
-    if home_odd and away_odd:
-        if home_odd + 0.25 < away_odd:
-            return "home", home_odd, away_odd
-        if away_odd + 0.25 < home_odd:
-            return "away", home_odd, away_odd
-    elif home_odd and home_odd <= 1.95:
-        return "home", home_odd, away_odd
-    elif away_odd and away_odd <= 1.95:
-        return "away", home_odd, away_odd
+    if home_avg and away_avg:
+        if home_avg + 0.20 < away_avg:
+            return "home", home_avg, away_avg
+        if away_avg + 0.20 < home_avg:
+            return "away", home_avg, away_avg
+    elif home_avg and home_avg <= 1.90:
+        return "home", home_avg, away_avg
+    elif away_avg and away_avg <= 1.90:
+        return "away", home_avg, away_avg
 
-    return "balanced", home_odd, away_odd
+    return "balanced", home_avg, away_avg
 
 
 def normalize_goal_line(total_str):
@@ -76,25 +117,23 @@ def normalize_goal_line(total_str):
     except (TypeError, ValueError):
         return None
     formatted = f"{val:.1f}"
-    # Rejette tout ce qui n'est pas exactement 1.5, 2.5, 3.5 ou 4.5
     if formatted in ALLOWED_GOAL_LINES and abs(val - float(formatted)) < 0.001:
         return formatted
     return None
 
 
 def format_classic_market(o, home, away):
-    """Garde UNIQUEMENT les marchés classiques Betclic : 1X2, Double Chance et Buts simples."""
+    """Garde UNIQUEMENT les 3 marchés classiques Betclic : 1X2, Double Chance et Buts simples."""
     raw_label = str(o.get("label") or "").strip().lower()
     total = str(o.get("total") or "").strip()
     name = str(o.get("name") or "").strip().lower()
     market_desc = str(o.get("market_description") or "").strip().lower()
     combined = f"{market_desc} {name}"
 
-    # On exclut explicitement les marchés asiatiques / handicaps / corners
-    if any(k in combined for k in ("asian", "handicap", "corner", "quarter", "card")):
+    if any(k in combined for k in ("asian", "handicap", "corner", "quarter", "card", "half", "1st", "2nd")):
         return None, None, None
 
-    # 1. PLUS / MOINS DE BUTS SIMPLES (1.5 / 2.5 / 3.5 / 4.5 uniquement)
+    # 1. PLUS / MOINS DE BUTS SIMPLES (1.5 / 2.5 / 3.5 / 4.5)
     if any(k in combined for k in ("over/under", "goals", "buts", "total")) and total:
         clean_line = normalize_goal_line(total)
         if clean_line:
@@ -104,29 +143,32 @@ def format_classic_market(o, home, away):
                 return f"-{clean_line} buts", "goals", None
 
     # 2. DOUBLE CHANCE (1X / X2 / 12)
-    if "double chance" in combined or raw_label in ("1x", "x2", "12", "home/draw", "draw/away", "home/away"):
-        if raw_label in ("1x", "home/draw"):
+    market_id = o.get("market_id")
+    is_dc = (str(market_id) == "2") or ("double chance" in combined) or raw_label in ("1x", "x2", "12", "home/draw", "draw/away", "home/away")
+    if is_dc:
+        if raw_label in ("1x", "home/draw") or "home or draw" in name:
             return "Double Chance 1X", "dc", "home"
-        if raw_label in ("x2", "draw/away"):
+        if raw_label in ("x2", "draw/away") or "draw or away" in name:
             return "Double Chance X2", "dc", "away"
-        if raw_label in ("12", "home/away"):
+        if raw_label in ("12", "home/away") or "home or away" in name:
             return "Double Chance 12", "dc", "both"
 
     # 3. 1X2 (V1 / X / V2)
-    if any(k in combined for k in ("fulltime", "1x2", "match winner", "result")) or raw_label in ("1", "x", "2", "home", "draw", "away"):
-        if raw_label in ("1", "home"):
+    if is_fulltime_1x2(o):
+        side = parse_1x2_side(o, home, away)
+        if side == "home":
             return f"V1 ({home})", "1x2", "home"
-        if raw_label in ("x", "draw"):
+        if side == "draw":
             return "X (Match nul)", "1x2", "draw"
-        if raw_label in ("2", "away"):
+        if side == "away":
             return f"V2 ({away})", "1x2", "away"
 
     return None, None, None
 
 
 def pick_from_odds(odds_list, home, away, fixture_id):
-    """Sélectionne un pronostic classique réel aligné avec le favori."""
-    fav, _, _ = detect_favorite(odds_list)
+    """Sélectionne un pronostic classique réel, strictement aligné sur le favori."""
+    fav, _, _ = detect_favorite(odds_list, home, away)
     seed = int(hashlib.md5(f"{fixture_id}-{home}-{away}".encode("utf-8")).hexdigest()[:6], 16)
 
     candidates = []
@@ -143,23 +185,21 @@ def pick_from_odds(odds_list, home, away, fixture_id):
         if not pretty:
             continue
 
-        # 🔒 Anti-contre-courant : jamais contre un favori net
+        # 🔒 RÈGLE ANTI-CONTRE-COURANT STRICTE
         if fav == "home" and side == "away":
             continue
         if fav == "away" and side == "home":
             continue
 
-        # Légère variation naturelle selon le match pour éviter d'avoir toujours la même cote
         preferred_cat = ["dc", "1x2", "goals"][seed % 3]
         score = 0.0
         if cat == preferred_cat:
             score -= 0.20
         if fav in ("home", "away") and side == fav:
-            score -= 0.18
+            score -= 0.25
         if side == "draw":
-            score += 0.35
-        # Évite de coller systématiquement à 1.42
-        score += abs(odd_val - [1.30, 1.55, 1.75, 1.92][seed % 4]) * 0.25
+            score += 0.40
+        score += abs(odd_val - [1.32, 1.54, 1.72, 1.88][seed % 4]) * 0.22
 
         candidates.append((score, odd_val, pretty))
 
