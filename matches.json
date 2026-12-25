@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T22:16:44Z",
+  "updated_at": "2026-12-25T02:41:03Z",
   "matches": [
     {
       "league": "Premier League",
@@ -256,8 +256,8 @@
       "status": "NS",
       "live": false,
       "safePick": "V1 (Newcastle United)",
-      "safeOdd": 2.02,
-      "impliedProb": 49.5,
+      "safeOdd": 2.05,
+      "impliedProb": 48.8,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
