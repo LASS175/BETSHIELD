@@ -281,6 +281,22 @@
       border-color: rgba(16, 185, 129, 0.35);
     }
 
+    /* Pastille Value Bet / EV */
+    .ev-badge {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .ev-badge.positive {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
     .match-teams {
       font-size: 14px;
       font-weight: 700;
@@ -421,11 +437,11 @@
       </div>
     </div>
 
-    <!-- 1. COUPON PROPOSÉ (JUSQU'À 3 ÉQUIPES) -->
+    <!-- 1. COUPON PROPOSÉ (JUSQU'À 5 ÉQUIPES) -->
     <section id="section-coupon" class="card">
-      <h2>🎟️ Coupon proposé (max. 3 équipes)</h2>
+      <h2>🎟️ Coupon proposé (max. 5 matchs)</h2>
       <p class="sub">
-        Sélection prudente classée par indice de confiance et cotes réalistes. Aucun gain n'est garanti.
+        Sélection classée par probabilité réelle (marge bookmaker retirée) et valeur espérée (EV). Aucun gain n'est garanti.
       </p>
 
       <div id="coupon-selections"></div>
@@ -436,8 +452,8 @@
           <input id="coupon-stake" type="number" value="1000" oninput="renderCouponSummary()" />
         </div>
         <div>
-          <label for="coupon-size">Nombre d'équipes (1 à 3)</label>
-          <input id="coupon-size" type="number" min="1" max="3" value="3" onchange="renderCoupon()" />
+          <label for="coupon-size">Nombre de matchs (1 à 5)</label>
+          <input id="coupon-size" type="number" min="1" max="5" value="5" onchange="renderCoupon()" />
         </div>
       </div>
 
@@ -462,7 +478,7 @@
     <section id="section-matches" class="card">
       <h2>⚽ Pronostics par matchs</h2>
       <p class="sub">
-        Équipes et indice de confiance à gauche • Pronostic et cote réaliste à droite.
+        Équipes, fiabilité réelle et Value (EV) à gauche • Pronostic et cote à droite.
       </p>
 
       <div class="filters" id="league-filters">
@@ -522,6 +538,16 @@
       return Math.min(90, Math.max(30, Math.round((1 / odd) * 100)));
     }
 
+    function getEvBadgeHtml(m) {
+      if (typeof m.evPct === "number" && !isNaN(m.evPct)) {
+        const sign = m.evPct > 0 ? "+" : "";
+        const isPos = m.evPct > 0;
+        const label = isPos ? `Value ${sign}${m.evPct.toFixed(1)}%` : `EV ${m.evPct.toFixed(1)}%`;
+        return `<span class="ev-badge ${isPos ? "positive" : ""}">${label}</span>`;
+      }
+      return "";
+    }
+
     function confColor(val) {
       if (val >= 70) return "#10b981";
       if (val >= 55) return "#f59e0b";
@@ -576,6 +602,7 @@
       const srcHtml = isReal
         ? `<span class="src-badge real">✓ Cote réelle</span>`
         : `<span class="src-badge">📊 Estimation</span>`;
+      const evHtml = getEvBadgeHtml(m);
 
       return `
         <div class="match-card">
@@ -584,6 +611,7 @@
               <span>${prefixLabel ? prefixLabel + " • " : ""}${m.league || "Football"}</span>
               <span>${formatKickoff(m.kickoff)}</span>
               ${srcHtml}
+              ${evHtml}
             </div>
             <div class="match-teams">${m.home} – ${m.away}</div>
             <div class="conf-row">
@@ -628,7 +656,7 @@
     function renderCoupon() {
       const container = document.getElementById("coupon-selections");
       const sizeInput = document.getElementById("coupon-size");
-      const size = Math.min(3, Math.max(1, parseInt(sizeInput.value, 10) || 3));
+      const size = Math.min(5, Math.max(1, parseInt(sizeInput.value, 10) || 5));
       sizeInput.value = size;
 
       const eligible = getFutureMatches()
@@ -663,13 +691,13 @@
       }
 
       const totalOdd = currentCouponPicks.reduce((acc, m) => acc * Number(m.safeOdd || 1.35), 1);
-      const impliedProb = (1 / totalOdd) * 100;
+      const realCombinedProb = currentCouponPicks.reduce((acc, m) => acc * (getConfidence(m) / 100), 1) * 100;
       const gain = stake * totalOdd;
 
       summary.innerHTML = `
-        <strong>Équipes sélectionnées :</strong> ${currentCouponPicks.length} / 3<br/>
+        <strong>Matchs sélectionnés :</strong> ${currentCouponPicks.length} / 5<br/>
         <strong>Cote totale estimée :</strong> ${totalOdd.toFixed(2)}<br/>
-        <strong>Probabilité implicite :</strong> ${impliedProb.toFixed(1)}%<br/>
+        <strong>Probabilité réelle combinée :</strong> ${realCombinedProb.toFixed(1)}%<br/>
         <strong>Gain potentiel :</strong> ${Math.round(gain).toLocaleString("fr-FR")} FCFA
       `;
     }
@@ -681,15 +709,16 @@
       }
 
       const totalOdd = currentCouponPicks.reduce((acc, m) => acc * Number(m.safeOdd || 1.35), 1);
-      let message = "🛡️ *PRO-BET-PRONO v7.0 — Coupon du jour*\n\n";
+      let message = "🛡️ *PRO-BET-PRONO v7.0 — Coupon du jour (5 matchs)*\n\n";
 
       currentCouponPicks.forEach((m, i) => {
+        const evTxt = typeof m.evPct === "number" && m.evPct > 0 ? ` [Value +${m.evPct.toFixed(1)}%]` : "";
         message += `${i + 1}. *${m.home} – ${m.away}*\n`;
-        message += `   ✅ ${m.safePick || "Double Chance 1X"} @ *${Number(m.safeOdd || 1.35).toFixed(2)}*\n`;
+        message += `   ✅ ${m.safePick || "Double Chance 1X"} @ *${Number(m.safeOdd || 1.35).toFixed(2)}*${evTxt}\n`;
       });
 
       message += `\n🔥 *Cote totale estimée : ${totalOdd.toFixed(2)}*\n`;
-      message += "\n👉 Voir tous les matchs & cotes réelles :\nhttps://lass175.github.io/BETSHIELD/";
+      message += "\n👉 Voir tous les matchs & cotes réelles :\nhttps://lass175.github.io/PRO-BET-PRONO/";
 
       window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
     }
