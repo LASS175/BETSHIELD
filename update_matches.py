@@ -96,7 +96,6 @@ def compute_true_1x2_probs(odds_list, home, away):
         for k, v in buckets.items()
     }
 
-    # Si on a les 3 issues, on retire la marge exactement (Overround normalization)
     if avg["home"] and avg["draw"] and avg["away"]:
         inv_sum = (1.0 / avg["home"]) + (1.0 / avg["draw"]) + (1.0 / avg["away"])
         probs = {
@@ -106,13 +105,9 @@ def compute_true_1x2_probs(odds_list, home, away):
         }
         overround = round((inv_sum - 1.0) * 100.0, 2)
     else:
-        # Sinon approximation prudente avec retrait moyen de marge (~5%)
         probs = {}
         for k in ("home", "draw", "away"):
-            if avg[k]:
-                probs[k] = (1.0 / avg[k]) * 0.95
-            else:
-                probs[k] = None
+            probs[k] = (1.0 / avg[k]) * 0.95 if avg[k] else None
         overround = None
 
     fav = "balanced"
@@ -152,7 +147,6 @@ def format_classic_market(o, home, away):
     if any(k in combined for k in ("asian", "handicap", "corner", "quarter", "card", "half", "1st", "2nd")):
         return None, None, None
 
-    # 1. PLUS / MOINS DE BUTS SIMPLES (1.5 / 2.5 / 3.5 / 4.5)
     if any(k in combined for k in ("over/under", "goals", "buts", "total")) and total:
         clean_line = normalize_goal_line(total)
         if clean_line:
@@ -161,7 +155,6 @@ def format_classic_market(o, home, away):
             if raw_label in ("under", "moins"):
                 return f"-{clean_line} buts", "goals", None
 
-    # 2. DOUBLE CHANCE (1X / X2 / 12)
     market_id = o.get("market_id")
     is_dc = (str(market_id) == "2") or ("double chance" in combined) or raw_label in ("1x", "x2", "12", "home/draw", "draw/away", "home/away")
     if is_dc:
@@ -172,7 +165,6 @@ def format_classic_market(o, home, away):
         if raw_label in ("12", "home/away") or "home or away" in name:
             return "Double Chance 12", "dc", "12"
 
-    # 3. 1X2 (V1 / X / V2)
     if is_fulltime_1x2(o):
         side = parse_1x2_side(o, home, away)
         if side == "home":
@@ -198,16 +190,12 @@ def estimate_true_prob(cat, side, odd_val, probs_1x2, overround):
         if side == "12":
             return probs_1x2["home"] + probs_1x2["away"]
 
-    # Pour les marchés de buts, retrait de marge estimé (overround réel ou 5% par défaut)
     margin_factor = 1.0 + ((overround or 5.0) / 100.0)
     return min(0.95, max(0.05, (1.0 / odd_val) / margin_factor))
 
 
 def pick_mathematically_best(odds_list, home, away):
-    """
-    Sélectionne objectivement le MEILLEUR pronostic mathématique du match
-    (zéro hasard, aligné sur le favori et maximisant la probabilité réelle).
-    """
+    """Sélectionne objectivement le MEILLEUR pronostic mathématique du match."""
     probs_1x2, fav, overround = compute_true_1x2_probs(odds_list, home, away)
 
     candidates = []
@@ -217,7 +205,6 @@ def pick_mathematically_best(odds_list, home, away):
         except (TypeError, ValueError):
             continue
 
-        # Plage réaliste et jouable pour combinés prudents
         if odd_val < 1.22 or odd_val > 2.25:
             continue
 
@@ -225,21 +212,16 @@ def pick_mathematically_best(odds_list, home, away):
         if not pretty:
             continue
 
-        # 🔒 Règle anti-contre-courant stricte
         if fav == "home" and side in ("away", "x2"):
             continue
         if fav == "away" and side in ("home", "1x"):
             continue
-        # On évite les nuls secs très volatils
         if side == "draw":
             continue
 
         true_prob = estimate_true_prob(cat, side, odd_val, probs_1x2, overround)
-        ev = (true_prob * odd_val) - 1.0  # Espérance de gain (Value Bet si > 0)
+        ev = (true_prob * odd_val) - 1.0
 
-        # Score mathématique composite :
-        # Priorité à la probabilité réelle élevée, bonus léger si aligné sur le favori / Double Chance
-        # et valorisation de l'EV (Expected Value)
         safety_bonus = 0.04 if cat == "dc" else 0.0
         fav_bonus = 0.03 if (fav == "home" and side in ("home", "1x")) or (fav == "away" and side in ("away", "x2")) else 0.0
         score = true_prob + (ev * 0.5) + safety_bonus + fav_bonus
@@ -328,32 +310,29 @@ for item in raw_fixtures:
         "live": False,
         "safePick": safe_pick,
         "safeOdd": safe_odd,
-        "impliedProb": implied_prob,  # Désormais la vraie probabilité sans marge bookmaker !
-        "evPct": ev_pct,              # Valeur espérée (Value Bet) en %
+        "impliedProb": implied_prob,
+        "evPct": ev_pct,
         "pickSource": pick_source,
         "source": "Sportmonks",
     })
 
-# Tri par date de coup d'envoi pour l'affichage
 matches.sort(key=lambda m: m["kickoff"])
 
-# Sélection intelligente du coupon suggéré :
-# On classe les matchs avec cotes réelles par vraie probabilité décroissante
+# Sélection intelligente du coupon suggéré (5 matchs)
 eligible = [
     m for m in matches
     if m["pickSource"] == "Sportmonks Odds" and 1.22 <= m["safeOdd"] <= 1.85
 ]
 eligible.sort(key=lambda m: (m["impliedProb"], m["evPct"]), reverse=True)
 
-if len(eligible) < 3:
+if len(eligible) < 5:
     eligible = sorted(
         [m for m in matches if 1.22 <= m["safeOdd"] <= 1.85] or matches[:],
         key=lambda m: m["impliedProb"],
         reverse=True,
     )
 
-# On choisit les 3 meilleurs en diversifiant si possible les matchs
-top_coupon = eligible[:3]
+top_coupon = eligible[:5]
 total_odd = 1.0
 combined_prob = 1.0
 for m in top_coupon:
@@ -367,7 +346,7 @@ output = {
         "selections": top_coupon,
         "total_odd": round(total_odd, 2) if top_coupon else None,
         "real_prob_pct": round(combined_prob * 100.0, 1) if top_coupon else None,
-        "note": "Sélection optimisée par probabilité réelle (marge bookmaker retirée). Aucun gain garanti.",
+        "note": "Sélection de 5 matchs optimisée par probabilité réelle (marge bookmaker retirée). Aucun gain garanti.",
     },
 }
 
